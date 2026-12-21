@@ -1,0 +1,88 @@
+import { monitorMotion, assertReducedMotion } from "./motion";
+import { test, expect, type Page, type Locator } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+type Action = (root: Locator, page: Page) => Promise<void>;
+type ComponentSpec = { interact: Action; keyboard: Action };
+async function noOverflow(page: Page) {
+  for (const frame of page.frames()) {
+    expect(
+      await frame.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      frame.url(),
+    ).toBe(true);
+  }
+}
+export function runComponentSuite(slug: string, spec: ComponentSpec) {
+  const full: string[] | undefined = process.env.TX_FULL_SLUGS
+    ? JSON.parse(process.env.TX_FULL_SLUGS)
+    : undefined;
+  for (const kind of ["react", "html"])
+    for (const width of [360, 768, 1440])
+      for (const mode of ["light", "dark"])
+        for (const theme of ["trivionix", "obsidian", "aurora"]) {
+          if (
+            full &&
+            !full.includes(slug) &&
+            !(
+              kind === "react" &&
+              width === 1440 &&
+              mode === "light" &&
+              theme === "trivionix"
+            )
+          )
+            continue;
+          test.describe([slug, kind, width, mode, theme].join(" "), () => {
+            test.use({ viewport: { width, height: 900 } });
+            test("component contract", async ({ page }) => {
+              const errors: string[] = [];
+              page.on("pageerror", (e) => errors.push(e.message));
+              page.on("console", (msg) => {
+                if (msg.type() === "error") errors.push(msg.text());
+              });
+              const url =
+                "/preview/" +
+                kind +
+                "/" +
+                slug +
+                "?" +
+                new URLSearchParams({ mode, theme, count: "2" });
+              await page.goto(url);
+              const instances = page.locator("[data-instance]");
+              await expect(instances).toHaveCount(2);
+              const roots = [0, 1].map((i) =>
+                kind === "html"
+                  ? instances.nth(i).frameLocator("iframe").locator("body")
+                  : instances.nth(i),
+              );
+              for (const root of roots)
+                await expect(root.locator(":scope > *").first()).toBeAttached();
+              await noOverflow(page);
+              const { violations } = await new AxeBuilder({ page }).analyze();
+              expect(
+                violations.filter((v) =>
+                  ["critical", "serious"].includes(v.impact ?? ""),
+                ),
+              ).toEqual([]);
+              if (theme === "trivionix")
+                await expect(page).toHaveScreenshot(
+                  [slug, kind, width, mode].join("-") + ".png",
+                  { fullPage: true, animations: "disabled" },
+                );
+              for (const root of roots) {
+                await root.hover();
+                await noOverflow(page);
+                await spec.interact(root, page);
+                await noOverflow(page);
+              }
+              await page.reload();
+              await spec.keyboard(roots[0], page);
+              await page.emulateMedia({ reducedMotion: "reduce" });
+              await monitorMotion(page);
+              await page.reload();
+              await assertReducedMotion(page);
+              expect(errors).toEqual([]);
+            });
+          });
+        }
+}

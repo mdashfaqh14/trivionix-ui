@@ -1,0 +1,40 @@
+{
+  "name": "trivionix-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "check-hex": "tsx scripts/check-hex.ts",
+    "check-contrast": "tsx scripts/check-contrast.ts",
+    "build-registry-index": "tsx scripts/build-registry-index.ts",
+    "build-meta": "tsx scripts/build-meta.ts",
+    "build-search-index": "tsx scripts/build-search-index.ts",
+    "check": "tsx scripts/check.ts",
+    "build-modes": "tsx scripts/build-modes.ts",
+    "build-html": "tsx scripts/build-html.ts",
+    "check:gates": "tsc --noEmit && eslint . && pnpm check-hex && pnpm build-modes && pnpm check-contrast && pnpm build-registry-index && shadcn build && pnpm build-meta && pnpm build-search-index && pnpm build-html && playwright test",
+    "check:full": "tsx scripts/check.ts --full"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "5",
+    "tsx": "4",
+    "eslint": "9",
+    "eslint-config-next": "16",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "postcss": "8",
+    "@playwright/test": "1",
+    "@axe-core/playwright": "4",
+    "shadcn": "4.24.1",
+    "prettier": "3"
+  }
+}

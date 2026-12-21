@@ -1,0 +1,2 @@
+- Phase 0 adds the theme tokens, token atlas, preview routes, registry build and shared quality checks.
+- Phase 0.1 fixes system and nested modes, adds selective production checks and motion monitoring, preserves unreported metadata, generates standalone HTML with auto-sized previews, and pins shadcn.
