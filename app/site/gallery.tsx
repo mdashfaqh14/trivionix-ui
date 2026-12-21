@@ -21,6 +21,7 @@ import { resolveTheme } from "./theme";
 
 const categories = {
   all: LayoutGrid,
+  primitives: Layers,
   blocks: Boxes,
   buttons: MousePointer2,
   cards: Layers,

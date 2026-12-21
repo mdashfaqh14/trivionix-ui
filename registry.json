@@ -204,6 +204,24 @@
       ]
     },
     {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Send an update with a single action that locks while work is pending.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/button/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/button.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker Stats",

@@ -99,6 +99,17 @@
     "summary": "A ⌘K / Ctrl+K command palette built on the native dialog element, with live filtering, grouped results and full arrow-key navigation. The active row is marked by a thin accent bar, and choosing an item is announced to screen readers."
   },
   {
+    "slug": "button",
+    "title": "Button",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "button",
+      "variant"
+    ],
+    "summary": "Send an update with a single action that locks while work is pending."
+  },
+  {
     "slug": "number-ticker",
     "title": "Number Ticker Stats",
     "category": "text-effects",

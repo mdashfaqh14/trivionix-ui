@@ -9,6 +9,7 @@ export const demos: Record<string, {dir:string;load:()=>Promise<{default:Compone
 "tilt-card": {dir:"registry/cards/tilt-card",load:()=>import("@/registry/cards/tilt-card/demo")},
 "animated-tabs": {dir:"registry/navigation/animated-tabs",load:()=>import("@/registry/navigation/animated-tabs/demo")},
 "command-palette": {dir:"registry/navigation/command-palette",load:()=>import("@/registry/navigation/command-palette/demo")},
+"button": {dir:"registry/primitives/button",load:()=>import("@/registry/primitives/button/demo")},
 "number-ticker": {dir:"registry/text-effects/number-ticker",load:()=>import("@/registry/text-effects/number-ticker/demo")},
 "split-flap": {dir:"registry/text-effects/split-flap",load:()=>import("@/registry/text-effects/split-flap/demo")},
 "text-reveal": {dir:"registry/text-effects/text-reveal",load:()=>import("@/registry/text-effects/text-reveal/demo")},

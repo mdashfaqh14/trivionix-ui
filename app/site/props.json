@@ -395,6 +395,78 @@
       "defaultValue": null
     }
   ],
+  "button": [
+    {
+      "name": "variant",
+      "type": "\"accent\" | \"outline\" | \"ghost\" | \"soft\" | \"link\"",
+      "required": false,
+      "description": "Choose the action hierarchy.",
+      "defaultValue": "accent"
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": "Set the target size.",
+      "defaultValue": "md"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Action label.",
+      "defaultValue": "Send update"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "Block activation while pending.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "description": "Pending label.",
+      "defaultValue": "Sending…"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable interaction.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "required": false,
+      "description": "Native button behavior.",
+      "defaultValue": "button"
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Handle activation.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "number-ticker": [
     {
       "name": "stats",
