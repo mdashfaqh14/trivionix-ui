@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Input</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-input {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-input:focus-visible,
+      .tx-input :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-input button {
+        cursor: pointer;
+      }
+      .tx-input {
+        display: flex;
+        align-items: center;
+        padding: 6px 7px 6px 14px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-muted);
+        font: 500 14px/1.5 var(--tx-font-mono);
+      }
+      .tx-input:focus-within {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-input input {
+        background: transparent;
+        width: 12ch;
+        min-width: 2ch;
+        text-align: center;
+        font-weight: 700;
+        color: var(--tx-ink);
+      }
+      .tx-input input:focus-visible {
+        outline: none;
+      }
+      .tx-input span {
+        color: var(--tx-muted);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .tx-input button {
+        margin-inline-start: 10px;
+        background: var(--tx-surface-2);
+        width: 32px;
+        height: 32px;
+        flex: none;
+        font-size: 20px;
+        line-height: 1;
+        border-radius: calc(var(--tx-radius) * 0.7);
+        transition: opacity var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-input button:disabled {
+        opacity: 0;
+        cursor: default;
+      }
+      .tx-input button:hover {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-input,
+        .tx-input * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-input,
+      .tx-input[data-motion="off"],
+      [data-motion="off"] .tx-input *,
+      .tx-input[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-input">
+        <span>notes/</span
+        ><input name="slug" value="trail-log" aria-label="Note slug" /><span
+          >.md</span
+        ><button type="button" aria-label="Clear field">×</button>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-input").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const field = root.querySelector("input"),
+          button = root.querySelector("button");
+        field.oninput = () => (button.disabled = !field.value);
+        field.oninput();
+        button.onclick = () => {
+          field.value = "";
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          field.focus();
+        };
+      });
+    </script>
+  </body>
+</html>

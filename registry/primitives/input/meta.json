@@ -1,0 +1,78 @@
+{
+  "slug": "input",
+  "title": "Input",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "field",
+    "clear",
+    "text"
+  ],
+  "summary": "Edit a project slug between fixed path segments and clear it without losing focus.",
+  "whyItWorks": [
+    "Fixed slots keep the surrounding address out of the editable value.",
+    "Only the center field shrinks on narrow screens. A token surface isolates the URL from the background.",
+    "Tab to the clear button and press Space to reset. The caret returns to the field."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "path slots",
+      "initial value",
+      "field label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "input react 360 light trivionix / component contract": true,
+      "input react 360 light obsidian / component contract": true,
+      "input react 360 light aurora / component contract": true,
+      "input react 360 dark trivionix / component contract": true,
+      "input react 360 dark obsidian / component contract": true,
+      "input react 360 dark aurora / component contract": true,
+      "input react 768 light trivionix / component contract": true,
+      "input react 768 light obsidian / component contract": true,
+      "input react 768 light aurora / component contract": true,
+      "input react 768 dark trivionix / component contract": true,
+      "input react 768 dark obsidian / component contract": true,
+      "input react 768 dark aurora / component contract": true,
+      "input react 1440 light trivionix / component contract": true,
+      "input react 1440 light obsidian / component contract": true,
+      "input react 1440 light aurora / component contract": true,
+      "input react 1440 dark trivionix / component contract": true,
+      "input react 1440 dark obsidian / component contract": true,
+      "input react 1440 dark aurora / component contract": true,
+      "input html 360 light trivionix / component contract": true,
+      "input html 360 light obsidian / component contract": true,
+      "input html 360 light aurora / component contract": true,
+      "input html 360 dark trivionix / component contract": true,
+      "input html 360 dark obsidian / component contract": true,
+      "input html 360 dark aurora / component contract": true,
+      "input html 768 light trivionix / component contract": true,
+      "input html 768 light obsidian / component contract": true,
+      "input html 768 light aurora / component contract": true,
+      "input html 768 dark trivionix / component contract": true,
+      "input html 768 dark obsidian / component contract": true,
+      "input html 768 dark aurora / component contract": true,
+      "input html 1440 light trivionix / component contract": true,
+      "input html 1440 light obsidian / component contract": true,
+      "input html 1440 light aurora / component contract": true,
+      "input html 1440 dark trivionix / component contract": true,
+      "input html 1440 dark obsidian / component contract": true,
+      "input html 1440 dark aurora / component contract": true
+    }
+  }
+}

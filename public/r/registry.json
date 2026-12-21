@@ -258,6 +258,24 @@
       ]
     },
     {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "Edit a project slug between fixed path segments and clear it without losing focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/input.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker Stats",

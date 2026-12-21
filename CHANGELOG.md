@@ -19,3 +19,4 @@
 - Add button in React and standalone HTML. Send an update with a single action that locks while work is pending.
 - Add button-group in React and standalone HTML. Publish a draft or open a joined disclosure for alternate destinations.
 - Add icon-button in React and standalone HTML. Keep a reading list close with a square bookmark toggle and a dismissible tooltip.
+- Add input in React and standalone HTML. Edit a project slug between fixed path segments and clear it without losing focus.

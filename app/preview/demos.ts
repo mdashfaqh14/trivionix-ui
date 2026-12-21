@@ -12,6 +12,7 @@ export const demos: Record<string, {dir:string;load:()=>Promise<{default:Compone
 "button-group": {dir:"registry/primitives/button-group",load:()=>import("@/registry/primitives/button-group/demo")},
 "button": {dir:"registry/primitives/button",load:()=>import("@/registry/primitives/button/demo")},
 "icon-button": {dir:"registry/primitives/icon-button",load:()=>import("@/registry/primitives/icon-button/demo")},
+"input": {dir:"registry/primitives/input",load:()=>import("@/registry/primitives/input/demo")},
 "number-ticker": {dir:"registry/text-effects/number-ticker",load:()=>import("@/registry/text-effects/number-ticker/demo")},
 "split-flap": {dir:"registry/text-effects/split-flap",load:()=>import("@/registry/text-effects/split-flap/demo")},
 "text-reveal": {dir:"registry/text-effects/text-reveal",load:()=>import("@/registry/text-effects/text-reveal/demo")},

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Edit a project slug between fixed path segments and clear it without losing focus.",
+  "dependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/tx-tokens.json",
+    "http://localhost:3000/r/use-reduced-motion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/primitives/input/component.tsx",
+      "content": "\"use client\";\nimport { type CSSProperties, useState, useRef, type ReactNode } from \"react\";\nimport { useReducedMotion } from \"@/registry/lib/use-reduced-motion\";\n\nexport type InputProps = {\n  /** Leading slot. */\n  prefix?: ReactNode;\n  /** Trailing slot. */\n  suffix?: ReactNode;\n  /** Accessible input label. */\n  label?: string;\n  /** Initial slug. */\n  defaultValue?: string;\n  /** Form field name. */\n  name?: string;\n  /** Receive edits and clears. */\n  onValueChange?: (value: string) => void;\n  /** Additional root classes. */\n  className?: string;\n  /** Root style and token overrides. */\n  style?: CSSProperties;\n};\nexport function Input({\n  prefix = \"notes/\",\n  suffix = \".md\",\n  label = \"Note slug\",\n  defaultValue = \"trail-log\",\n  name = \"slug\",\n  onValueChange = () => {},\n  className = \"\",\n  style = {},\n}: InputProps) {\n  const reduced = useReducedMotion();\n  const [value, set] = useState(defaultValue),\n    field = useRef<HTMLInputElement>(null);\n  function change(next: string) {\n    set(next);\n    onValueChange(next);\n  }\n  return (\n    <>\n      <style>{`.tx-input{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}\n .tx-input:focus-visible,.tx-input :focus-visible{outline:2px solid var(--tx-ink);outline-offset:3px}\n .tx-input button{cursor:pointer}\n .tx-input{display:flex;align-items:center;padding:6px 7px 6px 14px;border-radius:var(--tx-radius);background:var(--tx-surface);border:1px solid var(--tx-muted);font:500 14px/1.5 var(--tx-font-mono)}\n.tx-input:focus-within{outline:2px solid var(--tx-ink);outline-offset:3px}\n.tx-input input{background:transparent;width:12ch;min-width:2ch;text-align:center;font-weight:700;color:var(--tx-ink)}\n.tx-input input:focus-visible{outline:none}\n.tx-input span{color:var(--tx-muted);overflow-wrap:anywhere;min-width:0}\n.tx-input button{margin-inline-start:10px;background:var(--tx-surface-2);width:32px;height:32px;flex:none;font-size:20px;line-height:1;border-radius:calc(var(--tx-radius)*.7);transition:opacity var(--tx-dur-fast) var(--tx-ease)}\n.tx-input button:disabled{opacity:0;cursor:default}\n.tx-input button:hover{background:var(--tx-ink);color:var(--tx-surface)}\n @media(prefers-reduced-motion:reduce){.tx-input,.tx-input *{transition:none!important;animation:none!important}}\n [data-motion=off] .tx-input,.tx-input[data-motion=off],[data-motion=off] .tx-input *,.tx-input[data-motion=off] *{transition:none!important;animation:none!important}`}</style>\n      <div\n        className={\"tx-input \" + className}\n        style={style}\n        data-motion={reduced ? \"off\" : undefined}\n      >\n        <span>{prefix}</span>\n        <input\n          ref={field}\n          name={name}\n          value={value}\n          aria-label={label}\n          onChange={(e) => change(e.target.value)}\n        />\n        <span>{suffix}</span>\n        <button\n          type=\"button\"\n          aria-label=\"Clear field\"\n          disabled={!value}\n          onClick={() => {\n            change(\"\");\n            field.current?.focus();\n          }}\n        >\n          ×\n        </button>\n      </div>\n    </>\n  );\n}\nexport default Input;\n",
+      "type": "registry:component",
+      "target": "components/trivionix/input.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

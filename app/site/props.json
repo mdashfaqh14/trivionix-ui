@@ -555,6 +555,64 @@
       "defaultValue": "{}"
     }
   ],
+  "input": [
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading slot.",
+      "defaultValue": "notes/"
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Trailing slot.",
+      "defaultValue": ".md"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible input label.",
+      "defaultValue": "Note slug"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial slug.",
+      "defaultValue": "trail-log"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name.",
+      "defaultValue": "slug"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive edits and clears.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "number-ticker": [
     {
       "name": "stats",
