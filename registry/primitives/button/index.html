@@ -358,7 +358,7 @@
             type="button"
             data-variant="accent"
             data-size="md"
-            disabled
+            aria-disabled="true"
             aria-busy="true"
           >
             Sending…
@@ -370,14 +370,19 @@
       document.querySelectorAll(".tx-button").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        if (index !== 0) return;
-        root.onclick = () => {
+        root.onclick = (event) => {
+          if (root.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+          }
+          if (index !== 0) return;
           const original = root.innerHTML;
-          root.disabled = true;
+          root.setAttribute("aria-disabled", "true");
           root.setAttribute("aria-busy", "true");
           root.textContent = "Sending…";
           setTimeout(() => {
-            root.disabled = false;
+            root.removeAttribute("aria-disabled");
             root.setAttribute("aria-busy", "false");
             root.innerHTML = original;
           }, 900);

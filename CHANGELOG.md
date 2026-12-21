@@ -28,3 +28,4 @@
 - Add checkbox in React and standalone HTML. Turn a mixed selection into a clear yes or no with a two-stroke checkmark.
 - Show labeled state grids for every primitive in React and standalone HTML, including all button sizes and finishes.
 - Generate site artifacts during dev, build and check. Copy HTML includes only the selected theme and decorations. The complete theme system remains available for download.
+- Retain button focus during pending work and suppress additional activation until completion.

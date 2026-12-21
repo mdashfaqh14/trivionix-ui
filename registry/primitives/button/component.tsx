@@ -68,9 +68,17 @@ export function Button({
         style={style}
         data-motion={reduced ? "off" : undefined}
         type={type}
-        disabled={disabled || loading}
+        disabled={disabled}
+        aria-disabled={loading || undefined}
         aria-busy={loading}
-        onClick={onClick}
+        onClick={(event) => {
+          if (loading) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+          }
+          onClick(event);
+        }}
         data-variant={variant}
         data-size={size}
       >

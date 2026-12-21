@@ -15,5 +15,13 @@ runComponentSuite("button", {
     const button = root.getByRole("button");
     await button.press("Space");
     await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveAttribute("aria-disabled", "true");
+    await expect(button).not.toHaveAttribute("disabled");
+    await expect(button).toBeFocused();
+    await button.press("Enter");
+    await expect(button).toBeFocused();
+    await expect(button).toBeEnabled();
+    await expect(button).toHaveText(/Send update/);
+    await expect(button).toBeFocused();
   },
 });
