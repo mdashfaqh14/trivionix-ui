@@ -1,0 +1,79 @@
+{
+  "slug": "textarea-autosize",
+  "title": "Textarea Autosize",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "textarea",
+    "autosize",
+    "limit"
+  ],
+  "summary": "Write a field note in a growing text area with a live character budget.",
+  "whyItWorks": [
+    "A persistent label and tabular count share the header so the counter never moves as lines wrap.",
+    "Content determines height. A scroll-height fallback handles older browsers without animating dimensions.",
+    "Enter adds lines and deleting text contracts the field. A native length limit and associated counter track the budget."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "limit",
+      "initial note",
+      "label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "textarea-autosize react 360 light trivionix / component contract": true,
+      "textarea-autosize react 360 light obsidian / component contract": true,
+      "textarea-autosize react 360 light aurora / component contract": true,
+      "textarea-autosize react 360 dark trivionix / component contract": true,
+      "textarea-autosize react 360 dark obsidian / component contract": true,
+      "textarea-autosize react 360 dark aurora / component contract": true,
+      "textarea-autosize react 768 light trivionix / component contract": true,
+      "textarea-autosize react 768 light obsidian / component contract": true,
+      "textarea-autosize react 768 light aurora / component contract": true,
+      "textarea-autosize react 768 dark trivionix / component contract": true,
+      "textarea-autosize react 768 dark obsidian / component contract": true,
+      "textarea-autosize react 768 dark aurora / component contract": true,
+      "textarea-autosize react 1440 light trivionix / component contract": true,
+      "textarea-autosize react 1440 light obsidian / component contract": true,
+      "textarea-autosize react 1440 light aurora / component contract": true,
+      "textarea-autosize react 1440 dark trivionix / component contract": true,
+      "textarea-autosize react 1440 dark obsidian / component contract": true,
+      "textarea-autosize react 1440 dark aurora / component contract": true,
+      "textarea-autosize html 360 light trivionix / component contract": true,
+      "textarea-autosize html 360 light obsidian / component contract": true,
+      "textarea-autosize html 360 light aurora / component contract": true,
+      "textarea-autosize html 360 dark trivionix / component contract": true,
+      "textarea-autosize html 360 dark obsidian / component contract": true,
+      "textarea-autosize html 360 dark aurora / component contract": true,
+      "textarea-autosize html 768 light trivionix / component contract": true,
+      "textarea-autosize html 768 light obsidian / component contract": true,
+      "textarea-autosize html 768 light aurora / component contract": true,
+      "textarea-autosize html 768 dark trivionix / component contract": true,
+      "textarea-autosize html 768 dark obsidian / component contract": true,
+      "textarea-autosize html 768 dark aurora / component contract": true,
+      "textarea-autosize html 1440 light trivionix / component contract": true,
+      "textarea-autosize html 1440 light obsidian / component contract": true,
+      "textarea-autosize html 1440 light aurora / component contract": true,
+      "textarea-autosize html 1440 dark trivionix / component contract": true,
+      "textarea-autosize html 1440 dark obsidian / component contract": true,
+      "textarea-autosize html 1440 dark aurora / component contract": true
+    }
+  }
+}

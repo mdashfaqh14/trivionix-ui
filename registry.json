@@ -294,6 +294,24 @@
       ]
     },
     {
+      "name": "textarea-autosize",
+      "type": "registry:component",
+      "title": "Textarea Autosize",
+      "description": "Write a field note in a growing text area with a live character budget.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/textarea-autosize/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/textarea-autosize.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker Stats",

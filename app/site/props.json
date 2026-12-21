@@ -664,6 +664,57 @@
       "defaultValue": "{}"
     }
   ],
+  "textarea-autosize": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible field name.",
+      "defaultValue": "Field note"
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": false,
+      "description": "Maximum number of UTF-16 code units.",
+      "defaultValue": "240"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial note.",
+      "defaultValue": "Survey the north ridge before sunset."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted field name.",
+      "defaultValue": "note"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive the edited note.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "number-ticker": [
     {
       "name": "stats",

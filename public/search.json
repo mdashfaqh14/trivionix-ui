@@ -156,6 +156,18 @@
     "summary": "Edit a project slug between fixed path segments and clear it without losing focus."
   },
   {
+    "slug": "textarea-autosize",
+    "title": "Textarea Autosize",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "textarea",
+      "autosize",
+      "limit"
+    ],
+    "summary": "Write a field note in a growing text area with a live character budget."
+  },
+  {
     "slug": "number-ticker",
     "title": "Number Ticker Stats",
     "category": "text-effects",
