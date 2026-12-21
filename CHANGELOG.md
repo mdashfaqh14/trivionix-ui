@@ -30,3 +30,4 @@
 - Generate site artifacts during dev, build and check. Copy HTML includes only the selected theme and decorations. The complete theme system remains available for download.
 - Retain button focus during pending work and suppress additional activation until completion.
 - Add radio-group in React and standalone HTML. Pick a report format from a compact list or a stack of outlined cards.
+- Add switch in React and standalone HTML. Set quiet hours with a spring thumb that settles against either end of its track.
