@@ -511,6 +511,50 @@
       "defaultValue": "{}"
     }
   ],
+  "icon-button": [
+    {
+      "name": "tooltip",
+      "type": "string",
+      "required": false,
+      "description": "Visible hint and accessible control name.",
+      "defaultValue": "Bookmark note"
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Decorative glyph.",
+      "defaultValue": "(\n    <svg\n      aria-hidden=\"true\"\n      width=\"22\"\n      height=\"22\"\n      viewBox=\"0 0 24 24\"\n      stroke=\"currentColor\"\n      fill=\"none\"\n    >\n      <path d=\"M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z\" />\n    </svg>\n  )"
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "required": false,
+      "description": "Initial toggle state.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "onPressedChange",
+      "type": "((pressed: boolean) => void)",
+      "required": false,
+      "description": "Receive toggle changes.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "number-ticker": [
     {
       "name": "stats",
