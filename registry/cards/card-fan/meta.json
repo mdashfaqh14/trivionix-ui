@@ -1,0 +1,79 @@
+{
+  "slug": "card-fan",
+  "title": "Card Fan",
+  "type": "component",
+  "category": "cards",
+  "tags": [
+    "card-spread",
+    "hover-reveal",
+    "portfolio"
+  ],
+  "summary": "A stack of four project cards that fans out into an arc on hover or keyboard focus, with the hovered card lifting 10px. Each card is a real link, so tabbing through spreads the deck too.",
+  "whyItWorks": [
+    "1 · type: Mono 12px index numbers paired with 18px semibold titles; the meta line is muted 12px.",
+    "2 · colour: Cards are surface with a hairline and a hatched placeholder; the accent appears only on the active card's index number.",
+    "3 · motion & layout: Per-card CSS variables hold the closed and open transforms, so one :hover / :focus-within rule animates every card on the compositor in 350ms."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Card titles, meta lines and links",
+      "Spread distance (--x / gap)",
+      "Replace the hatched art block with a project thumbnail"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "card-fan react 360 light trivionix / component contract": true,
+      "card-fan react 360 light obsidian / component contract": true,
+      "card-fan react 360 light aurora / component contract": true,
+      "card-fan react 360 dark trivionix / component contract": true,
+      "card-fan react 360 dark obsidian / component contract": true,
+      "card-fan react 360 dark aurora / component contract": true,
+      "card-fan react 768 light trivionix / component contract": true,
+      "card-fan react 768 light obsidian / component contract": true,
+      "card-fan react 768 light aurora / component contract": true,
+      "card-fan react 768 dark trivionix / component contract": true,
+      "card-fan react 768 dark obsidian / component contract": true,
+      "card-fan react 768 dark aurora / component contract": true,
+      "card-fan react 1440 light trivionix / component contract": true,
+      "card-fan react 1440 light obsidian / component contract": true,
+      "card-fan react 1440 light aurora / component contract": true,
+      "card-fan react 1440 dark trivionix / component contract": true,
+      "card-fan react 1440 dark obsidian / component contract": true,
+      "card-fan react 1440 dark aurora / component contract": true,
+      "card-fan html 360 light trivionix / component contract": true,
+      "card-fan html 360 light obsidian / component contract": true,
+      "card-fan html 360 light aurora / component contract": true,
+      "card-fan html 360 dark trivionix / component contract": true,
+      "card-fan html 360 dark obsidian / component contract": true,
+      "card-fan html 360 dark aurora / component contract": true,
+      "card-fan html 768 light trivionix / component contract": true,
+      "card-fan html 768 light obsidian / component contract": true,
+      "card-fan html 768 light aurora / component contract": true,
+      "card-fan html 768 dark trivionix / component contract": true,
+      "card-fan html 768 dark obsidian / component contract": true,
+      "card-fan html 768 dark aurora / component contract": true,
+      "card-fan html 1440 light trivionix / component contract": true,
+      "card-fan html 1440 light obsidian / component contract": true,
+      "card-fan html 1440 light aurora / component contract": true,
+      "card-fan html 1440 dark trivionix / component contract": true,
+      "card-fan html 1440 dark obsidian / component contract": true,
+      "card-fan html 1440 dark aurora / component contract": true
+    }
+  }
+}

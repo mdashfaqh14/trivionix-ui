@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Split-Flap Board · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-flap {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+          width: 100%;
+        }
+        .tx-flap__board {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 4px;
+          margin: 0;
+          font: 600 clamp(18px, 5vw, 26px)/1 var(--tx-font-mono);
+          font-variant-numeric: tabular-nums;
+          color: var(--tx-ink);
+          perspective: 400px;
+        }
+        .tx-flap__cell {
+          position: relative;
+          display: inline-grid;
+          place-items: center;
+          width: 1.35em;
+          height: 1.75em;
+          border: 1px solid var(--tx-line);
+          border-radius: 6px;
+          background: var(--tx-surface);
+        }
+        .tx-flap__cell::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 50%;
+          height: 1px;
+          background: var(--tx-line);
+        }
+        .tx-flap__cell--space {
+          border-color: transparent;
+          background: transparent;
+          width: 0.6em;
+        }
+        .tx-flap__cell--space::after {
+          display: none;
+        }
+        .tx-flap__cell.is-flip span {
+          animation: tx-flap-flip var(--tx-dur-fast) var(--tx-ease);
+        }
+        @keyframes tx-flap-flip {
+          from {
+            transform: rotateX(-80deg);
+            opacity: 0.35;
+          }
+          to {
+            transform: rotateX(0);
+            opacity: 1;
+          }
+        }
+        .tx-flap__cell span {
+          display: inline-block;
+        }
+        .tx-flap__replay {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.5rem 0.9rem;
+          border: 1px solid var(--tx-line);
+          border-radius: 999px;
+          background: transparent;
+          color: var(--tx-ink);
+          font: 500 13px/1 var(--tx-font-display);
+          cursor: pointer;
+        }
+        .tx-flap__replay:focus-visible {
+          outline: 2px solid var(--tx-accent);
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-flap__cell.is-flip span {
+            animation: none;
+          }
+        }
+        :root[data-motion="off"] .tx-flap__cell.is-flip span {
+          animation: none;
+        }
+      </style>
+      <div class="tx-flap" data-words="DEPARTING 18:45|BOARDING GATE 7|ON TIME">
+        <p class="tx-flap__board" aria-hidden="true"></p>
+        <span class="tx-sr" role="status" aria-live="polite"></span>
+        <button type="button" class="tx-flap__replay">Next message</button>
+      </div>
+      <script>
+        (() => {
+          const reduced = () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "off";
+          const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:";
+          document.querySelectorAll(".tx-flap").forEach((root) => {
+            if (root.dataset.txReady) return;
+            root.dataset.txReady = "1";
+            const board = root.querySelector(".tx-flap__board");
+            const status = root.querySelector('[role="status"]');
+            const words = (root.dataset.words || "HELLO").split("|");
+            let index = 0,
+              timers = [];
+            const show = (word) => {
+              timers.forEach(clearInterval);
+              timers = [];
+              board.textContent = "";
+              status.textContent = word;
+              [...word].forEach((ch, i) => {
+                const cell = document.createElement("span");
+                cell.className =
+                  "tx-flap__cell" + (ch === " " ? " tx-flap__cell--space" : "");
+                const glyph = document.createElement("span");
+                cell.appendChild(glyph);
+                board.appendChild(cell);
+                if (ch === " " || reduced()) {
+                  glyph.textContent = ch;
+                  return;
+                }
+                let steps = 5 + i * 2;
+                const id = setInterval(() => {
+                  glyph.textContent =
+                    steps-- <= 0
+                      ? ch
+                      : CHARS[(Math.random() * CHARS.length) | 0];
+                  cell.classList.remove("is-flip");
+                  void cell.offsetWidth;
+                  cell.classList.add("is-flip");
+                  if (steps < 0) clearInterval(id);
+                }, 55);
+                timers.push(id);
+              });
+            };
+            root
+              .querySelector(".tx-flap__replay")
+              .addEventListener("click", () => {
+                index = (index + 1) % words.length;
+                show(words[index]);
+              });
+            const io = new IntersectionObserver(
+              (entries) => {
+                if (entries[0].isIntersecting) {
+                  show(words[0]);
+                  io.disconnect();
+                }
+              },
+              { threshold: 0.4 },
+            );
+            board.textContent = words[0];
+            io.observe(root);
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>

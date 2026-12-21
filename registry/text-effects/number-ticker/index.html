@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Number Ticker Stats · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-stats {
+          width: 100%;
+          max-width: 880px;
+          color: var(--tx-ink);
+          font-family: var(--tx-font-display);
+        }
+        .tx-stats__grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          margin: 0;
+          border-top: 1px solid var(--tx-line);
+          border-bottom: 1px solid var(--tx-line);
+        }
+        .tx-stats__item {
+          padding: 1.5rem 1.25rem;
+          border-left: 1px solid var(--tx-line);
+        }
+        .tx-stats__item:first-child {
+          border-left: 0;
+        }
+        .tx-stats__item dt {
+          margin: 0 0 0.9rem;
+          font: 500 12px/1.3 var(--tx-font-mono);
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--tx-muted);
+        }
+        .tx-stats__item dd {
+          margin: 0;
+          font: 600 clamp(32px, 6vw, 48px)/1 var(--tx-font-display);
+          letter-spacing: -0.04em;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .tx-stats__item dd small {
+          font-size: 0.45em;
+          letter-spacing: 0;
+          color: var(--tx-muted);
+          margin-left: 0.1em;
+        }
+        .tx-stats__delta {
+          display: block;
+          white-space: normal;
+          margin-top: 0.6rem;
+          font: 500 12px/1 var(--tx-font-mono);
+          letter-spacing: 0;
+          color: var(--tx-muted);
+        }
+        .tx-stats__delta b {
+          color: var(--tx-accent);
+          font-weight: 500;
+        }
+        @media (max-width: 720px) {
+          .tx-stats__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .tx-stats__item:nth-child(3) {
+            border-left: 0;
+          }
+          .tx-stats__item:nth-child(n + 3) {
+            border-top: 1px solid var(--tx-line);
+          }
+        }
+      </style>
+      <section class="tx-stats" aria-label="Library metrics">
+        <dl class="tx-stats__grid">
+          <div class="tx-stats__item">
+            <dt>Components shipped</dt>
+            <dd>
+              <span class="tx-ticker" data-value="1280" aria-hidden="true"
+                >0</span
+              ><span class="tx-sr">1,280</span
+              ><span class="tx-stats__delta"><b>+48</b> this month</span>
+            </dd>
+          </div>
+          <div class="tx-stats__item">
+            <dt>Registry uptime</dt>
+            <dd>
+              <span
+                class="tx-ticker"
+                data-value="99.98"
+                data-decimals="2"
+                aria-hidden="true"
+                >0</span
+              ><span class="tx-sr">99.98</span><small>%</small
+              ><span class="tx-stats__delta">last 90 days</span>
+            </dd>
+          </div>
+          <div class="tx-stats__item">
+            <dt>Median build</dt>
+            <dd>
+              <span
+                class="tx-ticker"
+                data-value="1.4"
+                data-decimals="1"
+                aria-hidden="true"
+                >0</span
+              ><span class="tx-sr">1.4</span><small>s</small
+              ><span class="tx-stats__delta">per block</span>
+            </dd>
+          </div>
+          <div class="tx-stats__item">
+            <dt>Countries</dt>
+            <dd>
+              <span class="tx-ticker" data-value="42" aria-hidden="true">0</span
+              ><span class="tx-sr">42</span
+              ><span class="tx-stats__delta">active installs</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <script>
+        (() => {
+          const reduced = () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "off";
+          const easeOut = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+          document.querySelectorAll(".tx-ticker").forEach((el) => {
+            if (el.dataset.txReady) return;
+            el.dataset.txReady = "1";
+            const target = Number(el.dataset.value);
+            const dec = Number(el.dataset.decimals) || 0;
+            const fmt = new Intl.NumberFormat(undefined, {
+              minimumFractionDigits: dec,
+              maximumFractionDigits: dec,
+            });
+            const run = () => {
+              if (reduced()) {
+                el.textContent = fmt.format(target);
+                return;
+              }
+              const t0 = performance.now(),
+                dur = 1400;
+              const step = (t) => {
+                const p = Math.min((t - t0) / dur, 1);
+                el.textContent = fmt.format(target * easeOut(p));
+                if (p < 1) requestAnimationFrame(step);
+              };
+              requestAnimationFrame(step);
+            };
+            const io = new IntersectionObserver(
+              (entries) => {
+                if (entries[0].isIntersecting) {
+                  run();
+                  io.disconnect();
+                }
+              },
+              { threshold: 0.5 },
+            );
+            io.observe(el);
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>

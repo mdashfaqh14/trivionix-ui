@@ -1,0 +1,79 @@
+{
+  "slug": "pricing-toggle",
+  "title": "Pricing Card with Billing Toggle",
+  "type": "pricing",
+  "category": "blocks",
+  "tags": [
+    "pricing",
+    "switch",
+    "tabular-nums"
+  ],
+  "summary": "A single pricing card with an accessible monthly/annual switch; the price rolls vertically to its new value when the switch flips. It has one feature list and exactly one primary CTA.",
+  "whyItWorks": [
+    "1 · type: A 64px tabular price with -0.045em tracking dominates; the plan name is a 13px mono eyebrow and the billing note is mono.",
+    "2 · colour: Surface card with hairline dividers; the accent is used for the CTA and the switch's on state only, and the 'Save 20%' badge stays neutral.",
+    "3 · motion & layout: The switch thumb is a translateX spring and the price is a 280ms translateY + opacity roll in the direction of change."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Plan name, description and features",
+      "Monthly / annual price and annual billing note",
+      "CTA label and href"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "pricing-toggle react 360 light trivionix / component contract": true,
+      "pricing-toggle react 360 light obsidian / component contract": true,
+      "pricing-toggle react 360 light aurora / component contract": true,
+      "pricing-toggle react 360 dark trivionix / component contract": true,
+      "pricing-toggle react 360 dark obsidian / component contract": true,
+      "pricing-toggle react 360 dark aurora / component contract": true,
+      "pricing-toggle react 768 light trivionix / component contract": true,
+      "pricing-toggle react 768 light obsidian / component contract": true,
+      "pricing-toggle react 768 light aurora / component contract": true,
+      "pricing-toggle react 768 dark trivionix / component contract": true,
+      "pricing-toggle react 768 dark obsidian / component contract": true,
+      "pricing-toggle react 768 dark aurora / component contract": true,
+      "pricing-toggle react 1440 light trivionix / component contract": true,
+      "pricing-toggle react 1440 light obsidian / component contract": true,
+      "pricing-toggle react 1440 light aurora / component contract": true,
+      "pricing-toggle react 1440 dark trivionix / component contract": true,
+      "pricing-toggle react 1440 dark obsidian / component contract": true,
+      "pricing-toggle react 1440 dark aurora / component contract": true,
+      "pricing-toggle html 360 light trivionix / component contract": true,
+      "pricing-toggle html 360 light obsidian / component contract": true,
+      "pricing-toggle html 360 light aurora / component contract": true,
+      "pricing-toggle html 360 dark trivionix / component contract": true,
+      "pricing-toggle html 360 dark obsidian / component contract": true,
+      "pricing-toggle html 360 dark aurora / component contract": true,
+      "pricing-toggle html 768 light trivionix / component contract": true,
+      "pricing-toggle html 768 light obsidian / component contract": true,
+      "pricing-toggle html 768 light aurora / component contract": true,
+      "pricing-toggle html 768 dark trivionix / component contract": true,
+      "pricing-toggle html 768 dark obsidian / component contract": true,
+      "pricing-toggle html 768 dark aurora / component contract": true,
+      "pricing-toggle html 1440 light trivionix / component contract": true,
+      "pricing-toggle html 1440 light obsidian / component contract": true,
+      "pricing-toggle html 1440 light aurora / component contract": true,
+      "pricing-toggle html 1440 dark trivionix / component contract": true,
+      "pricing-toggle html 1440 dark obsidian / component contract": true,
+      "pricing-toggle html 1440 dark aurora / component contract": true
+    }
+  }
+}

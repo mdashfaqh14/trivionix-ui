@@ -5,14 +5,27 @@ const slugs = globSync("tests/components/*.spec.ts")
   .map((path) => basename(path, ".spec.ts"))
   .sort();
 let full = slugs;
+let shared = false;
 if (!process.argv.includes("--full")) {
-  const paths = ["--", "registry", "tests/components"];
+  const paths = [
+    "--",
+    "registry",
+    "tests/components",
+    "tests/harness.ts",
+    "tests/motion.ts",
+  ];
   const git = (...args: string[]) =>
     execFileSync("git", [...args, ...paths], { encoding: "utf8" }).split("\0");
   const files = [
     ...git("diff", "--no-renames", "--name-only", "-z", "origin/main"),
     ...git("ls-files", "--others", "--exclude-standard", "-z"),
   ];
+  shared = files.some(
+    (file) =>
+      file.startsWith("registry/lib/") ||
+      file === "tests/harness.ts" ||
+      file === "tests/motion.ts",
+  );
   full = slugs.filter((slug) =>
     files.some(
       (file) =>
@@ -24,11 +37,15 @@ if (!process.argv.includes("--full")) {
 }
 console.log("Full matrix:", full.join(", ") || "(none)");
 console.log(
-  "Smoke:",
+  shared ? "Reduced matrix:" : "Smoke:",
   slugs.filter((s) => !full.includes(s)).join(", ") || "(none)",
 );
 const result = spawnSync("pnpm", ["run", "check:gates"], {
   stdio: "inherit",
-  env: { ...process.env, TX_FULL_SLUGS: JSON.stringify(full) },
+  env: {
+    ...process.env,
+    TX_SHARED_CHANGED: String(shared),
+    TX_FULL_SLUGS: JSON.stringify(full),
+  },
 });
 process.exitCode = result.status ?? 1;

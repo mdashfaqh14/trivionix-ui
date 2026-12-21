@@ -2,7 +2,7 @@ import { monitorMotion, assertReducedMotion } from "./motion";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 type Action = (root: Locator, page: Page) => Promise<void>;
-type ComponentSpec = { interact: Action; keyboard: Action };
+type ComponentSpec = { ready?: Action; interact: Action; keyboard: Action };
 async function noOverflow(page: Page) {
   for (const frame of page.frames()) {
     expect(
@@ -24,12 +24,12 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
           if (
             full &&
             !full.includes(slug) &&
-            !(
-              kind === "react" &&
-              width === 1440 &&
-              mode === "light" &&
-              theme === "trivionix"
-            )
+            !(process.env.TX_SHARED_CHANGED === "true"
+              ? width !== 768 && theme === "trivionix"
+              : kind === "react" &&
+                width === 1440 &&
+                mode === "light" &&
+                theme === "trivionix")
           )
             continue;
           test.describe([slug, kind, width, mode, theme].join(" "), () => {
@@ -57,6 +57,8 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
               );
               for (const root of roots)
                 await expect(root.locator(":scope > *").first()).toBeAttached();
+              if (spec.ready)
+                for (const root of roots) await spec.ready(root, page);
               await noOverflow(page);
               const { violations } = await new AxeBuilder({ page }).analyze();
               expect(

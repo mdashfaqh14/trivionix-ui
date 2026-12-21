@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hold to Confirm · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-hold-wrap {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.75rem;
+        }
+        .tx-hold {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          padding: 0.85rem 1.4rem;
+          border-radius: 999px;
+          border: 1px solid var(--tx-line);
+          background: var(--tx-surface);
+          color: var(--tx-ink);
+          font: 500 15px/1 var(--tx-font-display);
+          letter-spacing: -0.01em;
+          cursor: pointer;
+          user-select: none;
+          -webkit-user-select: none;
+          touch-action: none;
+          transition: transform var(--tx-dur-fast) var(--tx-ease);
+        }
+        .tx-hold:active {
+          transform: scale(0.97);
+        }
+        .tx-hold:focus-visible {
+          outline: 2px solid var(--tx-accent);
+          outline-offset: 3px;
+        }
+        .tx-hold__fill {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background: var(--tx-accent);
+          transform: scaleX(0);
+          transform-origin: left center;
+        }
+        .tx-hold__fill.is-release {
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+        }
+        .tx-hold__icon {
+          width: 16px;
+          height: 16px;
+          flex: none;
+        }
+        .tx-hold__label,
+        .tx-hold__icon {
+        }
+        .tx-hold[data-filled="true"] {
+          color: var(--tx-accent-ink);
+          border-color: var(--tx-accent);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-hold,
+          .tx-hold:active,
+          .tx-hold__fill.is-release {
+            transition: none;
+            transform: none;
+          }
+        }
+        :root[data-motion="off"] .tx-hold,
+        :root[data-motion="off"] .tx-hold:active,
+        :root[data-motion="off"] .tx-hold__fill.is-release {
+          transition: none;
+          transform: none;
+        }
+      </style>
+      <div class="tx-hold-wrap">
+        <button
+          type="button"
+          class="tx-hold"
+          data-duration="1400"
+          data-label="Hold to delete"
+          data-done="Deleted"
+          data-ref="hint"
+        >
+          <span class="tx-hold__fill" aria-hidden="true"></span>
+          <svg
+            class="tx-hold__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+          </svg>
+          <span class="tx-hold__label">Hold to delete</span>
+        </button>
+        <p data-part="hint" class="tx-hint">
+          Press and hold for 1.4s, or hold Space / Enter.
+        </p>
+        <span class="tx-sr" role="status" aria-live="polite"></span>
+      </div>
+      <script>
+        (() => {
+          document.querySelectorAll(".tx-hold").forEach((btn) => {
+            if (btn.dataset.txReady) return;
+            btn.dataset.txReady = "1";
+            const container = btn.parentElement;
+            const uid =
+              "tx-hold-to-confirm-" +
+              (document.txInstance = (document.txInstance || 0) + 1);
+            container.querySelector('[data-part="hint"]').id = uid + "-hint";
+            container
+              .querySelector('[data-ref="hint"]')
+              .setAttribute("aria-describedby", uid + "-hint");
+
+            const fill = btn.querySelector(".tx-hold__fill");
+            const label = btn.querySelector(".tx-hold__label");
+            const status = btn.parentElement.querySelector('[role="status"]');
+            const duration = Number(btn.dataset.duration) || 1400;
+            let raf = 0,
+              t0 = 0,
+              done = false;
+            const set = (p, release) => {
+              if (
+                matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                document.documentElement.dataset.motion === "off"
+              )
+                p = Number(p === 1);
+              fill.classList.toggle("is-release", !!release);
+              fill.style.transform = "scaleX(" + p + ")";
+              btn.dataset.filled = String(p > 0.5);
+            };
+            const frame = (t) => {
+              const p = Math.min((t - t0) / duration, 1);
+              set(p);
+              if (p >= 1) {
+                raf = 0;
+                done = true;
+                label.textContent = btn.dataset.done;
+                if (status) status.textContent = btn.dataset.done;
+                btn.dispatchEvent(
+                  new CustomEvent("tx:confirm", { bubbles: true }),
+                );
+                setTimeout(() => {
+                  done = false;
+                  set(0, true);
+                  label.textContent = btn.dataset.label;
+                  if (status) status.textContent = "";
+                }, 2000);
+                return;
+              }
+              raf = requestAnimationFrame(frame);
+            };
+            const start = () => {
+              if (done || raf) return;
+              t0 = performance.now();
+              raf = requestAnimationFrame(frame);
+            };
+            const stop = () => {
+              if (!raf) return;
+              cancelAnimationFrame(raf);
+              raf = 0;
+              set(0, true);
+            };
+            btn.addEventListener("pointerdown", (e) => {
+              if (e.button !== 0) return;
+              btn.setPointerCapture && btn.setPointerCapture(e.pointerId);
+              start();
+            });
+            ["pointerup", "pointercancel"].forEach((ev) =>
+              btn.addEventListener(ev, stop),
+            );
+            btn.addEventListener("keydown", (e) => {
+              if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+                e.preventDefault();
+                start();
+              }
+            });
+            btn.addEventListener("keyup", (e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                stop();
+              }
+            });
+            btn.addEventListener("blur", stop);
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>

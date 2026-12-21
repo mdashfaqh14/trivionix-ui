@@ -1,0 +1,79 @@
+{
+  "slug": "split-flap",
+  "title": "Split-Flap Board",
+  "type": "component",
+  "category": "text-effects",
+  "tags": [
+    "split-flap",
+    "text-scramble",
+    "mono"
+  ],
+  "summary": "An airport-style split-flap board that cycles each character through random glyphs before settling, staggered left to right. A button flips to the next message, and a live region reads the final text.",
+  "whyItWorks": [
+    "1 · type: Mono tabular glyphs at clamp(18–26px) in fixed-width cells, so the scramble never reflows the line.",
+    "2 · colour: Surface cells with a hairline border and a hairline 'hinge' across the middle; no colour needed, which keeps the accent free.",
+    "3 · motion & layout: Each glyph change replays a 180ms rotateX flip; the cells wrap onto a new line on narrow screens instead of overflowing."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Messages (data-words separated by |, or the words prop)",
+      "Character set used for the scramble",
+      "Button label"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "split-flap react 360 light trivionix / component contract": true,
+      "split-flap react 360 light obsidian / component contract": true,
+      "split-flap react 360 light aurora / component contract": true,
+      "split-flap react 360 dark trivionix / component contract": true,
+      "split-flap react 360 dark obsidian / component contract": true,
+      "split-flap react 360 dark aurora / component contract": true,
+      "split-flap react 768 light trivionix / component contract": true,
+      "split-flap react 768 light obsidian / component contract": true,
+      "split-flap react 768 light aurora / component contract": true,
+      "split-flap react 768 dark trivionix / component contract": true,
+      "split-flap react 768 dark obsidian / component contract": true,
+      "split-flap react 768 dark aurora / component contract": true,
+      "split-flap react 1440 light trivionix / component contract": true,
+      "split-flap react 1440 light obsidian / component contract": true,
+      "split-flap react 1440 light aurora / component contract": true,
+      "split-flap react 1440 dark trivionix / component contract": true,
+      "split-flap react 1440 dark obsidian / component contract": true,
+      "split-flap react 1440 dark aurora / component contract": true,
+      "split-flap html 360 light trivionix / component contract": true,
+      "split-flap html 360 light obsidian / component contract": true,
+      "split-flap html 360 light aurora / component contract": true,
+      "split-flap html 360 dark trivionix / component contract": true,
+      "split-flap html 360 dark obsidian / component contract": true,
+      "split-flap html 360 dark aurora / component contract": true,
+      "split-flap html 768 light trivionix / component contract": true,
+      "split-flap html 768 light obsidian / component contract": true,
+      "split-flap html 768 light aurora / component contract": true,
+      "split-flap html 768 dark trivionix / component contract": true,
+      "split-flap html 768 dark obsidian / component contract": true,
+      "split-flap html 768 dark aurora / component contract": true,
+      "split-flap html 1440 light trivionix / component contract": true,
+      "split-flap html 1440 light obsidian / component contract": true,
+      "split-flap html 1440 light aurora / component contract": true,
+      "split-flap html 1440 dark trivionix / component contract": true,
+      "split-flap html 1440 dark obsidian / component contract": true,
+      "split-flap html 1440 dark aurora / component contract": true
+    }
+  }
+}

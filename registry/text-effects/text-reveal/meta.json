@@ -1,0 +1,79 @@
+{
+  "slug": "text-reveal",
+  "title": "Staggered Text Reveal",
+  "type": "hero",
+  "category": "text-effects",
+  "tags": [
+    "text-reveal",
+    "stagger",
+    "scroll-triggered"
+  ],
+  "summary": "An editorial headline and paragraph that rise word by word from behind a mask when they scroll into view, staggered 35ms per word. The full stop is the only accent, and a Replay button runs it again.",
+  "whyItWorks": [
+    "1 · type: A clamp(32–56px) headline at -0.045em tracking over a 16px paragraph capped at 52ch for comfortable reading.",
+    "2 · colour: Ink on canvas with a muted paragraph; one accent full stop finishes the sentence.",
+    "3 · motion & layout: Each word is an overflow-hidden mask with an inner span sliding translateY(105%) → 0 over 350ms; it runs once via IntersectionObserver."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Eyebrow, headline and paragraph",
+      "Stagger delay (35ms per word)",
+      "Whether the full stop is in the accent colour"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "text-reveal react 360 light trivionix / component contract": true,
+      "text-reveal react 360 light obsidian / component contract": true,
+      "text-reveal react 360 light aurora / component contract": true,
+      "text-reveal react 360 dark trivionix / component contract": true,
+      "text-reveal react 360 dark obsidian / component contract": true,
+      "text-reveal react 360 dark aurora / component contract": true,
+      "text-reveal react 768 light trivionix / component contract": true,
+      "text-reveal react 768 light obsidian / component contract": true,
+      "text-reveal react 768 light aurora / component contract": true,
+      "text-reveal react 768 dark trivionix / component contract": true,
+      "text-reveal react 768 dark obsidian / component contract": true,
+      "text-reveal react 768 dark aurora / component contract": true,
+      "text-reveal react 1440 light trivionix / component contract": true,
+      "text-reveal react 1440 light obsidian / component contract": true,
+      "text-reveal react 1440 light aurora / component contract": true,
+      "text-reveal react 1440 dark trivionix / component contract": true,
+      "text-reveal react 1440 dark obsidian / component contract": true,
+      "text-reveal react 1440 dark aurora / component contract": true,
+      "text-reveal html 360 light trivionix / component contract": true,
+      "text-reveal html 360 light obsidian / component contract": true,
+      "text-reveal html 360 light aurora / component contract": true,
+      "text-reveal html 360 dark trivionix / component contract": true,
+      "text-reveal html 360 dark obsidian / component contract": true,
+      "text-reveal html 360 dark aurora / component contract": true,
+      "text-reveal html 768 light trivionix / component contract": true,
+      "text-reveal html 768 light obsidian / component contract": true,
+      "text-reveal html 768 light aurora / component contract": true,
+      "text-reveal html 768 dark trivionix / component contract": true,
+      "text-reveal html 768 dark obsidian / component contract": true,
+      "text-reveal html 768 dark aurora / component contract": true,
+      "text-reveal html 1440 light trivionix / component contract": true,
+      "text-reveal html 1440 light obsidian / component contract": true,
+      "text-reveal html 1440 light aurora / component contract": true,
+      "text-reveal html 1440 dark trivionix / component contract": true,
+      "text-reveal html 1440 dark obsidian / component contract": true,
+      "text-reveal html 1440 dark aurora / component contract": true
+    }
+  }
+}

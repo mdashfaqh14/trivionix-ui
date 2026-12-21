@@ -129,6 +129,7 @@ test("partial reports preserve absent metadata byte for byte", async ({}, info) 
 for (const [kind, script] of Object.entries({
   recentFrames:
     "requestAnimationFrame(function loop(){requestAnimationFrame(loop)})",
+  timeoutChains: "setTimeout(function again(){setTimeout(again,50)},50)",
   intervals: "setInterval(()=>{},60000)",
   idle: "requestAnimationFrame(()=>{});clearInterval(setInterval(()=>{},1000))",
 })) {

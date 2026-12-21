@@ -1,2 +1,15 @@
 - Phase 0 adds the theme tokens, token atlas, preview routes, registry build and shared quality checks.
 - Phase 0.1 fixes system and nested modes, adds selective production checks and motion monitoring, preserves unreported metadata, generates standalone HTML with auto-sized previews, and pins shadcn.
+- Phase 1 runs a reduced matrix for shared changes and detects recurring timeout chains under reduced motion.
+- Migrated logo-marquee to blocks with React and standalone HTML previews.
+- Migrated pricing-toggle to blocks with React and standalone HTML previews.
+- Migrated spotlight-bento to blocks with React and standalone HTML previews.
+- Migrated hold-to-confirm to buttons with React and standalone HTML previews.
+- Migrated magnetic-button to buttons with React and standalone HTML previews.
+- Migrated card-fan to cards with React and standalone HTML previews.
+- Migrated tilt-card to cards with React and standalone HTML previews.
+- Migrated animated-tabs to navigation with React and standalone HTML previews.
+- Migrated command-palette to navigation with React and standalone HTML previews.
+- Migrated number-ticker to text-effects with React and standalone HTML previews.
+- Migrated split-flap to text-effects with React and standalone HTML previews.
+- Migrated text-reveal to text-effects with React and standalone HTML previews.

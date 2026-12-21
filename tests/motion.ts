@@ -4,6 +4,7 @@ declare global {
     txMotionSample: () => {
       recentFrames: number;
       intervals: number;
+      timeoutChains: number;
       animations: number;
     };
   }
@@ -19,6 +20,26 @@ export async function monitorMotion(page: Page) {
         frames.push(performance.now());
         callback.call(window, time);
       });
+    const chains: number[] = [];
+    let inTimeout = false;
+    const timeout = browser.setTimeout.bind(window);
+    browser.setTimeout = (
+      handler: TimerHandler,
+      delay?: number,
+      ...args: unknown[]
+    ) => {
+      if (inTimeout) chains.push(performance.now());
+      if (typeof handler !== "function")
+        return timeout(handler, delay, ...args);
+      return timeout(() => {
+        inTimeout = true;
+        try {
+          handler.apply(window, args);
+        } finally {
+          inTimeout = false;
+        }
+      }, delay);
+    };
     const interval = browser.setInterval.bind(window);
     browser.setInterval = (
       handler: TimerHandler,
@@ -42,6 +63,7 @@ export async function monitorMotion(page: Page) {
       return {
         recentFrames: frames.filter((time) => time >= since).length,
         intervals: active.size,
+        timeoutChains: chains.filter((time) => time >= since).length,
         animations: document.getAnimations().length,
       };
     };
@@ -55,6 +77,7 @@ export async function assertReducedMotion(page: Page) {
     expect(sample, "Reduced motion in " + frame.url()).toEqual({
       recentFrames: 0,
       intervals: 0,
+      timeoutChains: 0,
       animations: 0,
     });
   }

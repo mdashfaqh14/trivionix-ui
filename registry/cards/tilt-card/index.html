@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perspective Tilt Card · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-tilt-wrap {
+          perspective: 900px;
+          width: 100%;
+          max-width: 340px;
+        }
+        .tx-tilt {
+          position: relative;
+          overflow: hidden;
+          padding: 1.5rem;
+          border: 1px solid var(--tx-line);
+          border-radius: calc(var(--tx-radius) + 4px);
+          background: var(--tx-surface);
+          color: var(--tx-ink);
+          transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transform-style: preserve-3d;
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+          will-change: transform;
+        }
+        .tx-tilt.is-tracking {
+          transition: transform var(--tx-dur-fast) linear;
+        }
+        .tx-tilt__glare {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: radial-gradient(
+            260px circle at var(--gx, 50%) var(--gy, 50%),
+            var(--tx-glow),
+            transparent 70%
+          );
+          opacity: 0;
+          transition: opacity var(--tx-dur) var(--tx-ease);
+        }
+        .tx-tilt:is(:hover, :focus-visible) .tx-tilt__glare {
+          opacity: 1;
+        }
+        .tx-tilt__head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font: 500 12px/1 var(--tx-font-mono);
+          color: var(--tx-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+        .tx-tilt__live {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+        .tx-tilt__dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--tx-accent);
+        }
+        .tx-tilt__metric {
+          margin: 1.6rem 0 0.4rem;
+          font: 600 clamp(48px, 14vw, 64px)/0.9 var(--tx-font-display);
+          letter-spacing: -0.04em;
+          font-variant-numeric: tabular-nums;
+        }
+        .tx-tilt__metric small {
+          font-size: 0.35em;
+          letter-spacing: 0;
+          color: var(--tx-muted);
+          margin-left: 0.15em;
+        }
+        .tx-tilt__copy {
+          margin: 0;
+          font: 400 14px/1.5 var(--tx-font-display);
+          color: var(--tx-muted);
+        }
+        .tx-tilt__bars {
+          display: flex;
+          align-items: flex-end;
+          gap: 3px;
+          height: 36px;
+          margin-top: 1.2rem;
+        }
+        .tx-tilt__bars i {
+          flex: 1;
+          background: var(--tx-line);
+          border-radius: 2px;
+          height: var(--h);
+        }
+        .tx-tilt__bars i:last-child {
+          background: var(--tx-ink);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-tilt,
+          .tx-tilt.is-tracking {
+            transition: none;
+            transform: none;
+          }
+        }
+        :root[data-motion="off"] .tx-tilt {
+          transition: none;
+          transform: none;
+        }
+      </style>
+      <div class="tx-tilt-wrap">
+        <article
+          tabindex="0"
+          class="tx-tilt"
+          aria-label="Latency card: p95 latency 42 milliseconds"
+        >
+          <div class="tx-tilt__glare" aria-hidden="true"></div>
+          <header class="tx-tilt__head">
+            <span>Latency · p95</span
+            ><span class="tx-tilt__live"
+              ><span class="tx-tilt__dot" aria-hidden="true"></span>Live</span
+            >
+          </header>
+          <p class="tx-tilt__metric">42<small>ms</small></p>
+          <p class="tx-tilt__copy">
+            Edge-rendered across 18 regions. The card tilts toward your pointer
+            and the highlight follows it.
+          </p>
+          <div class="tx-tilt__bars" aria-hidden="true">
+            <i style="--h: 40%"></i><i style="--h: 62%"></i
+            ><i style="--h: 48%"></i><i style="--h: 70%"></i
+            ><i style="--h: 55%"></i><i style="--h: 80%"></i
+            ><i style="--h: 66%"></i><i style="--h: 44%"></i
+            ><i style="--h: 58%"></i><i style="--h: 35%"></i
+            ><i style="--h: 52%"></i><i style="--h: 30%"></i>
+          </div>
+        </article>
+      </div>
+      <script>
+        (() => {
+          const reduced = () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "off";
+          document.querySelectorAll(".tx-tilt").forEach((card) => {
+            if (card.dataset.txReady) return;
+            card.dataset.txReady = "1";
+            const max = 8;
+            card.addEventListener("pointermove", (e) => {
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width,
+                py = (e.clientY - r.top) / r.height;
+              card.style.setProperty("--gx", px * 100 + "%");
+              card.style.setProperty("--gy", py * 100 + "%");
+              if (reduced() || e.pointerType !== "mouse") return;
+              card.classList.add("is-tracking");
+              card.style.setProperty(
+                "--ry",
+                ((px - 0.5) * 2 * max).toFixed(2) + "deg",
+              );
+              card.style.setProperty(
+                "--rx",
+                ((0.5 - py) * 2 * max).toFixed(2) + "deg",
+              );
+            });
+            card.addEventListener("pointerleave", () => {
+              card.classList.remove("is-tracking");
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+            });
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>
