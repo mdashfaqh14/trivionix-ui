@@ -1,4 +1,1 @@
-import { redirect } from "next/navigation";
-export default function Home() {
-  redirect("/tokens");
-}
+export { default } from "./site/gallery";

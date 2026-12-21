@@ -1,0 +1,516 @@
+{
+  "logo-marquee": [
+    {
+      "name": "logos",
+      "type": "MarqueeLogo[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  {\n    name: \"Northwind\",\n    mark: <circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"currentColor\" />,\n  },\n  {\n    name: \"Halcyon\",\n    mark: (\n      <rect x=\"2\" y=\"2\" width=\"16\" height=\"16\" rx=\"3\" fill=\"currentColor\" />\n    ),\n  },\n  { name: \"Quarry\", mark: <path d=\"M10 2 18 18H2z\" fill=\"currentColor\" /> },\n  {\n    name: \"Verdance\",\n    mark: <path d=\"M2 10a8 8 0 0 1 16 0z\" fill=\"currentColor\" />,\n  },\n  {\n    name: \"Lumora\",\n    mark: (\n      <circle\n        cx=\"10\"\n        cy=\"10\"\n        r=\"7\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth={3}\n      />\n    ),\n  },\n  { name: \"Arcadia\", mark: <path d=\"M2 18V2h16z\" fill=\"currentColor\" /> },\n  {\n    name: \"Monolith\",\n    mark: <rect x=\"7\" y=\"2\" width=\"6\" height=\"16\" fill=\"currentColor\" />,\n  },\n  {\n    name: \"Fieldnote\",\n    mark: (\n      <path d=\"M3 4h14M3 10h14M3 16h9\" stroke=\"currentColor\" strokeWidth={3} />\n    ),\n  },\n]"
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Trusted by product teams at"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Seconds for one full loop.",
+      "defaultValue": "28"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "pricing-toggle": [
+    {
+      "name": "plan",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Pro"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "For teams shipping interfaces every week."
+    },
+    {
+      "name": "monthly",
+      "type": "number",
+      "required": false,
+      "description": "",
+      "defaultValue": "24"
+    },
+    {
+      "name": "annual",
+      "type": "number",
+      "required": false,
+      "description": "",
+      "defaultValue": "19"
+    },
+    {
+      "name": "annualNote",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "$228 billed yearly"
+    },
+    {
+      "name": "saveLabel",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Save 20%"
+    },
+    {
+      "name": "features",
+      "type": "string[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n    \"Unlimited component copies\",\n    \"MCP server access for Claude & Cursor\",\n    \"Private registry for your team\",\n  ]"
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Start 14-day trial"
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "#trial"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "spotlight-bento": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Platform"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Everything ships from one file registry."
+    },
+    {
+      "name": "cells",
+      "type": "BentoCell[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  {\n    title: \"Copy, don't install\",\n    body: \"Pull any block into your repo with one command. You own every line.\",\n    span: 4,\n    visual: (\n      <div className={code}>\n        <b className=\"font-medium text-ink\">npx shadcn add</b>{\" \"}\n        https://your-site.com/r/hold-to-confirm.json\n      </div>\n    ),\n  },\n  {\n    title: \"⌘K everywhere\",\n    body: \"Search the whole library from the keyboard.\",\n    span: 2,\n    visual: (\n      <div aria-hidden=\"true\" className=\"flex gap-1.5\">\n        {[\"⌘\", \"K\"].map((k) => (\n          <span\n            key={k}\n            className=\"grid h-9 min-w-9 place-items-center rounded-lg border border-b-[3px] border-line px-2 font-mono text-sm\"\n          >\n            {k}\n          </span>\n        ))}\n      </div>\n    ),\n  },\n  {\n    title: \"Build telemetry\",\n    body: \"Bundle size per block, tracked each release.\",\n    span: 2,\n    visual: (\n      <div aria-hidden=\"true\" className=\"flex h-12 items-end gap-1\">\n        {[30, 45, 38, 60, 52, 70, 44, 56].map((h, i) => (\n          <i\n            key={i}\n            className={`flex-1 rounded-sm ${i === 6 ? \"bg-ink\" : \"bg-line\"}`}\n            style={{ height: `${h}%` }}\n          />\n        ))}\n      </div>\n    ),\n  },\n  {\n    title: \"Zero runtime\",\n    body: \"No package to update. No breaking changes.\",\n    span: 2,\n    visual: (\n      <div className=\"text-[44px] font-semibold leading-none tracking-[-0.04em] tabular-nums\">\n        0<small className=\"text-[0.4em] tracking-normal text-muted\"> kB</small>\n      </div>\n    ),\n  },\n  {\n    title: \"MCP-ready\",\n    body: \"Claude Code and Cursor read the registry directly.\",\n    span: 2,\n    visual: (\n      <div className={code}>\n        <b className=\"font-medium text-ink\">/api/mcp</b> · 12 tools\n      </div>\n    ),\n  },\n]"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "hold-to-confirm": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Idle label, e.g. \"Hold to delete\".",
+      "defaultValue": "Hold to delete"
+    },
+    {
+      "name": "confirmedLabel",
+      "type": "string",
+      "required": false,
+      "description": "Label shown once the hold completes.",
+      "defaultValue": "Deleted"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "How long the user must hold, in ms.",
+      "defaultValue": "1400"
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "required": false,
+      "description": "Time before the button resets after confirming, in ms. Set 0 to stay confirmed.",
+      "defaultValue": "2000"
+    },
+    {
+      "name": "onConfirm",
+      "type": "(() => void)",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "magnetic-button": [
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "#start"
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "required": false,
+      "description": "0–1: how far the button follows the pointer.",
+      "defaultValue": "0.35"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "card-fan": [
+    {
+      "name": "cards",
+      "type": "FanCard[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  { title: \"Editorial\", meta: \"Magazine layout\", href: \"#editorial\" },\n  { title: \"Obsidian\", meta: \"AI console\", href: \"#obsidian\" },\n  { title: \"Telemetry\", meta: \"Mono charts\", href: \"#telemetry\" },\n  { title: \"Ledger\", meta: \"Pricing ruler\", href: \"#ledger\" },\n]"
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "description": "Horizontal distance between spread cards, in px. Limited by the measured container.",
+      "defaultValue": "110"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Recent projects"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "tilt-card": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Latency · p95"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "42"
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "ms"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Edge-rendered across 18 regions. The card tilts toward your pointer and the highlight follows it."
+    },
+    {
+      "name": "bars",
+      "type": "number[]",
+      "required": false,
+      "description": "12 bar heights, 0–100. The last bar is drawn in ink.",
+      "defaultValue": "[40, 62, 48, 70, 55, 80, 66, 44, 58, 35, 52, 30]"
+    },
+    {
+      "name": "maxTilt",
+      "type": "number",
+      "required": false,
+      "description": "Maximum tilt in degrees.",
+      "defaultValue": "8"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "animated-tabs": [
+    {
+      "name": "tabs",
+      "type": "TabItem[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  {\n    label: \"Overview\",\n    title: \"Copy-paste ownership\",\n    body: \"Every component is plain source in your repo. No runtime package, no lock-in.\",\n    stat: \"0 kB runtime dependency\",\n  },\n  {\n    label: \"Performance\",\n    title: \"Transform-only motion\",\n    body: \"Animations touch only transform and opacity, so they stay on the compositor.\",\n    stat: \"60 fps · 180–350 ms\",\n  },\n  {\n    label: \"Security\",\n    title: \"Accessible by default\",\n    body: \"Roving tab index, arrow-key navigation and a visible focus ring on every control.\",\n    stat: \"WCAG 2.2 AA target\",\n  },\n]"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Plan details"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "command-palette": [
+    {
+      "name": "items",
+      "type": "CommandItem[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  { group: \"Components\", label: \"Hold to confirm\", kbd: \"H\" },\n  { group: \"Components\", label: \"Magnetic button\", kbd: \"M\" },\n  { group: \"Components\", label: \"Split-flap board\", kbd: \"S\" },\n  { group: \"Components\", label: \"Card fan\", kbd: \"F\" },\n  { group: \"Sections\", label: \"Spotlight bento\", kbd: \"B\" },\n  { group: \"Sections\", label: \"Pricing toggle\", kbd: \"P\" },\n  { group: \"Actions\", label: \"Copy registry URL\", kbd: \"⌘C\" },\n  { group: \"Actions\", label: \"Toggle dark mode\", kbd: \"⌘D\" },\n]"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Type a command or search…"
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Search components…"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "number-ticker": [
+    {
+      "name": "stats",
+      "type": "Stat[]",
+      "required": false,
+      "description": "",
+      "defaultValue": "[\n  { label: \"Components shipped\", value: 1280, note: \"**+48** this month\" },\n  {\n    label: \"Registry uptime\",\n    value: 99.98,\n    decimals: 2,\n    unit: \"%\",\n    note: \"last 90 days\",\n  },\n  {\n    label: \"Median build\",\n    value: 1.4,\n    decimals: 1,\n    unit: \"s\",\n    note: \"per block\",\n  },\n  { label: \"Countries\", value: 42, note: \"active installs\" },\n]"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Library metrics"
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "description": "Count-up length in ms.",
+      "defaultValue": "1400"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "split-flap": [
+    {
+      "name": "words",
+      "type": "string[]",
+      "required": false,
+      "description": "Messages shown in turn. Uppercase letters, digits, \":\" and spaces look best.",
+      "defaultValue": "[\"DEPARTING 18:45\", \"BOARDING GATE 7\", \"ON TIME\"]"
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Next message"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ],
+  "text-reveal": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Manifesto"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Interfaces should feel built, not generated"
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Every block in this library starts from a grid, a type scale and one accent. Motion is there to explain state, never to decorate it."
+    },
+    {
+      "name": "accentStop",
+      "type": "boolean",
+      "required": false,
+      "description": "Show the full stop after the title in the accent colour.",
+      "defaultValue": "true"
+    },
+    {
+      "name": "replayLabel",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": "Replay"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "",
+      "defaultValue": null
+    }
+  ]
+}
