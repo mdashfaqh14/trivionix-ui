@@ -13,3 +13,4 @@
 - Migrated number-ticker to text-effects with React and standalone HTML previews.
 - Migrated split-flap to text-effects with React and standalone HTML previews.
 - Migrated text-reveal to text-effects with React and standalone HTML previews.
+- Pin Latin Inter Tight and JetBrains Mono, wait for fonts before visual comparisons and separate the price from its billing unit.

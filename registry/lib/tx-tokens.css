@@ -31,8 +31,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #205bea;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 :root[data-theme="dark"],
 [data-tx-theme="trivionix"][data-theme="dark"] {
@@ -46,8 +46,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #649afa;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="obsidian"] {
   --tx-canvas: #eceef1;
@@ -60,8 +60,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #666ba1;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="obsidian"][data-theme="dark"] {
   --tx-canvas: #0d0d0f;
@@ -74,8 +74,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #938abf;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="editorial"] {
   --tx-canvas: #f4efe6;
@@ -88,8 +88,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #846526;
   --tx-radius: 4px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: Georgia, serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="editorial"][data-theme="dark"] {
   --tx-canvas: #221b17;
@@ -102,8 +102,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #d7be85;
   --tx-radius: 4px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: Georgia, serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="mono"] {
   --tx-canvas: #f7f7f7;
@@ -116,8 +116,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #737373;
   --tx-radius: 2px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="mono"][data-theme="dark"] {
   --tx-canvas: #101010;
@@ -130,8 +130,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #aaaaaa;
   --tx-radius: 2px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="aurora"] {
   --tx-canvas: #effcf9;
@@ -144,8 +144,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #4952bf;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="aurora"][data-theme="dark"] {
   --tx-canvas: #091c20;
@@ -158,8 +158,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #929bff;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="sunset"] {
   --tx-canvas: #fff4ea;
@@ -172,8 +172,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #be4a61;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="sunset"][data-theme="dark"] {
   --tx-canvas: #29161c;
@@ -186,8 +186,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #ff6572;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="ocean"] {
   --tx-canvas: #ecf7ff;
@@ -200,8 +200,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #028795;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="ocean"][data-theme="dark"] {
   --tx-canvas: #071d32;
@@ -214,8 +214,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #56e7e6;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="forest"] {
   --tx-canvas: #f0f7ea;
@@ -228,8 +228,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #928322;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="forest"][data-theme="dark"] {
   --tx-canvas: #112017;
@@ -242,8 +242,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #c8ce59;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="grape"] {
   --tx-canvas: #f9f1ff;
@@ -256,8 +256,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #b03b80;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="grape"][data-theme="dark"] {
   --tx-canvas: #231330;
@@ -270,8 +270,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #ff84c4;
   --tx-radius: 14px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: system-ui, sans-serif;
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="8bit"] {
   --tx-canvas: #fffbdc;
@@ -284,8 +284,8 @@
   --tx-accent-ink: #ffffff;
   --tx-accent-2: #e34011;
   --tx-radius: 0px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: var(--tx-font-mono);
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 [data-tx-theme="8bit"][data-theme="dark"] {
   --tx-canvas: #191831;
@@ -298,8 +298,8 @@
   --tx-accent-ink: #101010;
   --tx-accent-2: #56f7cc;
   --tx-radius: 0px;
-  --tx-font-mono: ui-monospace, monospace;
-  --tx-font-display: var(--tx-font-mono);
+  --tx-font-mono: "JetBrains Mono", monospace;
+  --tx-font-display: "Inter Tight", sans-serif;
 }
 :root,
 [data-tx-theme],
@@ -473,8 +473,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #649afa;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="obsidian"]:not([data-theme="light"]) {
     --tx-canvas: #0d0d0f;
@@ -487,8 +487,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #938abf;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="editorial"]:not([data-theme="light"]) {
     --tx-canvas: #221b17;
@@ -501,8 +501,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #d7be85;
     --tx-radius: 4px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: Georgia, serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="mono"]:not([data-theme="light"]) {
     --tx-canvas: #101010;
@@ -515,8 +515,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #aaaaaa;
     --tx-radius: 2px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="aurora"]:not([data-theme="light"]) {
     --tx-canvas: #091c20;
@@ -529,8 +529,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #929bff;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="sunset"]:not([data-theme="light"]) {
     --tx-canvas: #29161c;
@@ -543,8 +543,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #ff6572;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="ocean"]:not([data-theme="light"]) {
     --tx-canvas: #071d32;
@@ -557,8 +557,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #56e7e6;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="forest"]:not([data-theme="light"]) {
     --tx-canvas: #112017;
@@ -571,8 +571,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #c8ce59;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="grape"]:not([data-theme="light"]) {
     --tx-canvas: #231330;
@@ -585,8 +585,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #ff84c4;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   :scope[data-theme="dark"] [data-tx-theme="8bit"]:not([data-theme="light"]) {
     --tx-canvas: #191831;
@@ -599,8 +599,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #56f7cc;
     --tx-radius: 0px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: var(--tx-font-mono);
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -615,8 +615,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #649afa;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="obsidian"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #0d0d0f;
@@ -629,8 +629,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #938abf;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="editorial"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #221b17;
@@ -643,8 +643,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #d7be85;
     --tx-radius: 4px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: Georgia, serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="mono"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #101010;
@@ -657,8 +657,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #aaaaaa;
     --tx-radius: 2px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="aurora"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #091c20;
@@ -671,8 +671,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #929bff;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="sunset"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #29161c;
@@ -685,8 +685,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #ff6572;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="ocean"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #071d32;
@@ -699,8 +699,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #56e7e6;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="forest"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #112017;
@@ -713,8 +713,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #c8ce59;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="grape"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #231330;
@@ -727,8 +727,8 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #ff84c4;
     --tx-radius: 14px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: system-ui, sans-serif;
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
   [data-tx-theme="8bit"]:not([data-theme], [data-theme] *) {
     --tx-canvas: #191831;
@@ -741,7 +741,7 @@
     --tx-accent-ink: #101010;
     --tx-accent-2: #56f7cc;
     --tx-radius: 0px;
-    --tx-font-mono: ui-monospace, monospace;
-    --tx-font-display: var(--tx-font-mono);
+    --tx-font-mono: "JetBrains Mono", monospace;
+    --tx-font-display: "Inter Tight", sans-serif;
   }
 }

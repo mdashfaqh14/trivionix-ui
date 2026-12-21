@@ -113,7 +113,7 @@ export function PricingToggle({
         >
           {isAnnual ? annual : monthly}
         </span>
-        <span className="text-sm text-muted">/ month</span>
+        <span className="text-sm text-muted">&nbsp;/ month</span>
       </p>
       <p className="mb-6 font-mono text-[13px] text-muted">
         {isAnnual ? annualNote : "Billed monthly"}
