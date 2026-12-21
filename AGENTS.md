@@ -106,13 +106,12 @@ No image files. No canvas, except where noted.
 
 ## 5. Quality gates: `pnpm check`
 `pnpm check` runs, in order:
-1. `tsc --noEmit`
+1. `pnpm generate` (modes, registry index, shadcn, search, HTML and site data), then `tsc --noEmit`
 2. `eslint`
 3. `check-hex`
 4. `check-contrast`
-5. `build-registry-index && shadcn build`
-6. `build-meta`
-7. `playwright test`
+5. `build-meta`
+6. `playwright test`
 
 For each component, Playwright checks:
 - Both React and HTML previews, at 360 / 768 / 1440 widths, in light and dark, for the `trivionix`, `obsidian` and `aurora` presets.

@@ -1,3 +1,0 @@
-{
-  "prompt": "# Icon Button\n\nBuild a responsive React control and matching standalone HTML version. Keep a reading list close with a square bookmark toggle and a dismissible tooltip.\n\n- The bookmark fills in place so its silhouette stays familiar.\n- The tooltip and accessible name share one label. Hover or focus reveals it and Escape hides it.\n- Space and Enter toggle the pressed state. Reduced motion removes the tooltip transition.\n\nSupport tooltip, icon, initial selection. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion=\"off\". Isolate each instance.\n"
-}

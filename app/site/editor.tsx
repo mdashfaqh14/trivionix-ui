@@ -48,7 +48,7 @@ export function Live({
 export async function source(slug: string, tab: string) {
   const url =
     tab === "HTML"
-      ? "/html/" + slug + ".html"
+      ? "/html/" + slug + ".template"
       : tab === "Prompt"
         ? "/prompts/" + slug + ".json"
         : "/r/" + slug + ".json";

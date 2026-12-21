@@ -210,3 +210,50 @@ test("dark accent brightens automatically and supports a shareable override", as
   await page.getByText("Use automatic dark accent").click();
   await expect(page).not.toHaveURL(/accentDark/);
 });
+
+test("Copy HTML produces a portable single-preset button under 25 KB", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(
+    "/c/button#theme=forest&bg=mesh&texture=dots&accent=362700&accentDark=feec99&mode=dark",
+  );
+  await expect(page.locator(".live")).toHaveAttribute(
+    "data-tx-theme",
+    "forest",
+  );
+  await page.getByRole("tab", { name: "HTML", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Download full theme system" }),
+  ).toHaveAttribute("href", "/html/button.html");
+  await page.getByRole("button", { name: "Copy HTML" }).click();
+  await expect(page.getByText("Copied", { exact: true })).toBeVisible();
+  const code = await page.evaluate(() => navigator.clipboard.readText());
+  expect(Buffer.byteLength(code)).toBeLessThan(25000);
+  expect(code).not.toMatch(
+    /trivionix|data-tx-bg="beams"|data-tx-texture="paper"|@font-face/i,
+  );
+  expect(code).toContain('data-tx-theme="forest"');
+  const standalone = await context.newPage();
+  await standalone.route("**/*", (route) => route.abort());
+  await standalone.setContent(code);
+  const button = standalone.locator('[data-example="0"] button');
+  await expect(button).toHaveCSS("background-color", "rgb(254, 236, 153)");
+  await expect(standalone.locator("html")).toHaveCSS(
+    "background-image",
+    /gradient/,
+  );
+  expect(
+    await standalone.evaluate(
+      () =>
+        getComputedStyle(document.documentElement, "::before").backgroundImage,
+    ),
+  ).toContain("gradient");
+  await standalone.evaluate(
+    () => (document.documentElement.dataset.theme = "light"),
+  );
+  await expect(button).toHaveCSS("background-color", "rgb(54, 39, 0)");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-busy", "true");
+});
