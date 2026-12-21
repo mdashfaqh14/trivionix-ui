@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animated Tabs · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-tabs {
+          width: 100%;
+          max-width: 480px;
+          color: var(--tx-ink);
+          font-family: var(--tx-font-display);
+        }
+        .tx-tabs__list {
+          position: relative;
+          display: flex;
+          gap: 0.25rem;
+          border-bottom: 1px solid var(--tx-line);
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .tx-tabs__tab {
+          flex: none;
+          padding: 0.8rem 0.9rem;
+          border: 0;
+          background: none;
+          color: var(--tx-muted);
+          font: 500 14px/1 var(--tx-font-display);
+          letter-spacing: -0.01em;
+          cursor: pointer;
+        }
+        .tx-tabs__tab[aria-selected="true"] {
+          color: var(--tx-ink);
+        }
+        .tx-tabs__tab:hover {
+          color: var(--tx-ink);
+        }
+        .tx-tabs__tab:focus-visible {
+          outline: 2px solid var(--tx-accent);
+          outline-offset: -2px;
+          border-radius: 6px;
+        }
+        .tx-tabs__indicator {
+          position: absolute;
+          left: 0;
+          bottom: -1px;
+          width: 100px;
+          height: 2px;
+          background: var(--tx-accent);
+          transform-origin: left center;
+          transform: translateX(var(--x, 0)) scaleX(var(--s, 0));
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+        }
+        .tx-tabs__panel {
+          padding: 1.25rem 0.1rem 0;
+        }
+        .tx-tabs__panel:not([hidden]) {
+          animation: tx-tabs-in var(--tx-dur) var(--tx-ease);
+        }
+        .tx-tabs__panel h4 {
+          margin: 0 0 0.4rem;
+          font: 600 18px/1.2 var(--tx-font-display);
+          letter-spacing: -0.02em;
+        }
+        .tx-tabs__panel p {
+          margin: 0;
+          font: 400 14px/1.55 var(--tx-font-display);
+          color: var(--tx-muted);
+        }
+        .tx-tabs__panel:focus-visible {
+          outline: 2px solid var(--tx-accent);
+          outline-offset: 4px;
+          border-radius: 6px;
+        }
+        .tx-tabs__panel .tx-tabs__stat {
+          margin-top: 0.9rem;
+          font: 500 13px/1 var(--tx-font-mono);
+          font-variant-numeric: tabular-nums;
+          color: var(--tx-ink);
+        }
+        @keyframes tx-tabs-in {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-tabs__indicator {
+            transition: none;
+          }
+          .tx-tabs__panel:not([hidden]) {
+            animation: none;
+          }
+        }
+        :root[data-motion="off"] .tx-tabs__indicator {
+          transition: none;
+        }
+        :root[data-motion="off"] .tx-tabs__panel:not([hidden]) {
+          animation: none;
+        }
+      </style>
+      <div class="tx-tabs">
+        <div class="tx-tabs__list" role="tablist" aria-label="Plan details">
+          <button
+            class="tx-tabs__tab"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+          >
+            Overview
+          </button>
+          <button
+            class="tx-tabs__tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Performance
+          </button>
+          <button
+            class="tx-tabs__tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Security
+          </button>
+          <span class="tx-tabs__indicator" aria-hidden="true"></span>
+        </div>
+        <div class="tx-tabs__panel" role="tabpanel" tabindex="0">
+          <h4>Copy-paste ownership</h4>
+          <p>
+            Every component is plain source in your repo. No runtime package, no
+            lock-in.
+          </p>
+          <p class="tx-tabs__stat">0 kB runtime dependency</p>
+        </div>
+        <div class="tx-tabs__panel" role="tabpanel" tabindex="0" hidden>
+          <h4>Transform-only motion</h4>
+          <p>
+            Animations touch only transform and opacity, so they stay on the
+            compositor.
+          </p>
+          <p class="tx-tabs__stat">60 fps · 180–350 ms</p>
+        </div>
+        <div class="tx-tabs__panel" role="tabpanel" tabindex="0" hidden>
+          <h4>Accessible by default</h4>
+          <p>
+            Roving tab index, arrow-key navigation and a visible focus ring on
+            every control.
+          </p>
+          <p class="tx-tabs__stat">WCAG 2.2 AA target</p>
+        </div>
+      </div>
+      <script>
+        (() => {
+          document.querySelectorAll(".tx-tabs").forEach((root) => {
+            if (root.dataset.txReady) return;
+            root.dataset.txReady = "1";
+            const uid =
+              "tx-animated-tabs-" +
+              (document.txInstance = (document.txInstance || 0) + 1);
+
+            const list = root.querySelector('[role="tablist"]');
+            const tabs = [...root.querySelectorAll('[role="tab"]')];
+            const panels = root.querySelectorAll('[role="tabpanel"]');
+            tabs.forEach((tab, i) => {
+              tab.id = uid + "-tab-" + i;
+              panels[i].id = uid + "-panel-" + i;
+              tab.setAttribute("aria-controls", panels[i].id);
+              panels[i].setAttribute("aria-labelledby", tab.id);
+            });
+            const bar = root.querySelector(".tx-tabs__indicator");
+            const place = () => {
+              const t = tabs.find(
+                (x) => x.getAttribute("aria-selected") === "true",
+              );
+              bar.style.setProperty("--x", t.offsetLeft + "px");
+              bar.style.setProperty("--s", t.offsetWidth / 100);
+            };
+            const select = (t, focus) => {
+              tabs.forEach((x) => {
+                const on = x === t;
+                x.setAttribute("aria-selected", on);
+                x.tabIndex = on ? 0 : -1;
+                root.querySelector(
+                  "#" + x.getAttribute("aria-controls"),
+                ).hidden = !on;
+              });
+              if (focus) t.focus();
+              place();
+            };
+            tabs.forEach((t) => t.addEventListener("click", () => select(t)));
+            list.addEventListener("keydown", (e) => {
+              const i = tabs.indexOf(document.activeElement);
+              if (i < 0) return;
+              const map = {
+                ArrowRight: i + 1,
+                ArrowLeft: i - 1,
+                Home: 0,
+                End: tabs.length - 1,
+              };
+              if (!(e.key in map)) return;
+              e.preventDefault();
+              select(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+            });
+            place();
+            if (document.fonts) document.fonts.ready.then(place);
+            new ResizeObserver(place).observe(list);
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>
