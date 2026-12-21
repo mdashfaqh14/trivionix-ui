@@ -1,0 +1,25 @@
+import { expect } from "@playwright/test";
+import { runComponentSuite } from "../harness";
+runComponentSuite("select", {
+  async interact(root) {
+    const trigger = root.getByRole("combobox");
+    await trigger.click();
+    await root.getByRole("option", { name: "Cedar Pass" }).click();
+    await expect(trigger).toContainText("Cedar Pass");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+  async keyboard(root) {
+    const trigger = root.getByRole("combobox");
+    await trigger.press("End");
+    await trigger.press("Escape");
+    await expect(trigger).toContainText("Beacon Hill");
+    await trigger.press("c");
+    await trigger.press("o");
+    await trigger.press("Enter");
+    await expect(trigger).toContainText("Coastal Path");
+    await trigger.press("ArrowDown");
+    await trigger.press("ArrowDown");
+    await trigger.press("Space");
+    await expect(trigger).toContainText("North Ridge");
+  },
+});

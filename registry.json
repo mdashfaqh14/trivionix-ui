@@ -312,6 +312,24 @@
       ]
     },
     {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "Choose a trail route from a listbox that separates the highlighted row from the saved choice.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/select/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/select.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea-autosize",
       "type": "registry:component",
       "title": "Textarea Autosize",

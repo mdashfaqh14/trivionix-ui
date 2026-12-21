@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Select</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-select {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-select:focus-visible,
+      .tx-select :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-select button {
+        cursor: pointer;
+      }
+      .tx-select {
+        width: 19rem;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        padding: 14px;
+      }
+      .tx-select label {
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .tx-select button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 8px;
+        padding: 10px 14px;
+        background: var(--tx-canvas);
+        border: 1px solid var(--tx-muted);
+        border-radius: calc(var(--tx-radius) * 0.7);
+        overflow-wrap: anywhere;
+        text-align: start;
+      }
+      .tx-select span {
+        font-size: 19px;
+        line-height: 1;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-select [aria-expanded="true"] span {
+        transform: rotate(180deg);
+      }
+      .tx-select ul {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        max-height: 13rem;
+        overflow: auto;
+      }
+      .tx-select li {
+        padding: 9px 12px;
+        cursor: pointer;
+        border-inline-start: 3px solid transparent;
+        overflow-wrap: anywhere;
+      }
+      .tx-select li:hover,
+      .tx-select li[data-active="true"] {
+        background: var(--tx-surface-2);
+      }
+      .tx-select li[data-active="true"] {
+        border-color: var(--tx-accent);
+      }
+      .tx-select li[aria-selected="true"]::after {
+        content: "✓";
+        float: right;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-select,
+        .tx-select * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-select,
+      .tx-select[data-motion="off"],
+      [data-motion="off"] .tx-select *,
+      .tx-select[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-select">
+        <label>Trail route</label
+        ><input type="hidden" name="route" value="Beacon Hill" /><button
+          type="button"
+          role="combobox"
+          aria-label="Trail route"
+          aria-expanded="false"
+        >
+          Beacon Hill<span aria-hidden="true">⌄</span>
+        </button>
+        <ul role="listbox" aria-label="Trail route" hidden>
+          <li role="option" aria-selected="true">Beacon Hill</li>
+          <li role="option" aria-selected="false">Cedar Pass</li>
+          <li role="option" aria-selected="false">Coastal Path</li>
+          <li role="option" aria-selected="false">North Ridge</li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-select").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.querySelector("button"),
+          list = root.querySelector("ul"),
+          field = root.querySelector("input"),
+          items = Array.from(list.children);
+        button.id = "tx-select-" + index;
+        root.querySelector("label").htmlFor = button.id;
+        list.id = button.id + "-list";
+        button.setAttribute("aria-controls", list.id);
+        let active = 0,
+          prefix = "",
+          time = 0;
+        function close() {
+          prefix = "";
+          list.hidden = true;
+          button.setAttribute("aria-expanded", "false");
+          button.removeAttribute("aria-activedescendant");
+        }
+        function highlight(i) {
+          active = i;
+          list.hidden = false;
+          button.setAttribute("aria-expanded", "true");
+          button.setAttribute("aria-activedescendant", items[i].id);
+          items.forEach((item, j) => (item.dataset.active = String(i === j)));
+          items[i].scrollIntoView({ block: "nearest" });
+        }
+        function choose(i) {
+          field.value = items[i].textContent.trim();
+          button.firstChild.textContent = field.value;
+          items.forEach((item, j) =>
+            item.setAttribute("aria-selected", String(j === i)),
+          );
+          field.dispatchEvent(new Event("change", { bubbles: true }));
+          close();
+        }
+        items.forEach((item, i) => {
+          item.id = list.id + "-" + i;
+          item.onmousedown = (e) => e.preventDefault();
+          item.onclick = () => choose(i);
+        });
+        button.onblur = close;
+        button.onclick = () =>
+          list.hidden
+            ? highlight(
+                items.findIndex(
+                  (x) => x.getAttribute("aria-selected") === "true",
+                ),
+              )
+            : close();
+        button.onkeydown = (e) => {
+          const k = e.key;
+          if (k === "Escape") {
+            close();
+            return;
+          }
+          if (k === "Enter" || k === " ") {
+            e.preventDefault();
+            if (list.hidden) button.click();
+            else choose(active);
+            return;
+          }
+          if (["ArrowDown", "ArrowUp", "Home", "End"].includes(k)) {
+            e.preventDefault();
+            prefix = "";
+            if (k === "Home") highlight(0);
+            else if (k === "End") highlight(items.length - 1);
+            else if (list.hidden) button.click();
+            else
+              highlight(
+                (active + (k === "ArrowDown" ? 1 : -1) + items.length) %
+                  items.length,
+              );
+            return;
+          }
+          if (k.length !== 1 || e.altKey || e.metaKey || e.ctrlKey) return;
+          e.preventDefault();
+          prefix = (Date.now() - time < 650 ? prefix : "") + k.toLowerCase();
+          time = Date.now();
+          const i = items.findIndex((x) =>
+            x.textContent.trim().toLowerCase().startsWith(prefix),
+          );
+          if (i >= 0) highlight(i);
+        };
+      });
+    </script>
+  </body>
+</html>

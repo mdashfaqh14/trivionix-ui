@@ -715,6 +715,57 @@
       "defaultValue": "{}"
     }
   ],
+  "select": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible field name.",
+      "defaultValue": "Trail route"
+    },
+    {
+      "name": "options",
+      "type": "string[]",
+      "required": false,
+      "description": "Distinct options in order.",
+      "defaultValue": "[\"Beacon Hill\", \"Cedar Pass\", \"Coastal Path\", \"North Ridge\"]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial selection.",
+      "defaultValue": "options[0] ?? \"\""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted form name.",
+      "defaultValue": "route"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive a committed choice.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "textarea-autosize": [
     {
       "name": "label",

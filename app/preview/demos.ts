@@ -15,6 +15,7 @@ export const demos: Record<string, {dir:string;load:()=>Promise<{default:Compone
 "input-group": {dir:"registry/primitives/input-group",load:()=>import("@/registry/primitives/input-group/demo")},
 "input": {dir:"registry/primitives/input",load:()=>import("@/registry/primitives/input/demo")},
 "select-native": {dir:"registry/primitives/select-native",load:()=>import("@/registry/primitives/select-native/demo")},
+"select": {dir:"registry/primitives/select",load:()=>import("@/registry/primitives/select/demo")},
 "textarea-autosize": {dir:"registry/primitives/textarea-autosize",load:()=>import("@/registry/primitives/textarea-autosize/demo")},
 "number-ticker": {dir:"registry/text-effects/number-ticker",load:()=>import("@/registry/text-effects/number-ticker/demo")},
 "split-flap": {dir:"registry/text-effects/split-flap",load:()=>import("@/registry/text-effects/split-flap/demo")},
