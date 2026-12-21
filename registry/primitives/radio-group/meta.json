@@ -1,0 +1,79 @@
+{
+  "slug": "radio-group",
+  "title": "Radio Group",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "radio",
+    "group",
+    "format labels"
+  ],
+  "summary": "Pick a report format from a compact list or a stack of outlined cards.",
+  "whyItWorks": [
+    "A single legend labels each independent set.",
+    "Native radios give arrow navigation and Space selection. The selected card carries an accent rule.",
+    "A small dot settles into the selected row. Reduced motion snaps it into place."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "format labels",
+      "card or plain layout",
+      "initial choice"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "radio-group react 360 light trivionix / component contract": true,
+      "radio-group react 360 light obsidian / component contract": true,
+      "radio-group react 360 light aurora / component contract": true,
+      "radio-group react 360 dark trivionix / component contract": true,
+      "radio-group react 360 dark obsidian / component contract": true,
+      "radio-group react 360 dark aurora / component contract": true,
+      "radio-group react 768 light trivionix / component contract": true,
+      "radio-group react 768 light obsidian / component contract": true,
+      "radio-group react 768 light aurora / component contract": true,
+      "radio-group react 768 dark trivionix / component contract": true,
+      "radio-group react 768 dark obsidian / component contract": true,
+      "radio-group react 768 dark aurora / component contract": true,
+      "radio-group react 1440 light trivionix / component contract": true,
+      "radio-group react 1440 light obsidian / component contract": true,
+      "radio-group react 1440 light aurora / component contract": true,
+      "radio-group react 1440 dark trivionix / component contract": true,
+      "radio-group react 1440 dark obsidian / component contract": true,
+      "radio-group react 1440 dark aurora / component contract": true,
+      "radio-group html 360 light trivionix / component contract": true,
+      "radio-group html 360 light obsidian / component contract": true,
+      "radio-group html 360 light aurora / component contract": true,
+      "radio-group html 360 dark trivionix / component contract": true,
+      "radio-group html 360 dark obsidian / component contract": true,
+      "radio-group html 360 dark aurora / component contract": true,
+      "radio-group html 768 light trivionix / component contract": true,
+      "radio-group html 768 light obsidian / component contract": true,
+      "radio-group html 768 light aurora / component contract": true,
+      "radio-group html 768 dark trivionix / component contract": true,
+      "radio-group html 768 dark obsidian / component contract": true,
+      "radio-group html 768 dark aurora / component contract": true,
+      "radio-group html 1440 light trivionix / component contract": true,
+      "radio-group html 1440 light obsidian / component contract": true,
+      "radio-group html 1440 light aurora / component contract": true,
+      "radio-group html 1440 dark trivionix / component contract": true,
+      "radio-group html 1440 dark obsidian / component contract": true,
+      "radio-group html 1440 dark aurora / component contract": true
+    }
+  }
+}
