@@ -17,3 +17,4 @@
 - Phase 2 adds the searchable gallery, component documentation, live theme controls, shareable links and CSS, JSON and shadcn exports.
 - Restrict visual comparisons to bundled Chromium, exercise a 200-entry gallery, and support automatic or custom dark accents.
 - Add button in React and standalone HTML. Send an update with a single action that locks while work is pending.
+- Add button-group in React and standalone HTML. Publish a draft or open a joined disclosure for alternate destinations.

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Button Group</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-button-group {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-button-group:focus-visible,
+      .tx-button-group :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-button-group button {
+        cursor: pointer;
+      }
+      .tx-button-group {
+        text-align: center;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-button-group > div:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .tx-button-group > div + div {
+        flex-direction: column;
+        border-top: 1px solid var(--tx-line);
+      }
+      .tx-button-group button {
+        flex: auto;
+        min-height: 44px;
+        padding: 0 16px;
+        overflow-wrap: anywhere;
+      }
+      .tx-button-group button:hover {
+        background: var(--tx-surface-2);
+      }
+      .tx-button-group > div:first-child button + button {
+        border-inline-start: 1px solid var(--tx-line);
+      }
+      .tx-button-group > div:first-child button:first-child {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+        border-radius: var(--tx-radius) 0 0 var(--tx-radius);
+        font-weight: 650;
+      }
+      .tx-button-group span {
+        display: block;
+        line-height: 1;
+        font-size: 20px;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-button-group [aria-expanded="true"] span {
+        transform: rotate(180deg);
+      }
+      .tx-button-group output:not(:empty) {
+        display: block;
+        font-size: 13px;
+        padding: 8px;
+        color: var(--tx-muted);
+        border-top: 1px solid var(--tx-line);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-button-group,
+        .tx-button-group * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-button-group,
+      .tx-button-group[data-motion="off"],
+      [data-motion="off"] .tx-button-group *,
+      .tx-button-group[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-button-group" role="group" aria-label="Draft actions">
+        <div>
+          <button type="button">Publish</button
+          ><button
+            type="button"
+            aria-label="More actions"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <div hidden>
+          <button type="button">Schedule</button
+          ><button type="button">Save draft</button>
+        </div>
+        <output></output>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-button-group").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const trigger = root.querySelector("[aria-expanded]"),
+          panel = root.children[1];
+        panel.id = "tx-button-group-" + index;
+        trigger.setAttribute("aria-controls", panel.id);
+        function show(open) {
+          panel.hidden = !open;
+          trigger.setAttribute("aria-expanded", String(open));
+        }
+        trigger.onclick = () => show(panel.hidden);
+        root.onfocusout = (e) => {
+          if (!root.contains(e.relatedTarget)) show(false);
+        };
+        root.onkeydown = (e) => {
+          if (!panel.hidden && e.key === "Escape") {
+            e.preventDefault();
+            show(false);
+            trigger.focus();
+          }
+        };
+        root.querySelectorAll("button:not([aria-expanded])").forEach(
+          (button) =>
+            (button.onclick = () => {
+              if (!panel.hidden) trigger.focus();
+              show(false);
+              root.querySelector("output").textContent =
+                "Selected · " + button.textContent.trim();
+            }),
+        );
+      });
+    </script>
+  </body>
+</html>
