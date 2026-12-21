@@ -18,7 +18,9 @@ export default defineConfig({
   ],
   use: { baseURL, launchOptions: { executablePath } },
   webServer: {
-    command: "next build --webpack && next start --hostname 127.0.0.1 --port 3210",
+    env: { TX_GALLERY_FIXTURE: "1" },
+    command:
+      "next build --webpack && next start --hostname 127.0.0.1 --port 3210",
     url: baseURL + "/tokens",
     timeout: 120000,
   },

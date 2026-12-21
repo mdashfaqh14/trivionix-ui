@@ -17,6 +17,7 @@ export type Settings = {
   theme: (typeof themes)[number];
   mode: (typeof modes)[number];
   accent?: string;
+  accentDark?: string;
   accent2?: string;
   bg: (typeof backgrounds)[number];
   texture: (typeof textures)[number];
@@ -50,6 +51,7 @@ export function decode(hash: string): Settings {
     theme: themes.find((t) => t === q.get("theme")) ?? initial.theme,
     mode: modes.find((t) => t === q.get("mode")) ?? initial.mode,
     accent: color("accent"),
+    accentDark: color("accentDark"),
     accent2: color("accent2"),
     bg: backgrounds.find((b) => b === q.get("bg")) ?? initial.bg,
     texture: textures.find((t) => t === q.get("texture")) ?? initial.texture,
@@ -67,11 +69,36 @@ export function encode(s: Settings) {
     if (v !== undefined) q.set(key, String(v).replace(/^#/, ""));
   return q.toString();
 }
+function darkAccent(color: string, canvas: string) {
+  const channels = color
+    .slice(1)
+    .match(/../g)!
+    .map((c) => parseInt(c, 16));
+  let result = color;
+  for (let step = 1; step <= 255 && contrast(result, canvas) < 3; step++) {
+    result =
+      "#" +
+      channels
+        .map((c) =>
+          Math.round(c + ((255 - c) * step) / 255)
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("");
+  }
+  return result;
+}
 export function resolveTheme(s: Settings, mode: "light" | "dark") {
   const vars: Record<string, string> = {
     ...palettes[(s.theme + "-" + mode) as keyof typeof palettes],
   };
-  if (s.accent) vars["--tx-accent"] = s.accent;
+  if (mode === "dark") {
+    vars["--tx-accent"] =
+      s.accentDark ??
+      (s.accent
+        ? darkAccent(s.accent, vars["--tx-canvas"])
+        : vars["--tx-accent"]);
+  } else if (s.accent) vars["--tx-accent"] = s.accent;
   if (s.accent2) vars["--tx-accent-2"] = s.accent2;
   const accent = vars["--tx-accent"];
   const adjusted = contrast(accent, vars["--tx-accent-ink"]) < 4.5;

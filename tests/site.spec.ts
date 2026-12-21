@@ -148,3 +148,65 @@ test("header choices persist and the themed component export is scoped", async (
   expect(copied).toContain("--tx-accent:");
   expect(copied).not.toContain("*, *::before");
 });
+
+test("gallery windows a 200-item catalog and searches outside the window", async ({
+  page,
+}) => {
+  await page.route("**/preview/react/sample-*", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<main></main>" }),
+  );
+  await page.goto("/?fixture=large");
+  const cards = page.locator(".tile");
+  const first = page.getByText("Sample 1", { exact: true });
+  const last = page.getByText("Sample 200", { exact: true });
+  await expect(
+    page.getByRole("status").filter({ hasText: "200 results" }),
+  ).toBeAttached();
+  await expect(first).toBeVisible();
+  await expect(last).toHaveCount(0);
+  await expect.poll(() => cards.count()).toBeLessThan(40);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(last).toBeInViewport();
+  await expect(first).toHaveCount(0);
+  expect(await cards.count()).toBeLessThan(40);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(last).toHaveCount(0);
+  await page.getByRole("searchbox").fill("Sample 200");
+  await expect(cards).toHaveCount(1);
+  await expect(last).toBeVisible();
+});
+
+test("dark accent brightens automatically and supports a shareable override", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/customize#accent=000000&mode=dark");
+  const dark = page.getByLabel("Dark accent", { exact: true });
+  await expect(page.locator(".live")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByText(/Contrast passes/)).toBeVisible();
+  await expect(dark).not.toHaveValue("#000000");
+  await dark.fill("#ffcc00");
+  await expect(page).toHaveURL(/accentDark=ffcc00/);
+  await page.reload();
+  await expect(dark).toHaveValue("#ffcc00");
+  const href = await page.getByText(/shadcn theme/).getAttribute("href");
+  expect(await (await page.request.get(href!)).json()).toMatchObject({
+    cssVars: {
+      light: { "tx-accent": "#000000" },
+      dark: { "tx-accent": "#ffcc00" },
+    },
+  });
+  for (const label of ["Copy CSS", "Copy JSON"]) {
+    await page.getByRole("button", { name: label, exact: true }).click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toContain(
+        label === "Copy CSS"
+          ? "--tx-accent: #ffcc00"
+          : '"accentDark": "#ffcc00"',
+      );
+  }
+  await page.getByText("Use automatic dark accent").click();
+  await expect(page).not.toHaveURL(/accentDark/);
+});

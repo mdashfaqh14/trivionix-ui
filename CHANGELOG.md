@@ -15,3 +15,4 @@
 - Migrated text-reveal to text-effects with React and standalone HTML previews.
 - Pin Latin Inter Tight and JetBrains Mono, wait for fonts before visual comparisons and separate the price from its billing unit.
 - Phase 2 adds the searchable gallery, component documentation, live theme controls, shareable links and CSS, JSON and shadcn exports.
+- Restrict visual comparisons to bundled Chromium, exercise a 200-entry gallery, and support automatic or custom dark accents.
