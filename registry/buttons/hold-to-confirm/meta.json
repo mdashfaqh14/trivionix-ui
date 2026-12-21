@@ -1,0 +1,79 @@
+{
+  "slug": "hold-to-confirm",
+  "title": "Hold to Confirm",
+  "type": "component",
+  "category": "buttons",
+  "tags": [
+    "destructive-action",
+    "press-and-hold",
+    "light-dark"
+  ],
+  "summary": "A destructive-action button that only fires after the user holds it for 1.4 seconds, with an accent fill sweeping left to right as progress. Releasing early springs the fill back; Space and Enter work the same as a pointer hold.",
+  "whyItWorks": [
+    "1 · type: One sans at 15px medium with tight tracking; the hint line drops to 12px muted so the action label stays the only thing read first.",
+    "2 · colour: Neutral surface and a 1px hairline at rest; the single accent appears only as the progress fill, so red literally means 'about to happen'.",
+    "3 · motion & layout: Progress is a transform: scaleX on one layer driven by requestAnimationFrame, and the release uses a 350ms spring curve back to zero."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Idle and confirmed labels (data-label / data-done, or label / confirmedLabel props)",
+      "Hold duration (data-duration / duration, default 1400ms)",
+      "onConfirm handler, or listen for the tx:confirm event in the HTML version"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "hold-to-confirm react 360 light trivionix / component contract": true,
+      "hold-to-confirm react 360 light obsidian / component contract": true,
+      "hold-to-confirm react 360 light aurora / component contract": true,
+      "hold-to-confirm react 360 dark trivionix / component contract": true,
+      "hold-to-confirm react 360 dark obsidian / component contract": true,
+      "hold-to-confirm react 360 dark aurora / component contract": true,
+      "hold-to-confirm react 768 light trivionix / component contract": true,
+      "hold-to-confirm react 768 light obsidian / component contract": true,
+      "hold-to-confirm react 768 light aurora / component contract": true,
+      "hold-to-confirm react 768 dark trivionix / component contract": true,
+      "hold-to-confirm react 768 dark obsidian / component contract": true,
+      "hold-to-confirm react 768 dark aurora / component contract": true,
+      "hold-to-confirm react 1440 light trivionix / component contract": true,
+      "hold-to-confirm react 1440 light obsidian / component contract": true,
+      "hold-to-confirm react 1440 light aurora / component contract": true,
+      "hold-to-confirm react 1440 dark trivionix / component contract": true,
+      "hold-to-confirm react 1440 dark obsidian / component contract": true,
+      "hold-to-confirm react 1440 dark aurora / component contract": true,
+      "hold-to-confirm html 360 light trivionix / component contract": true,
+      "hold-to-confirm html 360 light obsidian / component contract": true,
+      "hold-to-confirm html 360 light aurora / component contract": true,
+      "hold-to-confirm html 360 dark trivionix / component contract": true,
+      "hold-to-confirm html 360 dark obsidian / component contract": true,
+      "hold-to-confirm html 360 dark aurora / component contract": true,
+      "hold-to-confirm html 768 light trivionix / component contract": true,
+      "hold-to-confirm html 768 light obsidian / component contract": true,
+      "hold-to-confirm html 768 light aurora / component contract": true,
+      "hold-to-confirm html 768 dark trivionix / component contract": true,
+      "hold-to-confirm html 768 dark obsidian / component contract": true,
+      "hold-to-confirm html 768 dark aurora / component contract": true,
+      "hold-to-confirm html 1440 light trivionix / component contract": true,
+      "hold-to-confirm html 1440 light obsidian / component contract": true,
+      "hold-to-confirm html 1440 light aurora / component contract": true,
+      "hold-to-confirm html 1440 dark trivionix / component contract": true,
+      "hold-to-confirm html 1440 dark obsidian / component contract": true,
+      "hold-to-confirm html 1440 dark aurora / component contract": true
+    }
+  }
+}
