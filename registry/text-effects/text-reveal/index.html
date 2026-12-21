@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staggered Text Reveal · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-reveal {
+          width: 100%;
+          max-width: 640px;
+          color: var(--tx-ink);
+          font-family: var(--tx-font-display);
+        }
+        .tx-reveal__eyebrow {
+          margin: 0 0 1rem;
+          font: 500 12px/1 var(--tx-font-mono);
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--tx-muted);
+        }
+        .tx-reveal__title {
+          margin: 0 0 1rem;
+          font: 600 clamp(32px, 7vw, 56px)/1.02 var(--tx-font-display);
+          letter-spacing: -0.045em;
+        }
+        .tx-reveal__body {
+          margin: 0 0 1.5rem;
+          max-width: 52ch;
+          font: 400 16px/1.6 var(--tx-font-display);
+          color: var(--tx-muted);
+        }
+        .tx-reveal .w {
+          display: inline-block;
+          overflow: hidden;
+          vertical-align: top;
+          padding-bottom: 0.08em;
+          margin-bottom: -0.08em;
+        }
+        .tx-reveal .w > span {
+          display: inline-block;
+          transform: translateY(105%);
+
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+          transition-delay: calc(var(--i) * 35ms);
+        }
+        .tx-reveal.is-in .w > span {
+          transform: none;
+          opacity: 1;
+        }
+        .tx-reveal.is-reset .w > span {
+          transition: none;
+        }
+        .tx-reveal__replay {
+          display: inline-flex;
+          padding: 0.5rem 0.9rem;
+          border: 1px solid var(--tx-line);
+          border-radius: 999px;
+          background: transparent;
+          color: var(--tx-ink);
+          font: 500 13px/1 var(--tx-font-display);
+          cursor: pointer;
+        }
+        .tx-reveal__replay:focus-visible {
+          outline: 2px solid var(--tx-accent);
+          outline-offset: 3px;
+        }
+        .tx-reveal__accent {
+          color: var(--tx-accent);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-reveal .w > span {
+            transition: none;
+            transform: none;
+            opacity: 1;
+          }
+        }
+        :root[data-motion="off"] .tx-reveal .w > span {
+          transition: none;
+          transform: none;
+          opacity: 1;
+        }
+      </style>
+      <section class="tx-reveal">
+        <p class="tx-reveal__eyebrow">Manifesto</p>
+        <h2 class="tx-reveal__title" data-part="title" data-split>
+          Interfaces should feel built, not generated<span
+            class="tx-reveal__accent"
+            >.</span
+          >
+        </h2>
+        <p class="tx-reveal__body" data-split>
+          Every block in this library starts from a grid, a type scale and one
+          accent. Motion is there to explain state, never to decorate it.
+        </p>
+        <button type="button" class="tx-reveal__replay">Replay</button>
+      </section>
+      <script>
+        (() => {
+          document.querySelectorAll(".tx-reveal").forEach((root) => {
+            if (root.dataset.txReady) return;
+            root.dataset.txReady = "1";
+            const container = root;
+            const uid =
+              "tx-text-reveal-" +
+              (document.txInstance = (document.txInstance || 0) + 1);
+            container.querySelector('[data-part="title"]').id = uid + "-title";
+            container.setAttribute("aria-labelledby", uid + "-title");
+
+            let i = 0;
+            root.querySelectorAll("[data-split]").forEach((el) => {
+              const walk = (node) => {
+                [...node.childNodes].forEach((child) => {
+                  if (child.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    child.textContent.split(/(\s+)/).forEach((part) => {
+                      if (!part) return;
+                      if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                        return;
+                      }
+                      const w = document.createElement("span");
+                      w.className = "w";
+                      const s = document.createElement("span");
+                      s.textContent = part;
+                      s.style.setProperty("--i", i++);
+                      w.appendChild(s);
+                      frag.appendChild(w);
+                    });
+                    child.replaceWith(frag);
+                  } else if (
+                    child.nodeType === 1 &&
+                    !child.classList.contains("w")
+                  ) {
+                    // wrap inline elements (e.g. the accent full stop) as one word
+                    const w = document.createElement("span");
+                    w.className = "w";
+                    const s = document.createElement("span");
+                    s.style.setProperty("--i", i++);
+                    child.replaceWith(w);
+                    s.appendChild(child);
+                    w.appendChild(s);
+                  }
+                });
+              };
+              walk(el);
+            });
+            const io = new IntersectionObserver(
+              (entries) => {
+                if (entries[0].isIntersecting) {
+                  root.classList.add("is-in");
+                  io.disconnect();
+                }
+              },
+              { threshold: 0.35 },
+            );
+            io.observe(root);
+            root
+              .querySelector(".tx-reveal__replay")
+              .addEventListener("click", () => {
+                root.classList.add("is-reset");
+                root.classList.remove("is-in");
+                void root.offsetWidth;
+                root.classList.remove("is-reset");
+                requestAnimationFrame(() => root.classList.add("is-in"));
+              });
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>

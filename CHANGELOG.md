@@ -12,3 +12,4 @@
 - Migrated command-palette to navigation with React and standalone HTML previews.
 - Migrated number-ticker to text-effects with React and standalone HTML previews.
 - Migrated split-flap to text-effects with React and standalone HTML previews.
+- Migrated text-reveal to text-effects with React and standalone HTML previews.
