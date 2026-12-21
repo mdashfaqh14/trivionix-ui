@@ -1,0 +1,79 @@
+{
+  "slug": "command-palette",
+  "title": "Command Palette (⌘K)",
+  "type": "ui-screen",
+  "category": "navigation",
+  "tags": [
+    "cmd-k",
+    "search",
+    "dialog"
+  ],
+  "summary": "A ⌘K / Ctrl+K command palette built on the native dialog element, with live filtering, grouped results and full arrow-key navigation. The active row is marked by a thin accent bar, and choosing an item is announced to screen readers.",
+  "whyItWorks": [
+    "1 · type: A 16px input, 14px result rows and 11px mono group labels and shortcut hints.",
+    "2 · colour: A surface panel on a dimmed backdrop; the selected row is a 6% ink tint plus a 2px accent bar, the palette's only colour.",
+    "3 · motion & layout: It opens with a 280ms rise-and-scale (0.98 → 1); the native dialog gives focus trapping, Esc to close and focus return for free."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Command items (group, label, shortcut, onSelect)",
+      "Placeholder and trigger label",
+      "What happens on select (onSelect / the status text in the HTML version)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "command-palette react 360 light trivionix / component contract": true,
+      "command-palette react 360 light obsidian / component contract": true,
+      "command-palette react 360 light aurora / component contract": true,
+      "command-palette react 360 dark trivionix / component contract": true,
+      "command-palette react 360 dark obsidian / component contract": true,
+      "command-palette react 360 dark aurora / component contract": true,
+      "command-palette react 768 light trivionix / component contract": true,
+      "command-palette react 768 light obsidian / component contract": true,
+      "command-palette react 768 light aurora / component contract": true,
+      "command-palette react 768 dark trivionix / component contract": true,
+      "command-palette react 768 dark obsidian / component contract": true,
+      "command-palette react 768 dark aurora / component contract": true,
+      "command-palette react 1440 light trivionix / component contract": true,
+      "command-palette react 1440 light obsidian / component contract": true,
+      "command-palette react 1440 light aurora / component contract": true,
+      "command-palette react 1440 dark trivionix / component contract": true,
+      "command-palette react 1440 dark obsidian / component contract": true,
+      "command-palette react 1440 dark aurora / component contract": true,
+      "command-palette html 360 light trivionix / component contract": true,
+      "command-palette html 360 light obsidian / component contract": true,
+      "command-palette html 360 light aurora / component contract": true,
+      "command-palette html 360 dark trivionix / component contract": true,
+      "command-palette html 360 dark obsidian / component contract": true,
+      "command-palette html 360 dark aurora / component contract": true,
+      "command-palette html 768 light trivionix / component contract": true,
+      "command-palette html 768 light obsidian / component contract": true,
+      "command-palette html 768 light aurora / component contract": true,
+      "command-palette html 768 dark trivionix / component contract": true,
+      "command-palette html 768 dark obsidian / component contract": true,
+      "command-palette html 768 dark aurora / component contract": true,
+      "command-palette html 1440 light trivionix / component contract": true,
+      "command-palette html 1440 light obsidian / component contract": true,
+      "command-palette html 1440 light aurora / component contract": true,
+      "command-palette html 1440 dark trivionix / component contract": true,
+      "command-palette html 1440 dark obsidian / component contract": true,
+      "command-palette html 1440 dark aurora / component contract": true
+    }
+  }
+}

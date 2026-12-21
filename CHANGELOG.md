@@ -9,3 +9,4 @@
 - Migrated card-fan to cards with React and standalone HTML previews.
 - Migrated tilt-card to cards with React and standalone HTML previews.
 - Migrated animated-tabs to navigation with React and standalone HTML previews.
+- Migrated command-palette to navigation with React and standalone HTML previews.
