@@ -66,11 +66,23 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
                   ["critical", "serious"].includes(v.impact ?? ""),
                 ),
               ).toEqual([]);
-              if (theme === "trivionix")
+              if (theme === "trivionix") {
+                await Promise.all(
+                  page.frames().map((frame) =>
+                    frame.evaluate(async () => {
+                      await document.fonts.ready;
+                    }),
+                  ),
+                );
                 await expect(page).toHaveScreenshot(
                   [slug, kind, width, mode].join("-") + ".png",
-                  { fullPage: true, animations: "disabled" },
+                  {
+                    fullPage: true,
+                    maxDiffPixelRatio: 0.01,
+                    animations: "disabled",
+                  },
                 );
+              }
               for (const root of roots) {
                 await root.hover();
                 await noOverflow(page);

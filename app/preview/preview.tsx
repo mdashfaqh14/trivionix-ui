@@ -1,3 +1,4 @@
+import { Embed } from "./embed";
 import { HtmlFrame } from "./html-frame";
 import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
@@ -63,6 +64,7 @@ export async function Preview({
       texture={texture}
       className="min-h-screen"
     >
+      {query.embedded === "1" && <Embed />}
       {Array.from({ length: count }, (_, i) => (
         <div data-instance={i} key={i}>
           {content(i)}
