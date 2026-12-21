@@ -1,0 +1,79 @@
+{
+  "slug": "magnetic-button",
+  "title": "Magnetic Button",
+  "type": "cta",
+  "category": "buttons",
+  "tags": [
+    "magnetic",
+    "pointer-reactive",
+    "primary-cta"
+  ],
+  "summary": "The single primary CTA, which leans toward the pointer inside a generous hit zone while its label moves a little less for parallax depth. Touch, keyboard and reduced-motion users get a normal, still button.",
+  "whyItWorks": [
+    "1 · type: 15px semibold with -0.01em tracking keeps a short verb-first label crisp on a solid accent fill.",
+    "2 · colour: This is where the 5% accent lives: one red pill with white text (4.8:1 contrast) and nothing else competing beside it.",
+    "3 · motion & layout: Two nested translate3d layers (button 35%, label 12%) eased with a 350ms spring; only mouse pointers trigger it, so it never fights scrolling on touch."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "CTA label text",
+      "CTA href",
+      "Pull strength (data-strength / strength, 0–1)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "magnetic-button react 360 light trivionix / component contract": true,
+      "magnetic-button react 360 light obsidian / component contract": true,
+      "magnetic-button react 360 light aurora / component contract": true,
+      "magnetic-button react 360 dark trivionix / component contract": true,
+      "magnetic-button react 360 dark obsidian / component contract": true,
+      "magnetic-button react 360 dark aurora / component contract": true,
+      "magnetic-button react 768 light trivionix / component contract": true,
+      "magnetic-button react 768 light obsidian / component contract": true,
+      "magnetic-button react 768 light aurora / component contract": true,
+      "magnetic-button react 768 dark trivionix / component contract": true,
+      "magnetic-button react 768 dark obsidian / component contract": true,
+      "magnetic-button react 768 dark aurora / component contract": true,
+      "magnetic-button react 1440 light trivionix / component contract": true,
+      "magnetic-button react 1440 light obsidian / component contract": true,
+      "magnetic-button react 1440 light aurora / component contract": true,
+      "magnetic-button react 1440 dark trivionix / component contract": true,
+      "magnetic-button react 1440 dark obsidian / component contract": true,
+      "magnetic-button react 1440 dark aurora / component contract": true,
+      "magnetic-button html 360 light trivionix / component contract": true,
+      "magnetic-button html 360 light obsidian / component contract": true,
+      "magnetic-button html 360 light aurora / component contract": true,
+      "magnetic-button html 360 dark trivionix / component contract": true,
+      "magnetic-button html 360 dark obsidian / component contract": true,
+      "magnetic-button html 360 dark aurora / component contract": true,
+      "magnetic-button html 768 light trivionix / component contract": true,
+      "magnetic-button html 768 light obsidian / component contract": true,
+      "magnetic-button html 768 light aurora / component contract": true,
+      "magnetic-button html 768 dark trivionix / component contract": true,
+      "magnetic-button html 768 dark obsidian / component contract": true,
+      "magnetic-button html 768 dark aurora / component contract": true,
+      "magnetic-button html 1440 light trivionix / component contract": true,
+      "magnetic-button html 1440 light obsidian / component contract": true,
+      "magnetic-button html 1440 light aurora / component contract": true,
+      "magnetic-button html 1440 dark trivionix / component contract": true,
+      "magnetic-button html 1440 dark obsidian / component contract": true,
+      "magnetic-button html 1440 dark aurora / component contract": true
+    }
+  }
+}

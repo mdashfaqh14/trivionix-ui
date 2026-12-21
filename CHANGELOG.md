@@ -5,3 +5,4 @@
 - Migrated pricing-toggle to blocks with React and standalone HTML previews.
 - Migrated spotlight-bento to blocks with React and standalone HTML previews.
 - Migrated hold-to-confirm to buttons with React and standalone HTML previews.
+- Migrated magnetic-button to buttons with React and standalone HTML previews.

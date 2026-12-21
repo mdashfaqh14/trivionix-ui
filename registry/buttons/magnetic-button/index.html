@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magnetic Button · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-magnetic {
+          display: inline-block;
+          padding: 1.75rem;
+        }
+        .tx-magnetic__btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          padding: 0.95rem 1.5rem;
+          border-radius: 999px;
+          background: var(--tx-accent);
+          color: var(--tx-accent-ink);
+          font: 600 15px/1 var(--tx-font-display);
+          letter-spacing: -0.01em;
+          text-decoration: none;
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+          will-change: transform;
+        }
+        .tx-magnetic__inner {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+        }
+        .tx-magnetic__arrow {
+          width: 16px;
+          height: 16px;
+          transition: transform var(--tx-dur-slow) var(--tx-ease);
+        }
+        .tx-magnetic__btn:hover .tx-magnetic__arrow,
+        .tx-magnetic__btn:focus-visible .tx-magnetic__arrow {
+          transform: translateX(3px);
+        }
+        .tx-magnetic__btn:focus-visible {
+          outline: 2px solid var(--tx-ink);
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-magnetic__btn,
+          .tx-magnetic__inner,
+          .tx-magnetic__arrow {
+            transition: none;
+            transform: none !important;
+          }
+        }
+        :root[data-motion="off"] .tx-magnetic__btn,
+        :root[data-motion="off"] .tx-magnetic__inner,
+        :root[data-motion="off"] .tx-magnetic__arrow {
+          transition: none;
+          transform: none !important;
+        }
+      </style>
+      <div class="tx-magnetic" data-strength="0.35">
+        <a class="tx-magnetic__btn" href="#start">
+          <span class="tx-magnetic__inner"
+            >Start building
+            <svg
+              class="tx-magnetic__arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
+      </div>
+      <script>
+        (() => {
+          const reduced = () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "off";
+          document.querySelectorAll(".tx-magnetic").forEach((zone) => {
+            if (zone.dataset.txReady) return;
+            zone.dataset.txReady = "1";
+            const btn = zone.querySelector(".tx-magnetic__btn");
+            const inner = zone.querySelector(".tx-magnetic__inner");
+            const s = Number(zone.dataset.strength) || 0.35;
+            zone.addEventListener("pointermove", (e) => {
+              if (e.pointerType !== "mouse" || reduced()) return;
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              btn.style.transform =
+                "translate3d(" + dx * s + "px," + dy * s + "px,0)";
+              inner.style.transform =
+                "translate3d(" +
+                dx * s * 0.35 +
+                "px," +
+                dy * s * 0.35 +
+                "px,0)";
+            });
+            zone.addEventListener("pointerleave", () => {
+              btn.style.transform = "";
+              inner.style.transform = "";
+            });
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>
