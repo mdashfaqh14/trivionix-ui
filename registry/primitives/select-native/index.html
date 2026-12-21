@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Select Native</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-select-native {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-select-native:focus-visible,
+      .tx-select-native :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-select-native button {
+        cursor: pointer;
+      }
+      .tx-select-native {
+        display: block;
+        width: 18rem;
+        padding: 14px;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .tx-select-native span {
+        display: block;
+        position: relative;
+        margin-top: 8px;
+      }
+      .tx-select-native select {
+        width: 100%;
+        appearance: none;
+        border-radius: calc(var(--tx-radius) * 0.7);
+        border: 1px solid var(--tx-muted);
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        cursor: pointer;
+        padding: 12px 48px 12px 14px;
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .tx-select-native option {
+        background: var(--tx-surface);
+        color: var(--tx-ink);
+      }
+      .tx-select-native svg {
+        position: absolute;
+        right: 12px;
+        top: calc(50% - 9px);
+        pointer-events: none;
+        fill: none;
+        stroke: var(--tx-ink);
+        stroke-width: 1.8;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-select-native select:focus + svg {
+        transform: scale(1.15);
+        stroke: var(--tx-accent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-select-native,
+        .tx-select-native * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-select-native,
+      .tx-select-native[data-motion="off"],
+      [data-motion="off"] .tx-select-native *,
+      .tx-select-native[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <label class="tx-select-native"
+        >Delivery cadence<span
+          ><select name="cadence">
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option></select
+          ><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+            <path d="M5 7L9 3L13 7M5 11L9 15L13 11" /></svg></span
+      ></label>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-select-native").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        // The native select handles pointer, keyboard and form submission.
+      });
+    </script>
+  </body>
+</html>

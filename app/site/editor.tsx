@@ -119,6 +119,7 @@ export function Editor({ studio, slug }: { studio: Studio; slug: string }) {
           set({
             theme,
             accent: undefined,
+            accentDark: undefined,
             accent2: undefined,
             radius: undefined,
           })
@@ -136,10 +137,19 @@ export function Editor({ studio, slug }: { studio: Studio; slug: string }) {
         ))}
       </div>
       <div className="colors">
-        {(["accent", "accent2"] as const).map((key) => {
+        {(["accent", "accent2", "accentDark"] as const).map((key) => {
           const value =
-            vars[key === "accent" ? "--tx-accent" : "--tx-accent-2"];
-          const title = key === "accent" ? "Accent" : "Accent 2";
+            key === "accent2"
+              ? vars["--tx-accent-2"]
+              : resolveTheme(s, key === "accent" ? "light" : "dark").vars[
+                  "--tx-accent"
+                ];
+          const title =
+            key === "accent"
+              ? "Accent"
+              : key === "accentDark"
+                ? "Dark accent"
+                : "Accent 2";
           return (
             <label key={key}>
               {title}
@@ -156,6 +166,13 @@ export function Editor({ studio, slug }: { studio: Studio; slug: string }) {
           );
         })}
       </div>
+      {s.accentDark ? (
+        <button onClick={() => set({ accentDark: undefined })}>
+          Use automatic dark accent
+        </button>
+      ) : (
+        <small>Dark accent brightens automatically for 3:1 contrast.</small>
+      )}
       <div role="status" className="contrast">
         <strong>
           {failures.length ? "Check contrast" : "Contrast passes"} ·{" "}
@@ -233,7 +250,11 @@ export function Editor({ studio, slug }: { studio: Studio; slug: string }) {
           label="Copy JSON"
           get={() =>
             JSON.stringify(
-              { settings: s, ...resolveTheme(s, mode).vars },
+              {
+                settings: s,
+                accentDark: resolveTheme(s, "dark").vars["--tx-accent"],
+                ...vars,
+              },
               null,
               2,
             )

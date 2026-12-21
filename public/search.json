@@ -99,6 +99,120 @@
     "summary": "A ⌘K / Ctrl+K command palette built on the native dialog element, with live filtering, grouped results and full arrow-key navigation. The active row is marked by a thin accent bar, and choosing an item is announced to screen readers."
   },
   {
+    "slug": "button-group",
+    "title": "Button Group",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "button",
+      "group",
+      "actions"
+    ],
+    "summary": "Publish a draft or open a joined disclosure for alternate destinations."
+  },
+  {
+    "slug": "button",
+    "title": "Button",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "button",
+      "variant"
+    ],
+    "summary": "Send an update with a single action that locks while work is pending."
+  },
+  {
+    "slug": "checkbox",
+    "title": "Checkbox",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "checkbox",
+      "initial state"
+    ],
+    "summary": "Turn a mixed selection into a clear yes or no with a two-stroke checkmark."
+  },
+  {
+    "slug": "combobox",
+    "title": "Combobox",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "combobox",
+      "teams"
+    ],
+    "summary": "Search a crew directory asynchronously and collect one or more teams in removable chips."
+  },
+  {
+    "slug": "icon-button",
+    "title": "Icon Button",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "icon",
+      "button",
+      "tooltip"
+    ],
+    "summary": "Keep a reading list close with a square bookmark toggle and a dismissible tooltip."
+  },
+  {
+    "slug": "input-group",
+    "title": "Input Group",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "group",
+      "scope"
+    ],
+    "summary": "Search a named collection with a shortcut hint that changes while you type."
+  },
+  {
+    "slug": "input",
+    "title": "Input",
+    "category": "primitives",
+    "tags": [
+      "field",
+      "clear",
+      "text"
+    ],
+    "summary": "Edit a project slug between fixed path segments and clear it without losing focus."
+  },
+  {
+    "slug": "select-native",
+    "title": "Select Native",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "select",
+      "native",
+      "choices"
+    ],
+    "summary": "Set a delivery cadence with the platform picker and a compact paired chevron."
+  },
+  {
+    "slug": "select",
+    "title": "Select",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "select",
+      "routes"
+    ],
+    "summary": "Choose a trail route from a listbox that separates the highlighted row from the saved choice."
+  },
+  {
+    "slug": "textarea-autosize",
+    "title": "Textarea Autosize",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "textarea",
+      "autosize",
+      "limit"
+    ],
+    "summary": "Write a field note in a growing text area with a live character budget."
+  },
+  {
     "slug": "number-ticker",
     "title": "Number Ticker Stats",
     "category": "text-effects",

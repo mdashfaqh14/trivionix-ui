@@ -1,0 +1,79 @@
+{
+  "slug": "button-group",
+  "title": "Button Group",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "button",
+    "group",
+    "actions"
+  ],
+  "summary": "Publish a draft or open a joined disclosure for alternate destinations.",
+  "whyItWorks": [
+    "A shared outline groups related actions without adding another primary fill.",
+    "The split layout reveals secondary actions in reading order. The joined layout keeps them visible.",
+    "Tab moves between buttons, Enter runs an action and Escape closes the disclosure and restores focus."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "actions",
+      "group name",
+      "split layout"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "button-group react 360 light trivionix / component contract": true,
+      "button-group react 360 light obsidian / component contract": true,
+      "button-group react 360 light aurora / component contract": true,
+      "button-group react 360 dark trivionix / component contract": true,
+      "button-group react 360 dark obsidian / component contract": true,
+      "button-group react 360 dark aurora / component contract": true,
+      "button-group react 768 light trivionix / component contract": true,
+      "button-group react 768 light obsidian / component contract": true,
+      "button-group react 768 light aurora / component contract": true,
+      "button-group react 768 dark trivionix / component contract": true,
+      "button-group react 768 dark obsidian / component contract": true,
+      "button-group react 768 dark aurora / component contract": true,
+      "button-group react 1440 light trivionix / component contract": true,
+      "button-group react 1440 light obsidian / component contract": true,
+      "button-group react 1440 light aurora / component contract": true,
+      "button-group react 1440 dark trivionix / component contract": true,
+      "button-group react 1440 dark obsidian / component contract": true,
+      "button-group react 1440 dark aurora / component contract": true,
+      "button-group html 360 light trivionix / component contract": true,
+      "button-group html 360 light obsidian / component contract": true,
+      "button-group html 360 light aurora / component contract": true,
+      "button-group html 360 dark trivionix / component contract": true,
+      "button-group html 360 dark obsidian / component contract": true,
+      "button-group html 360 dark aurora / component contract": true,
+      "button-group html 768 light trivionix / component contract": true,
+      "button-group html 768 light obsidian / component contract": true,
+      "button-group html 768 light aurora / component contract": true,
+      "button-group html 768 dark trivionix / component contract": true,
+      "button-group html 768 dark obsidian / component contract": true,
+      "button-group html 768 dark aurora / component contract": true,
+      "button-group html 1440 light trivionix / component contract": true,
+      "button-group html 1440 light obsidian / component contract": true,
+      "button-group html 1440 light aurora / component contract": true,
+      "button-group html 1440 dark trivionix / component contract": true,
+      "button-group html 1440 dark obsidian / component contract": true,
+      "button-group html 1440 dark aurora / component contract": true
+    }
+  }
+}

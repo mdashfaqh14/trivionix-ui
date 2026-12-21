@@ -395,6 +395,537 @@
       "defaultValue": null
     }
   ],
+  "button-group": [
+    {
+      "name": "actions",
+      "type": "string[]",
+      "required": false,
+      "description": "Unique labels in priority order.",
+      "defaultValue": "[\"Publish\", \"Schedule\", \"Save draft\"]"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible group name.",
+      "defaultValue": "Draft actions"
+    },
+    {
+      "name": "split",
+      "type": "boolean",
+      "required": false,
+      "description": "Collapse secondary actions into a disclosure.",
+      "defaultValue": "true"
+    },
+    {
+      "name": "onAction",
+      "type": "((action: string) => void)",
+      "required": false,
+      "description": "Receive the activated label.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "button": [
+    {
+      "name": "variant",
+      "type": "\"accent\" | \"outline\" | \"ghost\" | \"soft\" | \"link\"",
+      "required": false,
+      "description": "Choose the action hierarchy.",
+      "defaultValue": "accent"
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": "Set the target size.",
+      "defaultValue": "md"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Action label.",
+      "defaultValue": "Send update"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "Block activation while pending.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "description": "Pending label.",
+      "defaultValue": "Sending…"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable interaction.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "required": false,
+      "description": "Native button behavior.",
+      "defaultValue": "button"
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "required": false,
+      "description": "Handle activation.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "checkbox": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Clickable label.",
+      "defaultValue": "Include all trail notes"
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean | \"mixed\"",
+      "required": false,
+      "description": "Initial checkbox state.",
+      "defaultValue": "mixed"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name.",
+      "defaultValue": "notes"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Submitted value when checked.",
+      "defaultValue": "all"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Disable the field.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "((checked: boolean) => void)",
+      "required": false,
+      "description": "Receive user changes.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "combobox": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label.",
+      "defaultValue": "Field crews"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "description": "Allow multiple teams.",
+      "defaultValue": "true"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted field name for each choice.",
+      "defaultValue": "crew"
+    },
+    {
+      "name": "loadOptions",
+      "type": "((query: string) => Promise<string[]>)",
+      "required": false,
+      "description": "Return distinct team names asynchronously.",
+      "defaultValue": null
+    },
+    {
+      "name": "onValueChange",
+      "type": "((choices: string[]) => void)",
+      "required": false,
+      "description": "Receive the new selection.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "icon-button": [
+    {
+      "name": "tooltip",
+      "type": "string",
+      "required": false,
+      "description": "Visible hint and accessible control name.",
+      "defaultValue": "Bookmark note"
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Decorative glyph.",
+      "defaultValue": "(\n    <svg\n      aria-hidden=\"true\"\n      width=\"22\"\n      height=\"22\"\n      viewBox=\"0 0 24 24\"\n      stroke=\"currentColor\"\n      fill=\"none\"\n    >\n      <path d=\"M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z\" />\n    </svg>\n  )"
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "required": false,
+      "description": "Initial toggle state.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "onPressedChange",
+      "type": "((pressed: boolean) => void)",
+      "required": false,
+      "description": "Receive toggle changes.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "input-group": [
+    {
+      "name": "addon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading collection label.",
+      "defaultValue": "Files"
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional trailing content before the hint.",
+      "defaultValue": "null"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Prompt and accessible search label.",
+      "defaultValue": "Find a file"
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "required": false,
+      "description": "Single printable focus key.",
+      "defaultValue": "/"
+    },
+    {
+      "name": "onQuery",
+      "type": "((query: string) => void)",
+      "required": false,
+      "description": "Receive query changes.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "input": [
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading slot.",
+      "defaultValue": "notes/"
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Trailing slot.",
+      "defaultValue": ".md"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible input label.",
+      "defaultValue": "Note slug"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial slug.",
+      "defaultValue": "trail-log"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name.",
+      "defaultValue": "slug"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive edits and clears.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "select-native": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label.",
+      "defaultValue": "Delivery cadence"
+    },
+    {
+      "name": "options",
+      "type": "string[]",
+      "required": false,
+      "description": "Available choices in display order.",
+      "defaultValue": "[\"Daily\", \"Weekly\", \"Monthly\"]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial option.",
+      "defaultValue": "options[0]"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name.",
+      "defaultValue": "cadence"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive the selected option.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "select": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible field name.",
+      "defaultValue": "Trail route"
+    },
+    {
+      "name": "options",
+      "type": "string[]",
+      "required": false,
+      "description": "Distinct options in order.",
+      "defaultValue": "[\"Beacon Hill\", \"Cedar Pass\", \"Coastal Path\", \"North Ridge\"]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial selection.",
+      "defaultValue": "options[0] ?? \"\""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted form name.",
+      "defaultValue": "route"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive a committed choice.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
+  "textarea-autosize": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible field name.",
+      "defaultValue": "Field note"
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": false,
+      "description": "Maximum number of UTF-16 code units.",
+      "defaultValue": "240"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial note.",
+      "defaultValue": "Survey the north ridge before sunset."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted field name.",
+      "defaultValue": "note"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive the edited note.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "number-ticker": [
     {
       "name": "stats",

@@ -1,0 +1,78 @@
+{
+  "slug": "input-group",
+  "title": "Input Group",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "group",
+    "scope"
+  ],
+  "summary": "Search a named collection with a shortcut hint that changes while you type.",
+  "whyItWorks": [
+    "A separate leading scope and trailing keyboard key frame the query.",
+    "Press / outside editable fields to jump to the first search box. Escape clears and releases focus.",
+    "A quiet surface and an inset divider keep the scope distinct from typed text."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "scope",
+      "hint",
+      "search prompt"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "input-group react 360 light trivionix / component contract": true,
+      "input-group react 360 light obsidian / component contract": true,
+      "input-group react 360 light aurora / component contract": true,
+      "input-group react 360 dark trivionix / component contract": true,
+      "input-group react 360 dark obsidian / component contract": true,
+      "input-group react 360 dark aurora / component contract": true,
+      "input-group react 768 light trivionix / component contract": true,
+      "input-group react 768 light obsidian / component contract": true,
+      "input-group react 768 light aurora / component contract": true,
+      "input-group react 768 dark trivionix / component contract": true,
+      "input-group react 768 dark obsidian / component contract": true,
+      "input-group react 768 dark aurora / component contract": true,
+      "input-group react 1440 light trivionix / component contract": true,
+      "input-group react 1440 light obsidian / component contract": true,
+      "input-group react 1440 light aurora / component contract": true,
+      "input-group react 1440 dark trivionix / component contract": true,
+      "input-group react 1440 dark obsidian / component contract": true,
+      "input-group react 1440 dark aurora / component contract": true,
+      "input-group html 360 light trivionix / component contract": true,
+      "input-group html 360 light obsidian / component contract": true,
+      "input-group html 360 light aurora / component contract": true,
+      "input-group html 360 dark trivionix / component contract": true,
+      "input-group html 360 dark obsidian / component contract": true,
+      "input-group html 360 dark aurora / component contract": true,
+      "input-group html 768 light trivionix / component contract": true,
+      "input-group html 768 light obsidian / component contract": true,
+      "input-group html 768 light aurora / component contract": true,
+      "input-group html 768 dark trivionix / component contract": true,
+      "input-group html 768 dark obsidian / component contract": true,
+      "input-group html 768 dark aurora / component contract": true,
+      "input-group html 1440 light trivionix / component contract": true,
+      "input-group html 1440 light obsidian / component contract": true,
+      "input-group html 1440 light aurora / component contract": true,
+      "input-group html 1440 dark trivionix / component contract": true,
+      "input-group html 1440 dark obsidian / component contract": true,
+      "input-group html 1440 dark aurora / component contract": true
+    }
+  }
+}

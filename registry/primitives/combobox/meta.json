@@ -1,0 +1,78 @@
+{
+  "slug": "combobox",
+  "title": "Combobox",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "combobox",
+    "teams"
+  ],
+  "summary": "Search a crew directory asynchronously and collect one or more teams in removable chips.",
+  "whyItWorks": [
+    "The input retains focus while the active descendant follows arrow keys. Enter toggles a team and Escape closes the list.",
+    "New searches supersede older responses. A live status announces pending, empty and failed lookups.",
+    "Backspace removes the last chip from an empty field. Each selected team also has a named remove button."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "teams",
+      "async loader",
+      "multiple selection"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "combobox react 360 light trivionix / component contract": true,
+      "combobox react 360 light obsidian / component contract": true,
+      "combobox react 360 light aurora / component contract": true,
+      "combobox react 360 dark trivionix / component contract": true,
+      "combobox react 360 dark obsidian / component contract": true,
+      "combobox react 360 dark aurora / component contract": true,
+      "combobox react 768 light trivionix / component contract": true,
+      "combobox react 768 light obsidian / component contract": true,
+      "combobox react 768 light aurora / component contract": true,
+      "combobox react 768 dark trivionix / component contract": true,
+      "combobox react 768 dark obsidian / component contract": true,
+      "combobox react 768 dark aurora / component contract": true,
+      "combobox react 1440 light trivionix / component contract": true,
+      "combobox react 1440 light obsidian / component contract": true,
+      "combobox react 1440 light aurora / component contract": true,
+      "combobox react 1440 dark trivionix / component contract": true,
+      "combobox react 1440 dark obsidian / component contract": true,
+      "combobox react 1440 dark aurora / component contract": true,
+      "combobox html 360 light trivionix / component contract": true,
+      "combobox html 360 light obsidian / component contract": true,
+      "combobox html 360 light aurora / component contract": true,
+      "combobox html 360 dark trivionix / component contract": true,
+      "combobox html 360 dark obsidian / component contract": true,
+      "combobox html 360 dark aurora / component contract": true,
+      "combobox html 768 light trivionix / component contract": true,
+      "combobox html 768 light obsidian / component contract": true,
+      "combobox html 768 light aurora / component contract": true,
+      "combobox html 768 dark trivionix / component contract": true,
+      "combobox html 768 dark obsidian / component contract": true,
+      "combobox html 768 dark aurora / component contract": true,
+      "combobox html 1440 light trivionix / component contract": true,
+      "combobox html 1440 light obsidian / component contract": true,
+      "combobox html 1440 light aurora / component contract": true,
+      "combobox html 1440 dark trivionix / component contract": true,
+      "combobox html 1440 dark obsidian / component contract": true,
+      "combobox html 1440 dark aurora / component contract": true
+    }
+  }
+}

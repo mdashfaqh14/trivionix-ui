@@ -14,20 +14,21 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useState, useRef, type CSSProperties } from "react";
-import index from "@/public/search.json";
+import type index from "@/public/search.json";
 import { Shell } from "./shell";
 import { useSettings, type Studio } from "./use-settings";
 import { resolveTheme } from "./theme";
 
 const categories = {
   all: LayoutGrid,
+  primitives: Layers,
   blocks: Boxes,
   buttons: MousePointer2,
   cards: Layers,
   navigation: PanelTop,
   "text-effects": Type,
 };
-const tags = Array.from(new Set(index.flatMap((i) => i.tags))).sort();
+
 const order = [
   "card-fan",
   "magnetic-button",
@@ -44,7 +45,7 @@ const order = [
 ];
 const rank = (slug: string) =>
   order.includes(slug) ? order.indexOf(slug) : order.length;
-const catalog = [...index].sort((a, b) => rank(a.slug) - rank(b.slug));
+
 const pretty = (v: string) =>
   v.replaceAll("-", " ").replace(/\b\w/g, (l) => l.toUpperCase());
 
@@ -247,7 +248,9 @@ function Grid({ items, studio }: { items: typeof index; studio: Studio }) {
     </div>
   );
 }
-export default function Gallery() {
+export default function Gallery({ entries }: { entries: typeof index }) {
+  const tags = Array.from(new Set(entries.flatMap((i) => i.tags))).sort();
+  const catalog = [...entries].sort((a, b) => rank(a.slug) - rank(b.slug));
   const studio = useSettings();
   const [query, search] = useState("");
   const [category, choose] = useState("all");

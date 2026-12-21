@@ -204,6 +204,186 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:component",
+      "title": "Button Group",
+      "description": "Publish a draft or open a joined disclosure for alternate destinations.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/button-group/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Send an update with a single action that locks while work is pending.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/button/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "Turn a mixed selection into a clear yes or no with a two-stroke checkmark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/checkbox/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Search a crew directory asynchronously and collect one or more teams in removable chips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/combobox/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:component",
+      "title": "Icon Button",
+      "description": "Keep a reading list close with a square bookmark toggle and a dismissible tooltip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/icon-button/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:component",
+      "title": "Input Group",
+      "description": "Search a named collection with a shortcut hint that changes while you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input-group/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "Edit a project slug between fixed path segments and clear it without losing focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-native",
+      "type": "registry:component",
+      "title": "Select Native",
+      "description": "Set a delivery cadence with the platform picker and a compact paired chevron.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/select-native/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/select-native.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "Choose a trail route from a listbox that separates the highlighted row from the saved choice.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/select/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea-autosize",
+      "type": "registry:component",
+      "title": "Textarea Autosize",
+      "description": "Write a field note in a growing text area with a live character budget.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/textarea-autosize/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/textarea-autosize.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-ticker",
       "type": "registry:component",
       "title": "Number Ticker Stats",

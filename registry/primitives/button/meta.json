@@ -1,0 +1,78 @@
+{
+  "slug": "button",
+  "title": "Button",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "button",
+    "variant"
+  ],
+  "summary": "Send an update with a single action that locks while work is pending.",
+  "whyItWorks": [
+    "A forward arrow moves on hover to suggest dispatch.",
+    "Five finishes share three target sizes and one focus treatment.",
+    "Enter and Space use native activation. A busy label replaces the arrow and prevents repeat submission."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "variant",
+      "size",
+      "action and pending labels"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "button react 360 light trivionix / component contract": true,
+      "button react 360 light obsidian / component contract": true,
+      "button react 360 light aurora / component contract": true,
+      "button react 360 dark trivionix / component contract": true,
+      "button react 360 dark obsidian / component contract": true,
+      "button react 360 dark aurora / component contract": true,
+      "button react 768 light trivionix / component contract": true,
+      "button react 768 light obsidian / component contract": true,
+      "button react 768 light aurora / component contract": true,
+      "button react 768 dark trivionix / component contract": true,
+      "button react 768 dark obsidian / component contract": true,
+      "button react 768 dark aurora / component contract": true,
+      "button react 1440 light trivionix / component contract": true,
+      "button react 1440 light obsidian / component contract": true,
+      "button react 1440 light aurora / component contract": true,
+      "button react 1440 dark trivionix / component contract": true,
+      "button react 1440 dark obsidian / component contract": true,
+      "button react 1440 dark aurora / component contract": true,
+      "button html 360 light trivionix / component contract": true,
+      "button html 360 light obsidian / component contract": true,
+      "button html 360 light aurora / component contract": true,
+      "button html 360 dark trivionix / component contract": true,
+      "button html 360 dark obsidian / component contract": true,
+      "button html 360 dark aurora / component contract": true,
+      "button html 768 light trivionix / component contract": true,
+      "button html 768 light obsidian / component contract": true,
+      "button html 768 light aurora / component contract": true,
+      "button html 768 dark trivionix / component contract": true,
+      "button html 768 dark obsidian / component contract": true,
+      "button html 768 dark aurora / component contract": true,
+      "button html 1440 light trivionix / component contract": true,
+      "button html 1440 light obsidian / component contract": true,
+      "button html 1440 light aurora / component contract": true,
+      "button html 1440 dark trivionix / component contract": true,
+      "button html 1440 dark obsidian / component contract": true,
+      "button html 1440 dark aurora / component contract": true
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Textarea Autosize</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-textarea-autosize {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-textarea-autosize:focus-visible,
+      .tx-textarea-autosize :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-textarea-autosize button {
+        cursor: pointer;
+      }
+      .tx-textarea-autosize {
+        width: 24rem;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        padding: 16px;
+      }
+      .tx-textarea-autosize header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 650;
+      }
+      .tx-textarea-autosize output {
+        font: 500 12px/1.5 var(--tx-font-mono);
+        color: var(--tx-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-textarea-autosize textarea {
+        display: block;
+        field-sizing: content;
+        min-height: 3em;
+        width: 100%;
+        background: transparent;
+        resize: none;
+        overflow: hidden;
+        line-height: 1.5;
+        margin-top: 12px;
+      }
+      .tx-textarea-autosize label::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-inline-end: 8px;
+        background: var(--tx-accent);
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-textarea-autosize:focus-within label::before {
+        transform: scale(1.4);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-textarea-autosize,
+        .tx-textarea-autosize * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-textarea-autosize,
+      .tx-textarea-autosize[data-motion="off"],
+      [data-motion="off"] .tx-textarea-autosize *,
+      .tx-textarea-autosize[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-textarea-autosize">
+        <header><label>Field note</label><output></output></header>
+        <textarea rows="2" name="note" maxlength="240">
+Survey the north ridge before sunset.</textarea>
+      </div>
+    </main>
+    <script>
+      document
+        .querySelectorAll(".tx-textarea-autosize")
+        .forEach((root, index) => {
+          if (root.hasAttribute("data-tx-ready")) return;
+          root.dataset.txReady = "";
+          const field = root.querySelector("textarea"),
+            counter = root.querySelector("output");
+          field.id = "tx-textarea-autosize-" + index;
+          root.querySelector("label").htmlFor = field.id;
+          counter.id = field.id + "-count";
+          field.setAttribute("aria-describedby", counter.id);
+          function update() {
+            counter.textContent = field.value.length + " / " + field.maxLength;
+            if (!CSS.supports("field-sizing", "content")) {
+              field.style.height = "auto";
+              field.style.height = field.scrollHeight + "px";
+            }
+          }
+          field.oninput = update;
+          update();
+          if (!CSS.supports("field-sizing", "content"))
+            new ResizeObserver(update).observe(root);
+        });
+    </script>
+  </body>
+</html>

@@ -1,6 +1,13 @@
 import { monitorMotion, assertReducedMotion } from "./motion";
-import { test, expect, type Page, type Locator } from "@playwright/test";
+import {
+  chromium,
+  test,
+  expect,
+  type Page,
+  type Locator,
+} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+let noted = false;
 type Action = (root: Locator, page: Page) => Promise<void>;
 type ComponentSpec = { ready?: Action; interact: Action; keyboard: Action };
 async function noOverflow(page: Page) {
@@ -66,7 +73,17 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
                   ["critical", "serious"].includes(v.impact ?? ""),
                 ),
               ).toEqual([]);
-              if (theme === "trivionix") {
+              const executable =
+                test.info().project.use.launchOptions?.executablePath;
+              if (executable && executable !== chromium.executablePath()) {
+                if (!noted)
+                  console.info(
+                    "Skipping visual comparisons: using external Chromium at " +
+                      executable +
+                      ". Snapshots require Playwright’s bundled Chromium.",
+                  );
+                noted = true;
+              } else if (theme === "trivionix") {
                 await Promise.all(
                   page.frames().map((frame) =>
                     frame.evaluate(async () => {

@@ -15,3 +15,14 @@
 - Migrated text-reveal to text-effects with React and standalone HTML previews.
 - Pin Latin Inter Tight and JetBrains Mono, wait for fonts before visual comparisons and separate the price from its billing unit.
 - Phase 2 adds the searchable gallery, component documentation, live theme controls, shareable links and CSS, JSON and shadcn exports.
+- Restrict visual comparisons to bundled Chromium, exercise a 200-entry gallery, and support automatic or custom dark accents.
+- Add button in React and standalone HTML. Send an update with a single action that locks while work is pending.
+- Add button-group in React and standalone HTML. Publish a draft or open a joined disclosure for alternate destinations.
+- Add icon-button in React and standalone HTML. Keep a reading list close with a square bookmark toggle and a dismissible tooltip.
+- Add input in React and standalone HTML. Edit a project slug between fixed path segments and clear it without losing focus.
+- Add input-group in React and standalone HTML. Search a named collection with a shortcut hint that changes while you type.
+- Add textarea-autosize in React and standalone HTML. Write a field note in a growing text area with a live character budget.
+- Add select-native in React and standalone HTML. Set a delivery cadence with the platform picker and a compact paired chevron.
+- Add select in React and standalone HTML. Choose a trail route from a listbox that separates the highlighted row from the saved choice.
+- Add combobox in React and standalone HTML. Search a crew directory asynchronously and collect one or more teams in removable chips.
+- Add checkbox in React and standalone HTML. Turn a mixed selection into a clear yes or no with a two-stroke checkmark.

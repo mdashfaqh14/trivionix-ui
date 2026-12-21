@@ -1,0 +1,78 @@
+{
+  "slug": "select",
+  "title": "Select",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "select",
+    "routes"
+  ],
+  "summary": "Choose a trail route from a listbox that separates the highlighted row from the saved choice.",
+  "whyItWorks": [
+    "The current route carries a check while a leading rule marks keyboard focus.",
+    "Type a prefix or use arrows, Home and End to explore. Enter or Space commits and Escape cancels.",
+    "Focus stays on the trigger. Active descendants expose each move and the disclosure turns without shifting the label."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "routes",
+      "default selection",
+      "field name"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "select react 360 light trivionix / component contract": true,
+      "select react 360 light obsidian / component contract": true,
+      "select react 360 light aurora / component contract": true,
+      "select react 360 dark trivionix / component contract": true,
+      "select react 360 dark obsidian / component contract": true,
+      "select react 360 dark aurora / component contract": true,
+      "select react 768 light trivionix / component contract": true,
+      "select react 768 light obsidian / component contract": true,
+      "select react 768 light aurora / component contract": true,
+      "select react 768 dark trivionix / component contract": true,
+      "select react 768 dark obsidian / component contract": true,
+      "select react 768 dark aurora / component contract": true,
+      "select react 1440 light trivionix / component contract": true,
+      "select react 1440 light obsidian / component contract": true,
+      "select react 1440 light aurora / component contract": true,
+      "select react 1440 dark trivionix / component contract": true,
+      "select react 1440 dark obsidian / component contract": true,
+      "select react 1440 dark aurora / component contract": true,
+      "select html 360 light trivionix / component contract": true,
+      "select html 360 light obsidian / component contract": true,
+      "select html 360 light aurora / component contract": true,
+      "select html 360 dark trivionix / component contract": true,
+      "select html 360 dark obsidian / component contract": true,
+      "select html 360 dark aurora / component contract": true,
+      "select html 768 light trivionix / component contract": true,
+      "select html 768 light obsidian / component contract": true,
+      "select html 768 light aurora / component contract": true,
+      "select html 768 dark trivionix / component contract": true,
+      "select html 768 dark obsidian / component contract": true,
+      "select html 768 dark aurora / component contract": true,
+      "select html 1440 light trivionix / component contract": true,
+      "select html 1440 light obsidian / component contract": true,
+      "select html 1440 light aurora / component contract": true,
+      "select html 1440 dark trivionix / component contract": true,
+      "select html 1440 dark obsidian / component contract": true,
+      "select html 1440 dark aurora / component contract": true
+    }
+  }
+}

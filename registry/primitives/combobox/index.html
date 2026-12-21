@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Combobox</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-combobox {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-combobox:focus-visible,
+      .tx-combobox :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-combobox button {
+        cursor: pointer;
+      }
+      .tx-combobox {
+        width: 22rem;
+        background: var(--tx-surface);
+        padding: 16px;
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+      }
+      .tx-combobox label {
+        font-size: 14px;
+        font-weight: 650;
+      }
+      .tx-combobox > div:first-of-type {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        border: 1px solid var(--tx-muted);
+        padding: 8px;
+        border-radius: calc(var(--tx-radius) * 0.7);
+        margin-top: 8px;
+      }
+      .tx-combobox span {
+        min-width: 0;
+      }
+      .tx-combobox button {
+        border-radius: calc(var(--tx-radius) * 0.5);
+        padding: 6px 10px;
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-combobox button:hover {
+        transform: translateY(-1px);
+      }
+      .tx-combobox input[type="text"] {
+        font-size: 16px;
+        flex: 1;
+        min-width: min(100%, 8rem);
+        width: 100%;
+        padding: 4px;
+        background: transparent;
+      }
+      .tx-combobox input::placeholder {
+        color: var(--tx-muted);
+        opacity: 1;
+      }
+      .tx-combobox [role="status"] {
+        color: var(--tx-muted);
+        font-size: 13px;
+      }
+      .tx-combobox [role="status"]:not(:empty) {
+        padding: 10px 0 4px;
+      }
+      .tx-combobox ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        max-height: 12rem;
+        overflow: auto;
+      }
+      .tx-combobox li {
+        padding: 9px 12px;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+        border-inline-start: 3px solid transparent;
+      }
+      .tx-combobox li:hover,
+      .tx-combobox li[data-active="true"] {
+        background: var(--tx-surface-2);
+      }
+      .tx-combobox li[data-active="true"] {
+        border-color: var(--tx-accent);
+      }
+      .tx-combobox li[aria-selected="true"]::after {
+        content: "✓";
+        float: right;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-combobox,
+        .tx-combobox * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-combobox,
+      .tx-combobox[data-motion="off"],
+      [data-motion="off"] .tx-combobox *,
+      .tx-combobox[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-combobox">
+        <label>Field crews</label>
+        <div>
+          <input
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            autocomplete="off"
+            placeholder="Find a team"
+            aria-expanded="false"
+          />
+        </div>
+        <div role="status"></div>
+        <ul
+          role="listbox"
+          aria-label="Field crews"
+          aria-multiselectable="true"
+          hidden
+        ></ul>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-combobox").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const field = root.querySelector("input"),
+          list = root.querySelector("ul"),
+          status = root.querySelector("[role=status]");
+        field.id = "tx-combobox-" + index;
+        list.id = field.id + "-list";
+        field.setAttribute("aria-controls", list.id);
+        root.querySelector("label").htmlFor = field.id;
+        const multiple = list.getAttribute("aria-multiselectable") === "true";
+        let selected = [],
+          items = [],
+          active = 0,
+          revision = 0;
+        async function loadOptions(query) {
+          await new Promise((resolve) => setTimeout(resolve, 120));
+          return ["Alpine", "Coastal", "Forest", "River"].filter((team) =>
+            team.toLowerCase().includes(query.toLowerCase()),
+          );
+        }
+        function highlight(i) {
+          active = i;
+          Array.from(list.children).forEach(
+            (item, j) => (item.dataset.active = String(j === i)),
+          );
+          if (!list.hidden && items[i]) {
+            field.setAttribute("aria-activedescendant", list.id + "-" + i);
+            list.children[i].scrollIntoView({ block: "nearest" });
+          } else field.removeAttribute("aria-activedescendant");
+        }
+        function close() {
+          revision++;
+          list.hidden = true;
+          field.setAttribute("aria-expanded", "false");
+          field.removeAttribute("aria-activedescendant");
+          status.textContent = "";
+        }
+        function toggle(team) {
+          selected = selected.includes(team)
+            ? selected.filter((t) => t !== team)
+            : multiple
+              ? [...selected, team]
+              : [team];
+          field.parentElement
+            .querySelectorAll("span")
+            .forEach((el) => el.remove());
+          selected.forEach((t) => {
+            const chip = document.createElement("span"),
+              button = document.createElement("button"),
+              value = document.createElement("input");
+            value.type = "hidden";
+            value.name = "crew";
+            value.value = t;
+            button.type = "button";
+            button.setAttribute("aria-label", "Remove " + t);
+            button.textContent = t + " ×";
+            button.onclick = () => {
+              toggle(t);
+              field.focus();
+            };
+            chip.append(value, button);
+            field.before(chip);
+          });
+          field.value = "";
+          close();
+        }
+        async function search() {
+          const current = ++revision;
+          list.hidden = false;
+          field.setAttribute("aria-expanded", "true");
+          status.textContent = "Searching…";
+          list.replaceChildren();
+          items = [];
+          highlight(0);
+          try {
+            const result = await loadOptions(field.value);
+            if (current !== revision) return;
+            items = result;
+            items.forEach((team, i) => {
+              const row = document.createElement("li");
+              row.textContent = team;
+              row.id = list.id + "-" + i;
+              row.setAttribute("role", "option");
+              row.setAttribute(
+                "aria-selected",
+                String(selected.includes(team)),
+              );
+              row.onmousedown = (e) => e.preventDefault();
+              row.onclick = () => toggle(team);
+              list.append(row);
+            });
+            status.textContent = items.length
+              ? items.length + " available"
+              : "No teams found";
+            highlight(0);
+          } catch {
+            if (current === revision)
+              status.textContent = "Search failed. Try again.";
+          }
+        }
+        field.onfocus = field.oninput = search;
+        field.onclick = () => {
+          if (list.hidden) search();
+        };
+        field.onblur = close;
+        field.onkeydown = (e) => {
+          if (e.isComposing) return;
+          if (e.key === "Escape") {
+            close();
+            return;
+          }
+          if (e.key === "Backspace" && !field.value && selected.length) {
+            toggle(selected.at(-1));
+            return;
+          }
+          if (e.key === "Enter" && !list.hidden) {
+            e.preventDefault();
+            if (items[active]) toggle(items[active]);
+            return;
+          }
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (list.hidden) search();
+            else if (items.length)
+              highlight(
+                (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) %
+                  items.length,
+              );
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
