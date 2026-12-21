@@ -3,3 +3,4 @@
 - Phase 1 runs a reduced matrix for shared changes and detects recurring timeout chains under reduced motion.
 - Migrated logo-marquee to blocks with React and standalone HTML previews.
 - Migrated pricing-toggle to blocks with React and standalone HTML previews.
+- Migrated spotlight-bento to blocks with React and standalone HTML previews.

@@ -1,0 +1,79 @@
+{
+  "slug": "spotlight-bento",
+  "title": "Spotlight Bento Grid",
+  "type": "section",
+  "category": "blocks",
+  "tags": [
+    "bento",
+    "spotlight",
+    "pointer-reactive"
+  ],
+  "summary": "A 6-column bento feature grid where a soft accent spotlight follows the pointer across every cell at once, and the hovered cell's border warms toward the accent. Each cell has a small mono visual: a command line, keycaps, bars or a big number.",
+  "whyItWorks": [
+    "1 · type: A 40px headline with -0.035em tracking capped at 18ch, 17px cell titles and mono visuals give a clear editorial rhythm.",
+    "2 · colour: Surface cells with hairlines; the accent appears only as a 12% radial glow and a border tint, so the grid stays calm.",
+    "3 · motion & layout: An asymmetric 4/2 then 2/2/2 split on a 6-column grid that stacks to one column under 720px; pointer position is written to CSS variables once per frame."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Headline and eyebrow",
+      "Cell titles, copy and visuals (cells prop)",
+      "Cell spans (2, 3, 4 or 6 of 6 columns)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "spotlight-bento react 360 light trivionix / component contract": true,
+      "spotlight-bento react 360 light obsidian / component contract": true,
+      "spotlight-bento react 360 light aurora / component contract": true,
+      "spotlight-bento react 360 dark trivionix / component contract": true,
+      "spotlight-bento react 360 dark obsidian / component contract": true,
+      "spotlight-bento react 360 dark aurora / component contract": true,
+      "spotlight-bento react 768 light trivionix / component contract": true,
+      "spotlight-bento react 768 light obsidian / component contract": true,
+      "spotlight-bento react 768 light aurora / component contract": true,
+      "spotlight-bento react 768 dark trivionix / component contract": true,
+      "spotlight-bento react 768 dark obsidian / component contract": true,
+      "spotlight-bento react 768 dark aurora / component contract": true,
+      "spotlight-bento react 1440 light trivionix / component contract": true,
+      "spotlight-bento react 1440 light obsidian / component contract": true,
+      "spotlight-bento react 1440 light aurora / component contract": true,
+      "spotlight-bento react 1440 dark trivionix / component contract": true,
+      "spotlight-bento react 1440 dark obsidian / component contract": true,
+      "spotlight-bento react 1440 dark aurora / component contract": true,
+      "spotlight-bento html 360 light trivionix / component contract": true,
+      "spotlight-bento html 360 light obsidian / component contract": true,
+      "spotlight-bento html 360 light aurora / component contract": true,
+      "spotlight-bento html 360 dark trivionix / component contract": true,
+      "spotlight-bento html 360 dark obsidian / component contract": true,
+      "spotlight-bento html 360 dark aurora / component contract": true,
+      "spotlight-bento html 768 light trivionix / component contract": true,
+      "spotlight-bento html 768 light obsidian / component contract": true,
+      "spotlight-bento html 768 light aurora / component contract": true,
+      "spotlight-bento html 768 dark trivionix / component contract": true,
+      "spotlight-bento html 768 dark obsidian / component contract": true,
+      "spotlight-bento html 768 dark aurora / component contract": true,
+      "spotlight-bento html 1440 light trivionix / component contract": true,
+      "spotlight-bento html 1440 light obsidian / component contract": true,
+      "spotlight-bento html 1440 light aurora / component contract": true,
+      "spotlight-bento html 1440 dark trivionix / component contract": true,
+      "spotlight-bento html 1440 dark obsidian / component contract": true,
+      "spotlight-bento html 1440 dark aurora / component contract": true
+    }
+  }
+}
