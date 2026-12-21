@@ -258,6 +258,24 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:component",
+      "title": "Input Group",
+      "description": "Search a named collection with a shortcut hint that changes while you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/input-group/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/input-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:component",
       "title": "Input",

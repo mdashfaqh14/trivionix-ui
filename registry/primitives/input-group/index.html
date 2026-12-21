@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Input Group</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-input-group {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-input-group:focus-visible,
+      .tx-input-group :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-input-group button {
+        cursor: pointer;
+      }
+      .tx-input-group {
+        display: flex;
+        align-items: center;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        padding-inline-end: 10px;
+      }
+      .tx-input-group span {
+        padding: 14px;
+        border-inline-end: 1px solid var(--tx-line);
+        font-weight: 650;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .tx-input-group input {
+        padding-inline: 10px;
+        width: 12em;
+        min-width: 4em;
+        background: transparent;
+      }
+      .tx-input-group input::placeholder {
+        color: var(--tx-muted);
+        opacity: 1;
+      }
+      .tx-input-group kbd {
+        font: 500 12px/1 var(--tx-font-mono);
+        padding: 5px 7px;
+        border: 1px solid var(--tx-line);
+        border-bottom-width: 3px;
+        border-radius: 5px;
+        min-width: 4ch;
+        text-align: center;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-input-group:focus-within kbd {
+        transform: translateY(1px);
+        background: var(--tx-surface-2);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-input-group,
+        .tx-input-group * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-input-group,
+      .tx-input-group[data-motion="off"],
+      [data-motion="off"] .tx-input-group *,
+      .tx-input-group[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-input-group">
+        <span>Files</span
+        ><input
+          type="search"
+          placeholder="Find a file"
+          aria-label="Find a file"
+          aria-keyshortcuts="/"
+        /><kbd>/</kbd>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-input-group").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const field = root.querySelector("input"),
+          hint = root.querySelector("kbd"),
+          shortcut = field.getAttribute("aria-keyshortcuts");
+        field.onfocus = () => (hint.textContent = "Esc");
+        field.onblur = () => (hint.textContent = shortcut);
+        field.onkeydown = (e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            field.value = "";
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            field.blur();
+          }
+        };
+        document.addEventListener("keydown", (e) => {
+          if (
+            field.isConnected &&
+            e.key === shortcut &&
+            !e.defaultPrevented &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey &&
+            !e.target.closest("input,textarea,select,[contenteditable]")
+          ) {
+            e.preventDefault();
+            field.focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

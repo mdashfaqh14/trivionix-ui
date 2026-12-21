@@ -134,6 +134,17 @@
     "summary": "Keep a reading list close with a square bookmark toggle and a dismissible tooltip."
   },
   {
+    "slug": "input-group",
+    "title": "Input Group",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "group",
+      "scope"
+    ],
+    "summary": "Search a named collection with a shortcut hint that changes while you type."
+  },
+  {
     "slug": "input",
     "title": "Input",
     "category": "primitives",

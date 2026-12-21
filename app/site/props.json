@@ -555,6 +555,57 @@
       "defaultValue": "{}"
     }
   ],
+  "input-group": [
+    {
+      "name": "addon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading collection label.",
+      "defaultValue": "Files"
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional trailing content before the hint.",
+      "defaultValue": "null"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Prompt and accessible search label.",
+      "defaultValue": "Find a file"
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "required": false,
+      "description": "Single printable focus key.",
+      "defaultValue": "/"
+    },
+    {
+      "name": "onQuery",
+      "type": "((query: string) => void)",
+      "required": false,
+      "description": "Receive query changes.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "input": [
     {
       "name": "prefix",
