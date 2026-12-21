@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "trivionix",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "tx-theme-provider",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/lib/tx-theme-provider.tsx",
+          "type": "registry:lib",
+          "target": "registry/lib/tx-theme-provider.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json"
+      ]
+    },
+    {
+      "name": "tx-tokens",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/lib/tx-tokens.css",
+          "type": "registry:lib",
+          "target": "registry/lib/tx-tokens.css"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "use-reduced-motion",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/lib/use-reduced-motion.ts",
+          "type": "registry:lib",
+          "target": "registry/lib/use-reduced-motion.ts"
+        }
+      ],
+      "registryDependencies": []
+    }
+  ]
+}

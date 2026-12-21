@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@import "../registry/lib/tx-tokens.css";
+@source "./";
+@source "../registry";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:focus-visible {
+  outline: 2px solid var(--tx-ink);
+  outline-offset: 3px;
+}
