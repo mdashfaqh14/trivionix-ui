@@ -9,7 +9,7 @@ const executablePath =
     : undefined);
 export default defineConfig({
   testDir: "tests",
-  workers: 2,
+  workers: 4,
   timeout: 60000,
   reporter: [
     ["list"],

@@ -31,10 +31,10 @@ export async function Preview({
   const background = backgrounds.find((x) => x === query.bg) ?? backgrounds[0];
   const texture = textures.find((x) => x === query.texture) ?? textures[0];
   const count = query.count === "2" ? 2 : 1;
-  let content;
+  let content: (index: number) => React.ReactNode;
   if (kind === "react") {
     const Demo = (await demo.load()).default;
-    content = <Demo />;
+    content = () => <Demo />;
   } else {
     const html = await readFile("public/html/" + slug + ".html", "utf8");
     const attrs =
@@ -46,16 +46,12 @@ export async function Preview({
       '" data-tx-texture="' +
       texture +
       '"';
-    const srcDoc = html.replace(
-      /<html\b([^>]*)>/i,
-      (_, rest) => "<html" + attrs + rest + ">",
-    );
-    content = (
-      <HtmlFrame
-        title={slug}
-
-        srcDoc={srcDoc}
-      />
+    // A srcdoc document otherwise resolves fragment links against the parent preview.
+    const srcDoc = html
+      .replace(/<head>/i, '<head><base href="about:srcdoc">')
+      .replace(/<html\b([^>]*)>/i, (_, rest) => "<html" + attrs + rest + ">");
+    content = (index) => (
+      <HtmlFrame title={slug + " " + (index + 1)} srcDoc={srcDoc} />
     );
   }
   return (
@@ -69,7 +65,7 @@ export async function Preview({
     >
       {Array.from({ length: count }, (_, i) => (
         <div data-instance={i} key={i}>
-          {content}
+          {content(i)}
         </div>
       ))}
     </TxTheme>

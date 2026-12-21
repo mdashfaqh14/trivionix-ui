@@ -2,7 +2,7 @@ import { monitorMotion, assertReducedMotion } from "./motion";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 type Action = (root: Locator, page: Page) => Promise<void>;
-type ComponentSpec = { interact: Action; keyboard: Action };
+type ComponentSpec = { ready?: Action; interact: Action; keyboard: Action };
 async function noOverflow(page: Page) {
   for (const frame of page.frames()) {
     expect(
@@ -57,6 +57,8 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
               );
               for (const root of roots)
                 await expect(root.locator(":scope > *").first()).toBeAttached();
+              if (spec.ready)
+                for (const root of roots) await spec.ready(root, page);
               await noOverflow(page);
               const { violations } = await new AxeBuilder({ page }).analyze();
               expect(
