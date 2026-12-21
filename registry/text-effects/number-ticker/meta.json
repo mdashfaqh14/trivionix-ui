@@ -1,0 +1,79 @@
+{
+  "slug": "number-ticker",
+  "title": "Number Ticker Stats",
+  "type": "section",
+  "category": "text-effects",
+  "tags": [
+    "count-up",
+    "kpi",
+    "tabular-nums"
+  ],
+  "summary": "A four-up KPI strip whose numbers count up with an exponential ease-out when they scroll into view, using tabular figures so the width never jitters. Screen readers get the final values straight away.",
+  "whyItWorks": [
+    "1 · type: clamp(32–48px) tabular numbers with mono uppercase labels and mono notes; the units drop to 45% size and muted colour.",
+    "2 · colour: Hairline rules above, below and between cells; the accent marks only the single positive delta.",
+    "3 · motion & layout: The count-up formats with Intl.NumberFormat every frame for 1.4s; the grid goes from 4 columns to 2 under 720px, with dividers rearranged."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Stat labels, values, decimals and units",
+      "Notes (wrap a word in ** to show it in the accent colour)",
+      "Count-up duration"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "number-ticker react 360 light trivionix / component contract": true,
+      "number-ticker react 360 light obsidian / component contract": true,
+      "number-ticker react 360 light aurora / component contract": true,
+      "number-ticker react 360 dark trivionix / component contract": true,
+      "number-ticker react 360 dark obsidian / component contract": true,
+      "number-ticker react 360 dark aurora / component contract": true,
+      "number-ticker react 768 light trivionix / component contract": true,
+      "number-ticker react 768 light obsidian / component contract": true,
+      "number-ticker react 768 light aurora / component contract": true,
+      "number-ticker react 768 dark trivionix / component contract": true,
+      "number-ticker react 768 dark obsidian / component contract": true,
+      "number-ticker react 768 dark aurora / component contract": true,
+      "number-ticker react 1440 light trivionix / component contract": true,
+      "number-ticker react 1440 light obsidian / component contract": true,
+      "number-ticker react 1440 light aurora / component contract": true,
+      "number-ticker react 1440 dark trivionix / component contract": true,
+      "number-ticker react 1440 dark obsidian / component contract": true,
+      "number-ticker react 1440 dark aurora / component contract": true,
+      "number-ticker html 360 light trivionix / component contract": true,
+      "number-ticker html 360 light obsidian / component contract": true,
+      "number-ticker html 360 light aurora / component contract": true,
+      "number-ticker html 360 dark trivionix / component contract": true,
+      "number-ticker html 360 dark obsidian / component contract": true,
+      "number-ticker html 360 dark aurora / component contract": true,
+      "number-ticker html 768 light trivionix / component contract": true,
+      "number-ticker html 768 light obsidian / component contract": true,
+      "number-ticker html 768 light aurora / component contract": true,
+      "number-ticker html 768 dark trivionix / component contract": true,
+      "number-ticker html 768 dark obsidian / component contract": true,
+      "number-ticker html 768 dark aurora / component contract": true,
+      "number-ticker html 1440 light trivionix / component contract": true,
+      "number-ticker html 1440 light obsidian / component contract": true,
+      "number-ticker html 1440 light aurora / component contract": true,
+      "number-ticker html 1440 dark trivionix / component contract": true,
+      "number-ticker html 1440 dark obsidian / component contract": true,
+      "number-ticker html 1440 dark aurora / component contract": true
+    }
+  }
+}

@@ -10,3 +10,4 @@
 - Migrated tilt-card to cards with React and standalone HTML previews.
 - Migrated animated-tabs to navigation with React and standalone HTML previews.
 - Migrated command-palette to navigation with React and standalone HTML previews.
+- Migrated number-ticker to text-effects with React and standalone HTML previews.
