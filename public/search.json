@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "slug": "logo-marquee",
+    "title": "Logo Marquee",
+    "category": "blocks",
+    "tags": [
+      "marquee",
+      "social-proof",
+      "infinite-scroll"
+    ],
+    "summary": "An infinite, edge-faded marquee of customer wordmarks that pauses on hover or focus. With reduced motion it becomes a static, centred wrap of the same logos."
+  },
+  {
+    "slug": "pricing-toggle",
+    "title": "Pricing Card with Billing Toggle",
+    "category": "blocks",
+    "tags": [
+      "pricing",
+      "switch",
+      "tabular-nums"
+    ],
+    "summary": "A single pricing card with an accessible monthly/annual switch; the price rolls vertically to its new value when the switch flips. It has one feature list and exactly one primary CTA."
+  },
+  {
+    "slug": "spotlight-bento",
+    "title": "Spotlight Bento Grid",
+    "category": "blocks",
+    "tags": [
+      "bento",
+      "spotlight",
+      "pointer-reactive"
+    ],
+    "summary": "A 6-column bento feature grid where a soft accent spotlight follows the pointer across every cell at once, and the hovered cell's border warms toward the accent. Each cell has a small mono visual: a command line, keycaps, bars or a big number."
+  },
+  {
+    "slug": "hold-to-confirm",
+    "title": "Hold to Confirm",
+    "category": "buttons",
+    "tags": [
+      "destructive-action",
+      "press-and-hold",
+      "light-dark"
+    ],
+    "summary": "A destructive-action button that only fires after the user holds it for 1.4 seconds, with an accent fill sweeping left to right as progress. Releasing early springs the fill back; Space and Enter work the same as a pointer hold."
+  },
+  {
+    "slug": "magnetic-button",
+    "title": "Magnetic Button",
+    "category": "buttons",
+    "tags": [
+      "magnetic",
+      "pointer-reactive",
+      "primary-cta"
+    ],
+    "summary": "The single primary CTA, which leans toward the pointer inside a generous hit zone while its label moves a little less for parallax depth. Touch, keyboard and reduced-motion users get a normal, still button."
+  },
+  {
+    "slug": "card-fan",
+    "title": "Card Fan",
+    "category": "cards",
+    "tags": [
+      "card-spread",
+      "hover-reveal",
+      "portfolio"
+    ],
+    "summary": "A stack of four project cards that fans out into an arc on hover or keyboard focus, with the hovered card lifting 10px. Each card is a real link, so tabbing through spreads the deck too."
+  },
+  {
+    "slug": "tilt-card",
+    "title": "Perspective Tilt Card",
+    "category": "cards",
+    "tags": [
+      "3d-tilt",
+      "pointer-highlight",
+      "metric-card"
+    ],
+    "summary": "A metric card that tilts up to 8° toward the pointer in 3D while a soft highlight tracks the cursor across its surface. It shows a tabular p95 latency figure with a mono sparkline of bars."
+  },
+  {
+    "slug": "animated-tabs",
+    "title": "Animated Tabs",
+    "category": "navigation",
+    "tags": [
+      "tabs",
+      "sliding-indicator",
+      "keyboard"
+    ],
+    "summary": "Accessible tabs with an accent underline that slides and resizes to the active tab, and panels that fade up on change. Arrow keys, Home and End move between tabs with a roving tab index."
+  },
+  {
+    "slug": "command-palette",
+    "title": "Command Palette (⌘K)",
+    "category": "navigation",
+    "tags": [
+      "cmd-k",
+      "search",
+      "dialog"
+    ],
+    "summary": "A ⌘K / Ctrl+K command palette built on the native dialog element, with live filtering, grouped results and full arrow-key navigation. The active row is marked by a thin accent bar, and choosing an item is announced to screen readers."
+  },
+  {
+    "slug": "number-ticker",
+    "title": "Number Ticker Stats",
+    "category": "text-effects",
+    "tags": [
+      "count-up",
+      "kpi",
+      "tabular-nums"
+    ],
+    "summary": "A four-up KPI strip whose numbers count up with an exponential ease-out when they scroll into view, using tabular figures so the width never jitters. Screen readers get the final values straight away."
+  },
+  {
+    "slug": "split-flap",
+    "title": "Split-Flap Board",
+    "category": "text-effects",
+    "tags": [
+      "split-flap",
+      "text-scramble",
+      "mono"
+    ],
+    "summary": "An airport-style split-flap board that cycles each character through random glyphs before settling, staggered left to right. A button flips to the next message, and a live region reads the final text."
+  },
+  {
+    "slug": "text-reveal",
+    "title": "Staggered Text Reveal",
+    "category": "text-effects",
+    "tags": [
+      "text-reveal",
+      "stagger",
+      "scroll-triggered"
+    ],
+    "summary": "An editorial headline and paragraph that rise word by word from behind a mask when they scroll into view, staggered 35ms per word. The full stop is the only accent, and a Replay button runs it again."
+  }
+]

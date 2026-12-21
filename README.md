@@ -1,6 +1,6 @@
 # Trivionix UI
 
-Phase 0 provides the token atlas, registry helpers and preview test infrastructure. The component catalog starts empty.
+The registry includes 12 components in React and standalone HTML. Open `/preview/react/animated-tabs` or `/preview/html/animated-tabs` to try one.
 
 ## Cloud setup
 
@@ -23,5 +23,5 @@ On a bare Linux host use `pnpm exec playwright install --with-deps chromium` to 
 - Run `pnpm build-registry-index` after adding or removing demos. It generates the static demo imports and shadcn registry. Set `REGISTRY_ORIGIN` to the public site origin before generating deployment files. The local default is `http://localhost:3000`.
 - Visit `/preview/react/<slug>?theme=ocean&mode=dark&bg=mesh&texture=grain&count=2` or replace `react` with `html`.
 - In `tests/components/<slug>.spec.ts`, call `runComponentSuite(slug, { interact, keyboard })`. Both callbacks receive an instance locator and the page. Assert the component's state changes within the supplied instance.
-- `pnpm check` runs the full matrix for components changed against `origin/main` and one React smoke case for each remaining component. Use `pnpm check:full` for the complete matrix.
+- `pnpm check` runs the full matrix for components changed against `origin/main` and one React smoke case for each remaining component. Shared library, harness or motion changes expand the remaining cases to React and HTML at 360 and 1440 pixels in light and dark Trivionix. Use `pnpm check:full` for the complete matrix.
 - Both commands run the quality gates, generate registry and search JSON, and merge Playwright results into metadata. The metadata step reads the last report and the reporter refreshes it after the current run. Review new visual baselines before committing.
