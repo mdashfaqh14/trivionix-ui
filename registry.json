@@ -240,6 +240,24 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "Turn a mixed selection into a clear yes or no with a two-stroke checkmark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/checkbox/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/checkbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",

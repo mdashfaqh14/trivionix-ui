@@ -1,0 +1,78 @@
+{
+  "slug": "checkbox",
+  "title": "Checkbox",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "checkbox",
+    "initial state"
+  ],
+  "summary": "Turn a mixed selection into a clear yes or no with a two-stroke checkmark.",
+  "whyItWorks": [
+    "The native checkbox owns form submission, focus and Space activation.",
+    "A horizontal bar marks the indeterminate state. Two short lines draw the check with successive scale transforms.",
+    "The full label is clickable. Reduced motion shows the final mark immediately."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "initial state",
+      "label",
+      "form value"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "checkbox react 360 light trivionix / component contract": true,
+      "checkbox react 360 light obsidian / component contract": true,
+      "checkbox react 360 light aurora / component contract": true,
+      "checkbox react 360 dark trivionix / component contract": true,
+      "checkbox react 360 dark obsidian / component contract": true,
+      "checkbox react 360 dark aurora / component contract": true,
+      "checkbox react 768 light trivionix / component contract": true,
+      "checkbox react 768 light obsidian / component contract": true,
+      "checkbox react 768 light aurora / component contract": true,
+      "checkbox react 768 dark trivionix / component contract": true,
+      "checkbox react 768 dark obsidian / component contract": true,
+      "checkbox react 768 dark aurora / component contract": true,
+      "checkbox react 1440 light trivionix / component contract": true,
+      "checkbox react 1440 light obsidian / component contract": true,
+      "checkbox react 1440 light aurora / component contract": true,
+      "checkbox react 1440 dark trivionix / component contract": true,
+      "checkbox react 1440 dark obsidian / component contract": true,
+      "checkbox react 1440 dark aurora / component contract": true,
+      "checkbox html 360 light trivionix / component contract": true,
+      "checkbox html 360 light obsidian / component contract": true,
+      "checkbox html 360 light aurora / component contract": true,
+      "checkbox html 360 dark trivionix / component contract": true,
+      "checkbox html 360 dark obsidian / component contract": true,
+      "checkbox html 360 dark aurora / component contract": true,
+      "checkbox html 768 light trivionix / component contract": true,
+      "checkbox html 768 light obsidian / component contract": true,
+      "checkbox html 768 light aurora / component contract": true,
+      "checkbox html 768 dark trivionix / component contract": true,
+      "checkbox html 768 dark obsidian / component contract": true,
+      "checkbox html 768 dark aurora / component contract": true,
+      "checkbox html 1440 light trivionix / component contract": true,
+      "checkbox html 1440 light obsidian / component contract": true,
+      "checkbox html 1440 light aurora / component contract": true,
+      "checkbox html 1440 dark trivionix / component contract": true,
+      "checkbox html 1440 dark obsidian / component contract": true,
+      "checkbox html 1440 dark aurora / component contract": true
+    }
+  }
+}

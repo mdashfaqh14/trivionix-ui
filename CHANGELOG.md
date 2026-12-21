@@ -25,3 +25,4 @@
 - Add select-native in React and standalone HTML. Set a delivery cadence with the platform picker and a compact paired chevron.
 - Add select in React and standalone HTML. Choose a trail route from a listbox that separates the highlighted row from the saved choice.
 - Add combobox in React and standalone HTML. Search a crew directory asynchronously and collect one or more teams in removable chips.
+- Add checkbox in React and standalone HTML. Turn a mixed selection into a clear yes or no with a two-stroke checkmark.

@@ -11,6 +11,7 @@ export const demos: Record<string, {dir:string;load:()=>Promise<{default:Compone
 "command-palette": {dir:"registry/navigation/command-palette",load:()=>import("@/registry/navigation/command-palette/demo")},
 "button-group": {dir:"registry/primitives/button-group",load:()=>import("@/registry/primitives/button-group/demo")},
 "button": {dir:"registry/primitives/button",load:()=>import("@/registry/primitives/button/demo")},
+"checkbox": {dir:"registry/primitives/checkbox",load:()=>import("@/registry/primitives/checkbox/demo")},
 "combobox": {dir:"registry/primitives/combobox",load:()=>import("@/registry/primitives/combobox/demo")},
 "icon-button": {dir:"registry/primitives/icon-button",load:()=>import("@/registry/primitives/icon-button/demo")},
 "input-group": {dir:"registry/primitives/input-group",load:()=>import("@/registry/primitives/input-group/demo")},

@@ -122,6 +122,17 @@
     "summary": "Send an update with a single action that locks while work is pending."
   },
   {
+    "slug": "checkbox",
+    "title": "Checkbox",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "checkbox",
+      "initial state"
+    ],
+    "summary": "Turn a mixed selection into a clear yes or no with a two-stroke checkmark."
+  },
+  {
     "slug": "combobox",
     "title": "Combobox",
     "category": "primitives",
