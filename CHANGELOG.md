@@ -22,3 +22,4 @@
 - Add input in React and standalone HTML. Edit a project slug between fixed path segments and clear it without losing focus.
 - Add input-group in React and standalone HTML. Search a named collection with a shortcut hint that changes while you type.
 - Add textarea-autosize in React and standalone HTML. Write a field note in a growing text area with a live character budget.
+- Add select-native in React and standalone HTML. Set a delivery cadence with the platform picker and a compact paired chevron.

@@ -664,6 +664,57 @@
       "defaultValue": "{}"
     }
   ],
+  "select-native": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label.",
+      "defaultValue": "Delivery cadence"
+    },
+    {
+      "name": "options",
+      "type": "string[]",
+      "required": false,
+      "description": "Available choices in display order.",
+      "defaultValue": "[\"Daily\", \"Weekly\", \"Monthly\"]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial option.",
+      "defaultValue": "options[0]"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name.",
+      "defaultValue": "cadence"
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: string) => void)",
+      "required": false,
+      "description": "Receive the selected option.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "textarea-autosize": [
     {
       "name": "label",

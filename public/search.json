@@ -156,6 +156,18 @@
     "summary": "Edit a project slug between fixed path segments and clear it without losing focus."
   },
   {
+    "slug": "select-native",
+    "title": "Select Native",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "select",
+      "native",
+      "choices"
+    ],
+    "summary": "Set a delivery cadence with the platform picker and a compact paired chevron."
+  },
+  {
     "slug": "textarea-autosize",
     "title": "Textarea Autosize",
     "category": "primitives",

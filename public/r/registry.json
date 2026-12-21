@@ -294,6 +294,24 @@
       ]
     },
     {
+      "name": "select-native",
+      "type": "registry:component",
+      "title": "Select Native",
+      "description": "Set a delivery cadence with the platform picker and a compact paired chevron.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/select-native/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/select-native.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea-autosize",
       "type": "registry:component",
       "title": "Textarea Autosize",
