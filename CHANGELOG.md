@@ -7,3 +7,4 @@
 - Migrated hold-to-confirm to buttons with React and standalone HTML previews.
 - Migrated magnetic-button to buttons with React and standalone HTML previews.
 - Migrated card-fan to cards with React and standalone HTML previews.
+- Migrated tilt-card to cards with React and standalone HTML previews.

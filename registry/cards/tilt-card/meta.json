@@ -1,0 +1,79 @@
+{
+  "slug": "tilt-card",
+  "title": "Perspective Tilt Card",
+  "type": "component",
+  "category": "cards",
+  "tags": [
+    "3d-tilt",
+    "pointer-highlight",
+    "metric-card"
+  ],
+  "summary": "A metric card that tilts up to 8° toward the pointer in 3D while a soft highlight tracks the cursor across its surface. It shows a tabular p95 latency figure with a mono sparkline of bars.",
+  "whyItWorks": [
+    "1 · type: Huge 64px tabular number with -0.04em tracking against a 12px uppercase mono eyebrow gives a clear two-level hierarchy.",
+    "2 · colour: Surface, hairline and muted bars; the only accent is the 7px live dot, and the latest bar is drawn in ink, not colour.",
+    "3 · motion & layout: rotateX/rotateY set by CSS variables under a 900px perspective; it follows the pointer with a 180ms linear transition and returns with a 350ms spring."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Eyebrow, value and unit",
+      "Description copy",
+      "The 12 bar heights (bars prop)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "tilt-card react 360 light trivionix / component contract": true,
+      "tilt-card react 360 light obsidian / component contract": true,
+      "tilt-card react 360 light aurora / component contract": true,
+      "tilt-card react 360 dark trivionix / component contract": true,
+      "tilt-card react 360 dark obsidian / component contract": true,
+      "tilt-card react 360 dark aurora / component contract": true,
+      "tilt-card react 768 light trivionix / component contract": true,
+      "tilt-card react 768 light obsidian / component contract": true,
+      "tilt-card react 768 light aurora / component contract": true,
+      "tilt-card react 768 dark trivionix / component contract": true,
+      "tilt-card react 768 dark obsidian / component contract": true,
+      "tilt-card react 768 dark aurora / component contract": true,
+      "tilt-card react 1440 light trivionix / component contract": true,
+      "tilt-card react 1440 light obsidian / component contract": true,
+      "tilt-card react 1440 light aurora / component contract": true,
+      "tilt-card react 1440 dark trivionix / component contract": true,
+      "tilt-card react 1440 dark obsidian / component contract": true,
+      "tilt-card react 1440 dark aurora / component contract": true,
+      "tilt-card html 360 light trivionix / component contract": true,
+      "tilt-card html 360 light obsidian / component contract": true,
+      "tilt-card html 360 light aurora / component contract": true,
+      "tilt-card html 360 dark trivionix / component contract": true,
+      "tilt-card html 360 dark obsidian / component contract": true,
+      "tilt-card html 360 dark aurora / component contract": true,
+      "tilt-card html 768 light trivionix / component contract": true,
+      "tilt-card html 768 light obsidian / component contract": true,
+      "tilt-card html 768 light aurora / component contract": true,
+      "tilt-card html 768 dark trivionix / component contract": true,
+      "tilt-card html 768 dark obsidian / component contract": true,
+      "tilt-card html 768 dark aurora / component contract": true,
+      "tilt-card html 1440 light trivionix / component contract": true,
+      "tilt-card html 1440 light obsidian / component contract": true,
+      "tilt-card html 1440 light aurora / component contract": true,
+      "tilt-card html 1440 dark trivionix / component contract": true,
+      "tilt-card html 1440 dark obsidian / component contract": true,
+      "tilt-card html 1440 dark aurora / component contract": true
+    }
+  }
+}
