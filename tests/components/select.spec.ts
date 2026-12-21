@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("select", {
   async interact(root) {
+    await expect(root.locator("[data-example]")).toHaveCount(2);
+    root = root.locator('[data-example="0"]');
     const trigger = root.getByRole("combobox");
     await trigger.click();
     await root.getByRole("option", { name: "Cedar Pass" }).click();
@@ -9,6 +11,7 @@ runComponentSuite("select", {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
   async keyboard(root) {
+    root = root.locator('[data-example="0"]');
     const trigger = root.getByRole("combobox");
     await trigger.press("End");
     await trigger.press("Escape");

@@ -108,26 +108,74 @@
         transition: none !important;
         animation: none !important;
       }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
     </style>
   </head>
   <body>
     <main>
-      <div class="tx-button-group" role="group" aria-label="Draft actions">
-        <div>
-          <button type="button">Publish</button
-          ><button
-            type="button"
-            aria-label="More actions"
-            aria-expanded="false"
-          >
-            <span aria-hidden="true">⌄</span>
-          </button>
-        </div>
-        <div hidden>
-          <button type="button">Schedule</button
-          ><button type="button">Save draft</button>
-        </div>
-        <output></output>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Split</small>
+          <div class="tx-button-group" role="group" aria-label="Draft actions">
+            <div>
+              <button type="button">Publish</button
+              ><button
+                type="button"
+                aria-label="More actions"
+                aria-expanded="false"
+              >
+                <span aria-hidden="true">⌄</span>
+              </button>
+            </div>
+            <div hidden>
+              <button type="button">Schedule</button
+              ><button type="button">Save draft</button>
+            </div>
+            <output></output>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Joined</small>
+          <div class="tx-button-group" role="group" aria-label="Draft actions">
+            <div>
+              <button type="button">Publish</button
+              ><button type="button">Schedule</button
+              ><button type="button">Save draft</button>
+            </div>
+            <output></output>
+          </div>
+        </section>
       </div>
     </main>
     <script>
@@ -136,6 +184,17 @@
         root.dataset.txReady = "";
         const trigger = root.querySelector("[aria-expanded]"),
           panel = root.children[1];
+        if (!trigger) {
+          root
+            .querySelectorAll("button")
+            .forEach(
+              (button) =>
+                (button.onclick = () =>
+                  (root.querySelector("output").textContent =
+                    "Selected · " + button.textContent.trim())),
+            );
+          return;
+        }
         panel.id = "tx-button-group-" + index;
         trigger.setAttribute("aria-controls", panel.id);
         function show(open) {

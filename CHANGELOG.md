@@ -26,3 +26,4 @@
 - Add select in React and standalone HTML. Choose a trail route from a listbox that separates the highlighted row from the saved choice.
 - Add combobox in React and standalone HTML. Search a crew directory asynchronously and collect one or more teams in removable chips.
 - Add checkbox in React and standalone HTML. Turn a mixed selection into a clear yes or no with a two-stroke checkmark.
+- Show labeled state grids for every primitive in React and standalone HTML, including all button sizes and finishes.

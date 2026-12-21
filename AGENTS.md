@@ -102,6 +102,7 @@ No image files. No canvas, except where noted.
 7. **Vanilla parity.** `index.html` does the same thing as `component.tsx`: same states, same keyboard support, same tokens. The shared Playwright spec runs against both.
 8. **SSR-safe.** No `window`/`document` access during render. Mark `"use client"` only when hooks or events are used.
 9. **No placeholders.** No TODOs, lorem ipsum, real brand logos or real people. Write believable fictional sample content.
+10. **Primitive states grid.** Render every variant × size plus every supported disabled, loading, error or invalid, and read-only state together in both demo.tsx and index.html. Keep the whole labeled grid visible to axe and visual snapshots.
 
 ## 5. Quality gates: `pnpm check`
 `pnpm check` runs, in order:

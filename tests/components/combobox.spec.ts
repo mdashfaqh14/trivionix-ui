@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("combobox", {
   async interact(root) {
+    await expect(root.locator("[data-example]")).toHaveCount(4);
+    root = root.locator('[data-example="0"]');
     const field = root.getByRole("combobox");
     await field.fill("xyz");
     await expect(root.getByRole("status")).toHaveText("No teams found");
@@ -14,6 +16,7 @@ runComponentSuite("combobox", {
     await expect(root.getByRole("button")).toHaveCount(1);
   },
   async keyboard(root) {
+    root = root.locator('[data-example="0"]');
     const field = root.getByRole("combobox");
     await field.focus();
     await expect(root.getByRole("option")).toHaveCount(4);

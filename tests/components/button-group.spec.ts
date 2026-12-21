@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("button-group", {
   async interact(root) {
+    await expect(root.locator("[data-example]")).toHaveCount(2);
+    root = root.locator('[data-example="0"]');
     const trigger = root.getByRole("button", { name: "More actions" });
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -10,6 +12,7 @@ runComponentSuite("button-group", {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
   async keyboard(root) {
+    root = root.locator('[data-example="0"]');
     const trigger = root.getByRole("button", { name: "More actions" });
     await trigger.press("Enter");
     await trigger.press("Tab");

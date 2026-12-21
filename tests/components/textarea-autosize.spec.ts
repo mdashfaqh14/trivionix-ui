@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("textarea-autosize", {
   async interact(root) {
+    await expect(root.locator("[data-example]")).toHaveCount(3);
+    root = root.locator('[data-example="0"]');
     const field = root.getByRole("textbox");
     const height = () => field.evaluate((e) => e.clientHeight);
     const initial = await height();
@@ -12,6 +14,7 @@ runComponentSuite("textarea-autosize", {
     await expect.poll(height).toBe(initial);
   },
   async keyboard(root) {
+    root = root.locator('[data-example="0"]');
     const field = root.getByRole("textbox");
     await field.press("Control+a");
     await field.press("n");
