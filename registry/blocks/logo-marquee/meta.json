@@ -1,0 +1,79 @@
+{
+  "slug": "logo-marquee",
+  "title": "Logo Marquee",
+  "type": "section",
+  "category": "blocks",
+  "tags": [
+    "marquee",
+    "social-proof",
+    "infinite-scroll"
+  ],
+  "summary": "An infinite, edge-faded marquee of customer wordmarks that pauses on hover or focus. With reduced motion it becomes a static, centred wrap of the same logos.",
+  "whyItWorks": [
+    "1 · type: 19px semibold wordmarks with -0.03em tracking, each with a simple geometric mark, under a 12px mono eyebrow.",
+    "2 · colour: Logos sit in muted grey and lift to ink on hover; no accent, so social proof never competes with the CTA.",
+    "3 · motion & layout: Two identical tracks each translateX(-100%) on a 28s linear loop for a seamless join; a mask-image fades both edges."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Logo names and marks (replace the SVGs with your customers' logos)",
+      "Eyebrow text",
+      "Loop duration"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "logo-marquee react 360 light trivionix / component contract": true,
+      "logo-marquee react 360 light obsidian / component contract": true,
+      "logo-marquee react 360 light aurora / component contract": true,
+      "logo-marquee react 360 dark trivionix / component contract": true,
+      "logo-marquee react 360 dark obsidian / component contract": true,
+      "logo-marquee react 360 dark aurora / component contract": true,
+      "logo-marquee react 768 light trivionix / component contract": true,
+      "logo-marquee react 768 light obsidian / component contract": true,
+      "logo-marquee react 768 light aurora / component contract": true,
+      "logo-marquee react 768 dark trivionix / component contract": true,
+      "logo-marquee react 768 dark obsidian / component contract": true,
+      "logo-marquee react 768 dark aurora / component contract": true,
+      "logo-marquee react 1440 light trivionix / component contract": true,
+      "logo-marquee react 1440 light obsidian / component contract": true,
+      "logo-marquee react 1440 light aurora / component contract": true,
+      "logo-marquee react 1440 dark trivionix / component contract": true,
+      "logo-marquee react 1440 dark obsidian / component contract": true,
+      "logo-marquee react 1440 dark aurora / component contract": true,
+      "logo-marquee html 360 light trivionix / component contract": true,
+      "logo-marquee html 360 light obsidian / component contract": true,
+      "logo-marquee html 360 light aurora / component contract": true,
+      "logo-marquee html 360 dark trivionix / component contract": true,
+      "logo-marquee html 360 dark obsidian / component contract": true,
+      "logo-marquee html 360 dark aurora / component contract": true,
+      "logo-marquee html 768 light trivionix / component contract": true,
+      "logo-marquee html 768 light obsidian / component contract": true,
+      "logo-marquee html 768 light aurora / component contract": true,
+      "logo-marquee html 768 dark trivionix / component contract": true,
+      "logo-marquee html 768 dark obsidian / component contract": true,
+      "logo-marquee html 768 dark aurora / component contract": true,
+      "logo-marquee html 1440 light trivionix / component contract": true,
+      "logo-marquee html 1440 light obsidian / component contract": true,
+      "logo-marquee html 1440 light aurora / component contract": true,
+      "logo-marquee html 1440 dark trivionix / component contract": true,
+      "logo-marquee html 1440 dark obsidian / component contract": true,
+      "logo-marquee html 1440 dark aurora / component contract": true
+    }
+  }
+}

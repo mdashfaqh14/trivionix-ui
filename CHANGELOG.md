@@ -1,3 +1,4 @@
 - Phase 0 adds the theme tokens, token atlas, preview routes, registry build and shared quality checks.
 - Phase 0.1 fixes system and nested modes, adds selective production checks and motion monitoring, preserves unreported metadata, generates standalone HTML with auto-sized previews, and pins shadcn.
 - Phase 1 runs a reduced matrix for shared changes and detects recurring timeout chains under reduced motion.
+- Migrated logo-marquee to blocks with React and standalone HTML previews.
