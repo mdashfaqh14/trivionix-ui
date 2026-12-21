@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing Card with Billing Toggle · Trivionix UI</title>
+    <!-- tx:tokens -->
+    <style>
+      .tx-sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .tx-hint {
+        margin: 0;
+        font: 400 12px/1.4 var(--tx-font-display);
+        color: var(--tx-muted);
+        text-align: center;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+        -webkit-font-smoothing: antialiased;
+      }
+      .tx-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tx-stage">
+      <style>
+        .tx-price {
+          width: 100%;
+          max-width: 360px;
+          box-sizing: border-box;
+          padding: 1.75rem;
+          border: 1px solid var(--tx-line);
+          border-radius: calc(var(--tx-radius) + 6px);
+          background: var(--tx-surface);
+          color: var(--tx-ink);
+          font-family: var(--tx-font-display);
+        }
+        .tx-price__name {
+          margin: 0;
+          font: 600 13px/1 var(--tx-font-mono);
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--tx-muted);
+        }
+        .tx-price__lede {
+          margin: 0.6rem 0 1.4rem;
+          font: 400 15px/1.45 var(--tx-font-display);
+          color: var(--tx-muted);
+        }
+        .tx-price__switchrow {
+          display: flex;
+          align-items: center;
+          gap: 0.7rem;
+          font: 500 13px/1 var(--tx-font-display);
+        }
+        .tx-price__switchrow label {
+          cursor: pointer;
+          color: var(--tx-muted);
+        }
+        .tx-price__switch {
+          position: relative;
+          width: 42px;
+          height: 24px;
+          flex: none;
+          padding: 0;
+          border: 1px solid var(--tx-line);
+          border-radius: 999px;
+          background: color-mix(in srgb, var(--tx-ink) 8%, transparent);
+          cursor: pointer;
+        }
+        .tx-price__switch[aria-checked="true"] {
+          background: var(--tx-accent);
+          border-color: var(--tx-accent);
+        }
+        .tx-price__thumb {
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: var(--tx-surface);
+          box-shadow: 0 1px 2px
+            color-mix(in srgb, var(--tx-ink) 25%, transparent);
+          transition: transform var(--tx-dur) var(--tx-ease);
+        }
+        .tx-price__switch[aria-checked="true"] .tx-price__thumb {
+          transform: translateX(18px);
+        }
+        .tx-price__switch:focus-visible {
+          outline: 2px solid var(--tx-ink);
+          outline-offset: 3px;
+        }
+        .tx-price__badge {
+          padding: 0.25rem 0.45rem;
+          border: 1px solid var(--tx-line);
+          border-radius: 999px;
+          font: 500 11px/1 var(--tx-font-mono);
+          color: var(--tx-ink);
+        }
+        .tx-price__amount {
+          display: flex;
+          align-items: baseline;
+          gap: 0.15rem;
+          margin: 1.4rem 0 0.2rem;
+          overflow: hidden;
+        }
+        .tx-price__cur {
+          font: 500 22px/1 var(--tx-font-display);
+          color: var(--tx-muted);
+          align-self: flex-start;
+          margin-top: 0.5rem;
+        }
+        .tx-price__num {
+          display: inline-block;
+          font: 600 64px/1 var(--tx-font-display);
+          letter-spacing: -0.045em;
+          font-variant-numeric: tabular-nums;
+        }
+        .tx-price__per {
+          font: 400 14px/1 var(--tx-font-display);
+          color: var(--tx-muted);
+        }
+        .tx-price__note {
+          margin: 0 0 1.4rem;
+          font: 400 13px/1.4 var(--tx-font-mono);
+          color: var(--tx-muted);
+        }
+        .tx-price__list {
+          margin: 0 0 1.6rem;
+          padding: 1.2rem 0 0;
+          border-top: 1px solid var(--tx-line);
+          list-style: none;
+          display: grid;
+          gap: 0.6rem;
+          font: 400 14px/1.35 var(--tx-font-display);
+        }
+        .tx-price__list li {
+          display: flex;
+          gap: 0.55rem;
+          align-items: flex-start;
+        }
+        .tx-price__list svg {
+          width: 16px;
+          height: 16px;
+          flex: none;
+          margin-top: 1px;
+          color: var(--tx-ink);
+        }
+        .tx-price__cta {
+          display: flex;
+          justify-content: center;
+          padding: 0.9rem 1rem;
+          border-radius: 12px;
+          background: var(--tx-accent);
+          color: var(--tx-accent-ink);
+          font: 600 15px/1 var(--tx-font-display);
+          letter-spacing: -0.01em;
+          text-decoration: none;
+          transition: transform var(--tx-dur-fast) var(--tx-ease);
+        }
+        .tx-price__cta:active {
+          transform: scale(0.98);
+        }
+        .tx-price__cta:focus-visible {
+          outline: 2px solid var(--tx-ink);
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tx-price__thumb,
+          .tx-price__cta,
+          .tx-price__switch {
+            transition: none;
+          }
+          .tx-price__cta:active {
+            transform: none;
+          }
+        }
+        :root[data-motion="off"] .tx-price__thumb,
+        :root[data-motion="off"] .tx-price__cta {
+          transition: none;
+        }
+      </style>
+      <section class="tx-price">
+        <h3 class="tx-price__name" data-part="name">Pro</h3>
+        <p class="tx-price__lede">For teams shipping interfaces every week.</p>
+        <div class="tx-price__switchrow">
+          <label data-ref="switch">Bill annually</label>
+          <button
+            type="button"
+            class="tx-price__switch"
+            data-part="switch"
+            role="switch"
+            aria-checked="false"
+          >
+            <span class="tx-price__thumb" aria-hidden="true"></span>
+          </button>
+          <span class="tx-price__badge">Save 20%</span>
+        </div>
+        <p class="tx-price__amount" aria-live="polite">
+          <span class="tx-price__cur">$</span
+          ><span class="tx-price__num" data-monthly="24" data-annual="19"
+            >24</span
+          ><span class="tx-price__per">/ month</span>
+        </p>
+        <p
+          class="tx-price__note"
+          data-monthly="Billed monthly"
+          data-annual="$228 billed yearly"
+        >
+          Billed monthly
+        </p>
+        <ul class="tx-price__list">
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 5 5L20 7" /></svg
+            >Unlimited component copies
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 5 5L20 7" /></svg
+            >MCP server access for Claude & Cursor
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 5 5L20 7" /></svg
+            >Private registry for your team
+          </li>
+        </ul>
+        <a class="tx-price__cta" href="#trial">Start 14-day trial</a>
+      </section>
+      <script>
+        (() => {
+          const reduced = () =>
+            matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.documentElement.dataset.motion === "off";
+          document.querySelectorAll(".tx-price").forEach((card) => {
+            if (card.dataset.txReady) return;
+            card.dataset.txReady = "1";
+            const container = card;
+            const uid =
+              "tx-pricing-toggle-" +
+              (document.txInstance = (document.txInstance || 0) + 1);
+            container.querySelector('[data-part="name"]').id = uid + "-name";
+            container.setAttribute("aria-labelledby", uid + "-name");
+            container.querySelector('[data-part="switch"]').id =
+              uid + "-switch";
+            container
+              .querySelector('[data-ref="switch"]')
+              .setAttribute("for", uid + "-switch");
+
+            const sw = card.querySelector('[role="switch"]');
+            const num = card.querySelector(".tx-price__num");
+            const note = card.querySelector(".tx-price__note");
+            sw.addEventListener("click", () => {
+              const annual = sw.getAttribute("aria-checked") !== "true";
+              sw.setAttribute("aria-checked", annual);
+              const key = annual ? "annual" : "monthly";
+              num.textContent = num.dataset[key];
+              note.textContent = note.dataset[key];
+              if (!reduced() && num.animate)
+                num.animate(
+                  [
+                    {
+                      transform:
+                        "translateY(" + (annual ? "40%" : "-40%") + ")",
+                      opacity: 0,
+                    },
+                    { transform: "none", opacity: 1 },
+                  ],
+                  {
+                    duration: parseFloat(
+                      getComputedStyle(num).getPropertyValue("--tx-dur"),
+                    ),
+                    easing: getComputedStyle(num).getPropertyValue("--tx-ease"),
+                  },
+                );
+            });
+          });
+        })();
+      </script>
+    </main>
+  </body>
+</html>
