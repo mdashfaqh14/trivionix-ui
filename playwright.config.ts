@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   use: { baseURL, launchOptions: { executablePath } },
   webServer: {
-    command: "next dev --webpack --hostname 127.0.0.1 --port 3210",
+    command: "next build --webpack && next start --hostname 127.0.0.1 --port 3210",
     url: baseURL + "/tokens",
     timeout: 120000,
   },

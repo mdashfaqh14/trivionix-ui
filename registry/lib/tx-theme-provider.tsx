@@ -36,7 +36,7 @@ export const textures = [
 ] as const;
 export type ThemeProps = {
   theme?: (typeof themes)[number];
-  mode?: "light" | "dark";
+  mode?: "light" | "dark" | "system";
   background?: (typeof backgrounds)[number];
   texture?: (typeof textures)[number];
   textureOpacity?: number;
@@ -67,7 +67,7 @@ export function TxTheme({
   return (
     <Tag
       data-tx-theme={theme}
-      data-theme={mode}
+      data-theme={mode === "system" ? undefined : mode}
       data-tx-bg={background}
       data-tx-texture={texture}
       data-motion={motion}

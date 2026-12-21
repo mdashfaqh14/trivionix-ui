@@ -8,12 +8,14 @@ export function buildMeta() {
     : undefined;
   for (const { slug, meta, path } of catalog()) {
     const checks: Record<string, boolean> = {};
-    function visit(suite: JSONReportSuite) {
-      if (
+    function visit(suite: JSONReportSuite, inherited = false) {
+      // Playwright attributes nested describe blocks to the shared harness file.
+      const matches =
+        inherited ||
         suite.file
           .replaceAll("\\", "/")
-          .endsWith("components/" + slug + ".spec.ts")
-      ) {
+          .endsWith("components/" + slug + ".spec.ts");
+      if (matches) {
         for (const spec of suite.specs) {
           checks[suite.title + " / " + spec.title] =
             spec.tests.length > 0 &&
@@ -24,10 +26,11 @@ export function buildMeta() {
             );
         }
       }
-      suite.suites?.forEach(visit);
+      suite.suites?.forEach((child) => visit(child, matches));
     }
-    report?.suites.forEach(visit);
+    report?.suites.forEach((suite) => visit(suite));
     const values = Object.values(checks);
+    if (!values.length) continue;
     const passed = values.filter(Boolean).length,
       review = values.length - passed;
     const score = values.length

@@ -1,3 +1,4 @@
+import { HtmlFrame } from "./html-frame";
 import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
 import {
@@ -21,7 +22,12 @@ export async function Preview({
   const demo = demos[slug];
   const query = await searchParams;
   const theme = themes.find((x) => x === query.theme) ?? themes[0];
-  const mode = query.mode === "dark" ? "dark" : "light";
+  const mode =
+    query.mode === "system"
+      ? "system"
+      : query.mode === "dark"
+        ? "dark"
+        : "light";
   const background = backgrounds.find((x) => x === query.bg) ?? backgrounds[0];
   const texture = textures.find((x) => x === query.texture) ?? textures[0];
   const count = query.count === "2" ? 2 : 1;
@@ -30,11 +36,10 @@ export async function Preview({
     const Demo = (await demo.load()).default;
     content = <Demo />;
   } else {
-    const html = await readFile(demo.dir + "/index.html", "utf8");
+    const html = await readFile("public/html/" + slug + ".html", "utf8");
     const attrs =
-      ' data-theme="' +
-      mode +
-      '" data-tx-theme="' +
+      (mode === "system" ? "" : ' data-theme="' + mode + '"') +
+      ' data-tx-theme="' +
       theme +
       '" data-tx-bg="' +
       background +
@@ -46,9 +51,9 @@ export async function Preview({
       (_, rest) => "<html" + attrs + rest + ">",
     );
     content = (
-      <iframe
+      <HtmlFrame
         title={slug}
-        className="block h-screen w-full border-0"
+
         srcDoc={srcDoc}
       />
     );
