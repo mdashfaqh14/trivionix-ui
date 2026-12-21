@@ -1,0 +1,52 @@
+{
+  "slug": "spotlight-bento",
+  "title": "Spotlight Bento Grid",
+  "type": "section",
+  "category": "SaaS & AI",
+  "tags": [
+    "bento",
+    "spotlight",
+    "pointer-reactive"
+  ],
+  "summary": "A 6-column bento feature grid where a soft accent spotlight follows the pointer across every cell at once, and the hovered cell's border warms toward the accent. Each cell has a small mono visual: a command line, keycaps, bars or a big number.",
+  "whyItWorks": [
+    "1 · type: A 40px headline with -0.035em tracking capped at 18ch, 17px cell titles and mono visuals give a clear editorial rhythm.",
+    "2 · colour: Surface cells with hairlines; the accent appears only as a 12% radial glow and a border tint, so the grid stays calm.",
+    "3 · motion & layout: An asymmetric 4/2 then 2/2/2 split on a 6-column grid that stacks to one column under 720px; pointer position is written to CSS variables once per frame."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Headline and eyebrow",
+      "Cell titles, copy and visuals (cells prop)",
+      "Cell spans (2, 3, 4 or 6 of 6 columns)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "qualityCheck": {
+    "score": 100,
+    "passed": 8,
+    "review": 0,
+    "checks": {
+      "no_overflow_360": true,
+      "no_overflow_1440": true,
+      "dark_mode_tokens": true,
+      "no_runtime_errors": true,
+      "reduced_motion_handled": true,
+      "focus_visible_ring": true,
+      "keyboard_reachable": true,
+      "tsx_strict_typecheck": true
+    },
+    "note": "Automated headless-Chrome and source checks run at build time; not a manual audit."
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "registry.json"
+  ]
+}

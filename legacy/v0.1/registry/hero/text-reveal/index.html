@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staggered Text Reveal · Trivionix UI</title>
+<style>
+:root{
+  --canvas:#FAFAFA;--surface:#FFFFFF;--ink:#0B0C0E;--muted:#5F6168;--line:#E4E4E7;
+  --accent:#D92D20;--accent-ink:#FFFFFF;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --font-display:"Inter Tight","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#0B0C0E;--surface:#141518;--ink:#F4F4F5;--muted:#9C9CA3;--line:#26272B;color-scheme:dark}}
+:root[data-theme="dark"]{--canvas:#0B0C0E;--surface:#141518;--ink:#F4F4F5;--muted:#9C9CA3;--line:#26272B;color-scheme:dark}
+.tx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tx-hint{margin:0;font:400 12px/1.4 var(--font-display);color:var(--muted);text-align:center}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--canvas);color:var(--ink);font-family:var(--font-display);-webkit-font-smoothing:antialiased}
+.tx-stage{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:48px 16px;overflow-x:hidden}
+</style>
+</head>
+<body>
+<main class="tx-stage">
+<style>
+.tx-reveal{width:100%;max-width:640px;color:var(--ink);font-family:var(--font-display)}
+.tx-reveal__eyebrow{margin:0 0 1rem;font:500 12px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tx-reveal__title{margin:0 0 1rem;font:600 clamp(32px,7vw,56px)/1.02 var(--font-display);letter-spacing:-.045em}
+.tx-reveal__body{margin:0 0 1.5rem;max-width:52ch;font:400 16px/1.6 var(--font-display);color:var(--muted)}
+.tx-reveal .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.tx-reveal .w > span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 650ms var(--ease),opacity 450ms var(--ease);transition-delay:calc(var(--i) * 35ms)}
+.tx-reveal.is-in .w > span{transform:none;opacity:1}
+.tx-reveal.is-reset .w > span{transition:none}
+.tx-reveal__replay{display:inline-flex;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 13px/1 var(--font-display);cursor:pointer}
+.tx-reveal__replay:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tx-reveal__accent{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.tx-reveal .w > span{transition:none;transform:none;opacity:1}}
+:root[data-motion="off"] .tx-reveal .w > span{transition:none;transform:none;opacity:1}
+</style>
+<section class="tx-reveal" aria-labelledby="tx-reveal-title">
+  <p class="tx-reveal__eyebrow">Manifesto</p>
+  <h2 class="tx-reveal__title" id="tx-reveal-title" data-split>Interfaces should feel built, not generated<span class="tx-reveal__accent">.</span></h2>
+  <p class="tx-reveal__body" data-split>Every block in this library starts from a grid, a type scale and one accent. Motion is there to explain state, never to decorate it.</p>
+  <button type="button" class="tx-reveal__replay">Replay</button>
+</section>
+<script>
+(() => {
+  document.querySelectorAll(".tx-reveal").forEach((root) => {
+    if (root.dataset.ready) return; root.dataset.ready = "1";
+    let i = 0;
+    root.querySelectorAll("[data-split]").forEach((el) => {
+      const walk = (node) => {
+        [...node.childNodes].forEach((child) => {
+          if (child.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              const w = document.createElement("span"); w.className = "w";
+              const s = document.createElement("span"); s.textContent = part; s.style.setProperty("--i", i++);
+              w.appendChild(s); frag.appendChild(w);
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === 1 && !child.classList.contains("w")) {
+            // wrap inline elements (e.g. the accent full stop) as one word
+            const w = document.createElement("span"); w.className = "w";
+            const s = document.createElement("span"); s.style.setProperty("--i", i++);
+            child.replaceWith(w); s.appendChild(child); w.appendChild(s);
+          }
+        });
+      };
+      walk(el);
+    });
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { root.classList.add("is-in"); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(root);
+    root.querySelector(".tx-reveal__replay").addEventListener("click", () => {
+      root.classList.add("is-reset"); root.classList.remove("is-in"); void root.offsetWidth; root.classList.remove("is-reset");
+      requestAnimationFrame(() => root.classList.add("is-in"));
+    });
+  });
+})();
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "slug": "animated-tabs",
+  "title": "Animated Tabs",
+  "type": "component",
+  "category": "Navigation",
+  "tags": [
+    "tabs",
+    "sliding-indicator",
+    "keyboard"
+  ],
+  "summary": "Accessible tabs with an accent underline that slides and resizes to the active tab, and panels that fade up on change. Arrow keys, Home and End move between tabs with a roving tab index.",
+  "whyItWorks": [
+    "1 · type: 14px medium tabs in muted grey, switching to ink when active; panel titles at 18px semibold and stats in mono.",
+    "2 · colour: A hairline baseline under the tab row; the 2px accent underline is the only active-state colour.",
+    "3 · motion & layout: The indicator is a fixed 100px bar moved with translateX and sized with scaleX, so it never animates width; panels enter with a 300ms opacity + 6px rise."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Tab labels and panel content",
+      "Panel stat line",
+      "aria-label of the tab list"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "qualityCheck": {
+    "score": 100,
+    "passed": 8,
+    "review": 0,
+    "checks": {
+      "no_overflow_360": true,
+      "no_overflow_1440": true,
+      "dark_mode_tokens": true,
+      "no_runtime_errors": true,
+      "reduced_motion_handled": true,
+      "focus_visible_ring": true,
+      "keyboard_reachable": true,
+      "tsx_strict_typecheck": true
+    },
+    "note": "Automated headless-Chrome and source checks run at build time; not a manual audit."
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "registry.json"
+  ]
+}

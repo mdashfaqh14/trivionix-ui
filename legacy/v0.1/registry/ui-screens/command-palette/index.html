@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Palette (⌘K) · Trivionix UI</title>
+<style>
+:root{
+  --canvas:#FAFAFA;--surface:#FFFFFF;--ink:#0B0C0E;--muted:#5F6168;--line:#E4E4E7;
+  --accent:#D92D20;--accent-ink:#FFFFFF;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --font-display:"Inter Tight","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#0B0C0E;--surface:#141518;--ink:#F4F4F5;--muted:#9C9CA3;--line:#26272B;color-scheme:dark}}
+:root[data-theme="dark"]{--canvas:#0B0C0E;--surface:#141518;--ink:#F4F4F5;--muted:#9C9CA3;--line:#26272B;color-scheme:dark}
+.tx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tx-hint{margin:0;font:400 12px/1.4 var(--font-display);color:var(--muted);text-align:center}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--canvas);color:var(--ink);font-family:var(--font-display);-webkit-font-smoothing:antialiased}
+.tx-stage{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:48px 16px;overflow-x:hidden}
+</style>
+</head>
+<body>
+<main class="tx-stage">
+<style>
+.tx-cmdk{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.tx-cmdk__trigger{display:inline-flex;align-items:center;gap:.75rem;min-width:min(280px,100%);padding:.7rem .8rem .7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font:400 14px/1 var(--font-display);cursor:pointer;transition:border-color 180ms var(--ease)}
+.tx-cmdk__trigger:hover{border-color:var(--muted)}
+.tx-cmdk__trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tx-cmdk__trigger svg{width:16px;height:16px;flex:none}
+.tx-cmdk__kbd{margin-left:auto;padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;font:500 11px/1 var(--font-mono);color:var(--muted)}
+.tx-cmdk__dialog{width:min(560px,calc(100vw - 24px));max-height:min(460px,calc(100vh - 48px));padding:0;margin:12vh auto auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 24px 64px -24px rgba(0,0,0,.45);overflow:hidden}
+.tx-cmdk__dialog[open]{animation:tx-cmdk-in 250ms var(--ease)}
+.tx-cmdk__dialog::backdrop{background:rgba(11,12,14,.45);backdrop-filter:blur(2px)}
+@keyframes tx-cmdk-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.tx-cmdk__search{display:flex;align-items:center;gap:.6rem;padding:0 1rem;border-bottom:1px solid var(--line)}
+.tx-cmdk__search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.tx-cmdk__input{flex:1;min-width:0;height:52px;border:0;background:transparent;color:var(--ink);font:400 16px/1 var(--font-display);outline:none}
+.tx-cmdk__input::placeholder{color:var(--muted)}
+.tx-cmdk__list{max-height:300px;margin:0;padding:.4rem;list-style:none;overflow-y:auto}
+.tx-cmdk__group{padding:.6rem .6rem .3rem;font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tx-cmdk__item{display:flex;align-items:center;gap:.6rem;padding:.65rem .7rem;border-radius:9px;font:400 14px/1.2 var(--font-display);cursor:pointer;position:relative}
+.tx-cmdk__item[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tx-cmdk__item[aria-selected="true"]::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:2px;border-radius:2px;background:var(--accent)}
+.tx-cmdk__item kbd{margin-left:auto;font:500 11px/1 var(--font-mono);color:var(--muted)}
+.tx-cmdk__empty{padding:1.5rem;text-align:center;font:400 14px/1.4 var(--font-display);color:var(--muted)}
+.tx-cmdk__foot{display:flex;gap:1rem;padding:.6rem 1rem;border-top:1px solid var(--line);font:400 11px/1 var(--font-mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.tx-cmdk__dialog[open]{animation:none}}
+:root[data-motion="off"] .tx-cmdk__dialog[open]{animation:none}
+</style>
+<div class="tx-cmdk">
+  <button type="button" class="tx-cmdk__trigger" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    Search components…<span class="tx-cmdk__kbd" aria-hidden="true">⌘K</span>
+  </button>
+  <p class="tx-hint">Press ⌘K / Ctrl+K anywhere.</p>
+  <span class="tx-sr" role="status" aria-live="polite"></span>
+  <dialog class="tx-cmdk__dialog" aria-label="Command palette">
+    <div class="tx-cmdk__search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="tx-cmdk__input" type="text" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="tx-cmdk-list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+    </div>
+    <ul class="tx-cmdk__list" id="tx-cmdk-list" role="listbox" aria-label="Results"></ul>
+    <div class="tx-cmdk__foot" aria-hidden="true"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+  </dialog>
+</div>
+<script>
+(() => {
+  const ITEMS = [
+    { group: "Components", label: "Hold to confirm", kbd: "H" },
+    { group: "Components", label: "Magnetic button", kbd: "M" },
+    { group: "Components", label: "Split-flap board", kbd: "S" },
+    { group: "Components", label: "Card fan", kbd: "F" },
+    { group: "Sections", label: "Spotlight bento", kbd: "B" },
+    { group: "Sections", label: "Pricing toggle", kbd: "P" },
+    { group: "Actions", label: "Copy registry URL", kbd: "⌘C" },
+    { group: "Actions", label: "Toggle dark mode", kbd: "⌘D" },
+  ];
+  document.querySelectorAll(".tx-cmdk").forEach((root) => {
+    if (root.dataset.ready) return; root.dataset.ready = "1";
+    const trigger = root.querySelector(".tx-cmdk__trigger");
+    const dialog = root.querySelector("dialog");
+    const input = root.querySelector(".tx-cmdk__input");
+    const list = root.querySelector('[role="listbox"]');
+    const status = root.querySelector('[role="status"]');
+    let shown = [], active = 0, returnTo = null;
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      shown = ITEMS.filter((it) => it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q));
+      active = Math.min(active, Math.max(shown.length - 1, 0));
+      list.textContent = "";
+      if (!shown.length) {
+        const li = document.createElement("li"); li.className = "tx-cmdk__empty"; li.setAttribute("role", "presentation");
+        li.textContent = 'No results for "' + input.value + '"'; list.appendChild(li);
+        input.removeAttribute("aria-activedescendant"); return;
+      }
+      let group = "";
+      shown.forEach((it, i) => {
+        if (it.group !== group) {
+          group = it.group;
+          const g = document.createElement("li"); g.className = "tx-cmdk__group"; g.setAttribute("role", "presentation"); g.textContent = group; list.appendChild(g);
+        }
+        const li = document.createElement("li");
+        li.className = "tx-cmdk__item"; li.id = "tx-cmdk-opt-" + i; li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", i === active);
+        li.innerHTML = "<span></span><kbd></kbd>";
+        li.firstChild.textContent = it.label; li.lastChild.textContent = it.kbd;
+        li.addEventListener("pointermove", () => { if (active !== i) { active = i; mark(); } });
+        li.addEventListener("click", () => choose(i));
+        list.appendChild(li);
+      });
+      input.setAttribute("aria-activedescendant", "tx-cmdk-opt-" + active);
+    };
+    const mark = () => {
+      list.querySelectorAll('[role="option"]').forEach((li, i) => li.setAttribute("aria-selected", i === active));
+      input.setAttribute("aria-activedescendant", "tx-cmdk-opt-" + active);
+      const el = list.querySelector("#tx-cmdk-opt-" + active); if (el) el.scrollIntoView({ block: "nearest" });
+    };
+    const open = () => { if (dialog.open) return; returnTo = document.activeElement; input.value = ""; active = 0; render(); dialog.showModal(); input.focus(); };
+    const close = () => { if (!dialog.open) return; dialog.close(); };
+    const choose = (i) => { const it = shown[i]; if (!it) return; status.textContent = "Opened " + it.label; close(); };
+    dialog.addEventListener("close", () => { (returnTo && returnTo.focus ? returnTo : trigger).focus(); });
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
+    trigger.addEventListener("click", open);
+    input.addEventListener("input", () => { active = 0; render(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" && shown.length) { e.preventDefault(); active = (active + 1) % shown.length; mark(); }
+      else if (e.key === "ArrowUp" && shown.length) { e.preventDefault(); active = (active - 1 + shown.length) % shown.length; mark(); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(active); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dialog.open ? close() : open(); }
+    });
+  });
+})();
+</script>
+</main>
+</body>
+</html>

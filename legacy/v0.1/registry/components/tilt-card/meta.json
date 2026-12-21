@@ -1,0 +1,52 @@
+{
+  "slug": "tilt-card",
+  "title": "Perspective Tilt Card",
+  "type": "component",
+  "category": "Charts & Telemetry",
+  "tags": [
+    "3d-tilt",
+    "pointer-highlight",
+    "metric-card"
+  ],
+  "summary": "A metric card that tilts up to 8° toward the pointer in 3D while a soft highlight tracks the cursor across its surface. It shows a tabular p95 latency figure with a mono sparkline of bars.",
+  "whyItWorks": [
+    "1 · type: Huge 64px tabular number with -0.04em tracking against a 12px uppercase mono eyebrow gives a clear two-level hierarchy.",
+    "2 · colour: Surface, hairline and muted bars; the only accent is the 7px live dot, and the latest bar is drawn in ink, not colour.",
+    "3 · motion & layout: rotateX/rotateY set by CSS variables under a 900px perspective; it follows the pointer with a 120ms linear transition and returns with a 350ms spring."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Eyebrow, value and unit",
+      "Description copy",
+      "The 12 bar heights (bars prop)"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "qualityCheck": {
+    "score": 100,
+    "passed": 8,
+    "review": 0,
+    "checks": {
+      "no_overflow_360": true,
+      "no_overflow_1440": true,
+      "dark_mode_tokens": true,
+      "no_runtime_errors": true,
+      "reduced_motion_handled": true,
+      "focus_visible_ring": true,
+      "keyboard_reachable": true,
+      "tsx_strict_typecheck": true
+    },
+    "note": "Automated headless-Chrome and source checks run at build time; not a manual audit."
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "registry.json"
+  ]
+}

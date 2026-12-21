@@ -1,0 +1,52 @@
+{
+  "slug": "card-fan",
+  "title": "Card Fan",
+  "type": "component",
+  "category": "Portfolio",
+  "tags": [
+    "card-spread",
+    "hover-reveal",
+    "portfolio"
+  ],
+  "summary": "A stack of four project cards that fans out into an arc on hover or keyboard focus, with the hovered card lifting 10px. Each card is a real link, so tabbing through spreads the deck too.",
+  "whyItWorks": [
+    "1 · type: Mono 12px index numbers paired with 18px semibold titles; the meta line is muted 12px.",
+    "2 · colour: Cards are surface with a hairline and a hatched placeholder; the accent appears only on the active card's index number.",
+    "3 · motion & layout: Per-card CSS variables hold the closed and open transforms, so one :hover / :focus-within rule animates every card on the compositor in 350ms."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "Card titles, meta lines and links",
+      "Spread distance (--x / gap)",
+      "Replace the hatched art block with a project thumbnail"
+    ],
+    "leaveAlone": [
+      "Single primary CTA hierarchy — do not add a second competing accent button",
+      "1px hairline borders and the canvas / surface / ink / accent tokens",
+      "ARIA attributes, keyboard handling and the prefers-reduced-motion / data-motion=\"off\" rules"
+    ]
+  },
+  "qualityCheck": {
+    "score": 100,
+    "passed": 8,
+    "review": 0,
+    "checks": {
+      "no_overflow_360": true,
+      "no_overflow_1440": true,
+      "dark_mode_tokens": true,
+      "no_runtime_errors": true,
+      "reduced_motion_handled": true,
+      "focus_visible_ring": true,
+      "keyboard_reachable": true,
+      "tsx_strict_typecheck": true
+    },
+    "note": "Automated headless-Chrome and source checks run at build time; not a manual audit."
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "registry.json"
+  ]
+}
