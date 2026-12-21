@@ -240,6 +240,24 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Search a crew directory asynchronously and collect one or more teams in removable chips.",
+      "dependencies": [],
+      "registryDependencies": [
+        "http://localhost:3000/r/tx-tokens.json",
+        "http://localhost:3000/r/use-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/primitives/combobox/component.tsx",
+          "type": "registry:component",
+          "target": "components/trivionix/combobox.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-button",
       "type": "registry:component",
       "title": "Icon Button",

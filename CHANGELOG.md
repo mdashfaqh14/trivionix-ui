@@ -24,3 +24,4 @@
 - Add textarea-autosize in React and standalone HTML. Write a field note in a growing text area with a live character budget.
 - Add select-native in React and standalone HTML. Set a delivery cadence with the platform picker and a compact paired chevron.
 - Add select in React and standalone HTML. Choose a trail route from a listbox that separates the highlighted row from the saved choice.
+- Add combobox in React and standalone HTML. Search a crew directory asynchronously and collect one or more teams in removable chips.

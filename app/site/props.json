@@ -511,6 +511,57 @@
       "defaultValue": "{}"
     }
   ],
+  "combobox": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label.",
+      "defaultValue": "Field crews"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "description": "Allow multiple teams.",
+      "defaultValue": "true"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submitted field name for each choice.",
+      "defaultValue": "crew"
+    },
+    {
+      "name": "loadOptions",
+      "type": "((query: string) => Promise<string[]>)",
+      "required": false,
+      "description": "Return distinct team names asynchronously.",
+      "defaultValue": null
+    },
+    {
+      "name": "onValueChange",
+      "type": "((choices: string[]) => void)",
+      "required": false,
+      "description": "Receive the new selection.",
+      "defaultValue": "() => {}"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional root classes.",
+      "defaultValue": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": "Root style and token overrides.",
+      "defaultValue": "{}"
+    }
+  ],
   "icon-button": [
     {
       "name": "tooltip",

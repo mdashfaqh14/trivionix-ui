@@ -122,6 +122,17 @@
     "summary": "Send an update with a single action that locks while work is pending."
   },
   {
+    "slug": "combobox",
+    "title": "Combobox",
+    "category": "primitives",
+    "tags": [
+      "input",
+      "combobox",
+      "teams"
+    ],
+    "summary": "Search a crew directory asynchronously and collect one or more teams in removable chips."
+  },
+  {
     "slug": "icon-button",
     "title": "Icon Button",
     "category": "primitives",
