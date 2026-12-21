@@ -24,12 +24,12 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
           if (
             full &&
             !full.includes(slug) &&
-            !(
-              kind === "react" &&
-              width === 1440 &&
-              mode === "light" &&
-              theme === "trivionix"
-            )
+            !(process.env.TX_SHARED_CHANGED === "true"
+              ? width !== 768 && theme === "trivionix"
+              : kind === "react" &&
+                width === 1440 &&
+                mode === "light" &&
+                theme === "trivionix")
           )
             continue;
           test.describe([slug, kind, width, mode, theme].join(" "), () => {
