@@ -67,3 +67,4 @@
 - Add banner-sticky in React and standalone HTML. Keep a notice visible at either edge of a scrolling section.
 - Add inline-validation in React and standalone HTML. Explain a field requirement and validate the entry in place.
 - Add status-dot in React and standalone HTML. Read availability by shape and text alongside colour.
+- Add meter in React and standalone HTML. Compare a measured value with a marked threshold.

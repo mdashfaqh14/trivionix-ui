@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Meter</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-meter {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-meter:focus-visible,
+      .tx-meter :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-meter button {
+        cursor: pointer;
+      }
+      .tx-meter {
+        width: 100%;
+        display: grid;
+        gap: 10px;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .tx-meter > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tx-meter .track {
+        height: 10px;
+        position: relative;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface-2);
+      }
+      .tx-meter .track span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--tx-accent);
+        transform-origin: left;
+        transition: transform var(--tx-dur) var(--tx-ease);
+      }
+      .tx-meter i {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        width: 2px;
+        transform: translateX(-50%);
+        background: var(--tx-ink);
+        box-shadow: 0 0 0 1px var(--tx-canvas);
+      }
+      .tx-meter small {
+        color: var(--tx-muted);
+        font-size: 13px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-meter,
+        .tx-meter * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-meter,
+      .tx-meter[data-motion="off"],
+      [data-motion="off"] .tx-meter *,
+      .tx-meter[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states button[data-demo] {
+        font: 500 14px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+        background: var(--tx-surface-2);
+        padding: 7px 12px;
+        border-radius: var(--tx-radius);
+        cursor: pointer;
+      }
+      .tx-states [data-demo]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Empty</small>
+          <div
+            class="tx-meter"
+            role="meter"
+            aria-label="Tank level"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuetext="0 L"
+            data-unit="L"
+          >
+            <div>Tank level <strong>0 L</strong></div>
+            <div class="track" aria-hidden="true">
+              <span style="transform: scaleX(0)"></span
+              ><i style="left: 80%"></i>
+            </div>
+            <small>Threshold 80 L</small>
+          </div>
+          <button data-demo type="button">Change reading</button>
+        </section>
+        <section data-example="1">
+          <small>Middle</small>
+          <div
+            class="tx-meter"
+            role="meter"
+            aria-label="Air temperature"
+            aria-valuenow="8"
+            aria-valuemin="-10"
+            aria-valuemax="20"
+            aria-valuetext="8 °C"
+            data-unit="°C"
+          >
+            <div>Air temperature <strong>8 °C</strong></div>
+            <div class="track" aria-hidden="true">
+              <span style="transform: scaleX(0.6)"></span
+              ><i style="left: 83.33333333333334%"></i>
+            </div>
+            <small>Threshold 15 °C</small>
+          </div>
+          <button data-demo type="button">Change reading</button>
+        </section>
+        <section data-example="2">
+          <small>Threshold</small>
+          <div
+            class="tx-meter"
+            role="meter"
+            aria-label="Archive space"
+            aria-valuenow="80"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuetext="80 GB"
+            data-unit="GB"
+          >
+            <div>Archive space <strong>80 GB</strong></div>
+            <div class="track" aria-hidden="true">
+              <span style="transform: scaleX(0.8)"></span
+              ><i style="left: 80%"></i>
+            </div>
+            <small>Threshold 80 GB</small>
+          </div>
+          <button data-demo type="button">Change reading</button>
+        </section>
+        <section data-example="3">
+          <small>Full</small>
+          <div
+            class="tx-meter"
+            role="meter"
+            aria-label="Trip capacity"
+            aria-valuenow="12"
+            aria-valuemin="0"
+            aria-valuemax="12"
+            aria-valuetext="12 seats"
+            data-unit="seats"
+          >
+            <div>Trip capacity <strong>12 seats</strong></div>
+            <div class="track" aria-hidden="true">
+              <span style="transform: scaleX(1)"></span
+              ><i style="left: 83.33333333333334%"></i>
+            </div>
+            <small>Threshold 10 seats</small>
+          </div>
+          <button data-demo type="button">Change reading</button>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-meter").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.nextElementSibling;
+        if (!button?.matches("[data-demo]")) return;
+        const min = Number(root.getAttribute("aria-valuemin")),
+          max = Number(root.getAttribute("aria-valuemax"));
+        button.onclick = () => {
+          const current = Number(root.getAttribute("aria-valuenow")),
+            value = current === max ? min : Math.min(current + 1, max);
+          const label = value + " " + root.dataset.unit;
+          root.setAttribute("aria-valuenow", value);
+          root.setAttribute("aria-valuetext", label);
+          root.querySelector("strong").textContent = label;
+          root.querySelector(".track span").style.transform =
+            "scaleX(" + (value - min) / (max - min) + ")";
+        };
+      });
+    </script>
+  </body>
+</html>
