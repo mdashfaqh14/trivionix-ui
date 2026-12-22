@@ -44,3 +44,4 @@
 - Add avatar in React and standalone HTML. Open a compact crew roster from a single portrait or a stack of overlapping initials.
 - Add badge in React and standalone HTML. Show a review status or let a reader remove and restore it as a filter.
 - Add kbd in React and standalone HTML. Teach a shortcut with raised keycaps that respond when practiced.
+- Add tooltip in React and standalone HTML. Reveal a scale hint next to a map label without moving the surrounding layout.
