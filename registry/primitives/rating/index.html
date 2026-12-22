@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rating</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-rating {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-rating:focus-visible,
+      .tx-rating :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-rating button {
+        cursor: pointer;
+      }
+      .tx-rating {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 18rem;
+        flex-wrap: wrap;
+      }
+      .tx-rating > div {
+        position: relative;
+        flex: 1;
+        min-width: 10rem;
+      }
+      .tx-rating span {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-rating i {
+        font: normal 29px/1 sans-serif;
+        position: relative;
+        text-align: center;
+        flex: 1;
+        color: var(--tx-line);
+      }
+      .tx-rating b {
+        position: absolute;
+        inset: 0;
+        font: inherit;
+        color: var(--tx-accent);
+      }
+      .tx-rating input {
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      .tx-rating > div:has(:focus-visible) {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 2px;
+      }
+      .tx-rating > div:has(input:active) span {
+        transform: scale(0.97);
+      }
+      .tx-rating output {
+        font: 500 13px var(--tx-font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-rating input:disabled {
+        cursor: not-allowed;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-rating,
+        .tx-rating * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-rating,
+      .tx-rating[data-motion="off"],
+      [data-motion="off"] .tx-rating *,
+      .tx-rating[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Stars</small>
+          <div class="tx-rating">
+            <div>
+              <span aria-hidden="true"
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i></span
+              ><input
+                type="range"
+                min="0"
+                max="5"
+                step="0.5"
+                aria-label="Trail rating"
+                value="3.5"
+              />
+            </div>
+            <output></output>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Custom</small>
+          <div class="tx-rating">
+            <div>
+              <span aria-hidden="true"
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i></span
+              ><input
+                type="range"
+                min="0"
+                max="5"
+                step="0.5"
+                aria-label="Trail rating"
+                value="3.5"
+              />
+            </div>
+            <output></output>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Whole stars</small>
+          <div class="tx-rating">
+            <div>
+              <span aria-hidden="true"
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i></span
+              ><input
+                type="range"
+                min="0"
+                max="5"
+                step="1"
+                aria-label="Trail rating"
+                value="4"
+              />
+            </div>
+            <output></output>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Custom whole</small>
+          <div class="tx-rating">
+            <div>
+              <span aria-hidden="true"
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i
+                ><i>◆<b>◆</b></i></span
+              ><input
+                type="range"
+                min="0"
+                max="5"
+                step="1"
+                aria-label="Trail rating"
+                value="4"
+              />
+            </div>
+            <output></output>
+          </div>
+        </section>
+        <section data-example="4">
+          <small>Disabled</small>
+          <div class="tx-rating">
+            <div>
+              <span aria-hidden="true"
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i
+                ><i>★<b>★</b></i></span
+              ><input
+                type="range"
+                min="0"
+                max="5"
+                step="0.5"
+                aria-label="Trail rating"
+                value="3.5"
+                disabled
+              />
+            </div>
+            <output></output>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-rating").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const field = root.querySelector("input"),
+          output = root.querySelector("output");
+        function update() {
+          const score = +field.value;
+          output.textContent = score.toFixed(1) + " / 5";
+          root
+            .querySelectorAll("b")
+            .forEach(
+              (node, i) =>
+                (node.style.clipPath =
+                  "inset(0 " +
+                  (100 - 100 * Math.min(1, Math.max(0, score - i))) +
+                  "% 0 0)"),
+            );
+        }
+        field.oninput = update;
+        update();
+      });
+    </script>
+  </body>
+</html>
