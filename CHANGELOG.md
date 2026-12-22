@@ -42,3 +42,4 @@
 - Localize calendar and picker displays, honor locale week starts and skip unavailable dates while preserving ISO values.
 - Run both desktop light previews on shared changes, with a full matrix for a daily five-component sample and all changed components.
 - Add avatar in React and standalone HTML. Open a compact crew roster from a single portrait or a stack of overlapping initials.
+- Add badge in React and standalone HTML. Show a review status or let a reader remove and restore it as a filter.
