@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inline Validation</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-inline-validation {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-inline-validation:focus-visible,
+      .tx-inline-validation :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-inline-validation button {
+        cursor: pointer;
+      }
+      .tx-inline-validation {
+        display: grid;
+        gap: 7px;
+        width: 100%;
+      }
+      .tx-inline-validation input {
+        padding: 10px 12px;
+        min-width: 0;
+        width: 100%;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-muted);
+        border-radius: var(--tx-radius);
+      }
+      .tx-inline-validation input[aria-invalid="true"] {
+        border-left: 5px double var(--tx-ink);
+      }
+      .tx-inline-validation input:disabled {
+        color: var(--tx-muted);
+        cursor: default;
+      }
+      .tx-inline-validation input[readonly] {
+        border-style: dashed;
+      }
+      .tx-inline-validation [role="status"] {
+        font-size: 14px;
+        color: var(--tx-muted);
+        min-height: 1.4em;
+      }
+      .tx-inline-validation input[aria-invalid="true"] + div {
+        font-weight: 600;
+        color: var(--tx-ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-inline-validation,
+        .tx-inline-validation * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-inline-validation,
+      .tx-inline-validation[data-motion="off"],
+      [data-motion="off"] .tx-inline-validation *,
+      .tx-inline-validation[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>New</small>
+          <div
+            class="tx-inline-validation"
+            data-hint="Use at least three characters."
+            data-error="Name too short."
+            data-success="Name accepted."
+          >
+            <label>Route name</label
+            ><input type="text" value="" pattern=".{3,}" aria-invalid="false" />
+            <div role="status">Use at least three characters.</div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Invalid</small>
+          <div
+            class="tx-inline-validation"
+            data-hint="Use at least three characters."
+            data-error="Name too short."
+            data-success="Name accepted."
+          >
+            <label>Route name</label
+            ><input type="text" value="N" pattern=".{3,}" aria-invalid="true" />
+            <div role="status">Name too short.</div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Valid</small>
+          <div
+            class="tx-inline-validation"
+            data-hint="One capital letter, then a digit."
+            data-error="Enter a letter and digit."
+            data-success="Code accepted."
+          >
+            <label>Sector code</label
+            ><input
+              type="text"
+              value="B2"
+              pattern="[A-Z][0-9]"
+              aria-invalid="false"
+            />
+            <div role="status">Code accepted.</div>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Disabled</small>
+          <div
+            class="tx-inline-validation"
+            data-hint="Use at least three characters."
+            data-error="Name too short."
+            data-success="Name accepted."
+          >
+            <label>Route name</label
+            ><input
+              type="text"
+              value="Jetty"
+              pattern=".{3,}"
+              disabled
+              aria-invalid="false"
+            />
+            <div role="status">Use at least three characters.</div>
+          </div>
+        </section>
+        <section data-example="4">
+          <small>Read only</small>
+          <div
+            class="tx-inline-validation"
+            data-hint="One capital letter, then a digit."
+            data-error="Enter a letter and digit."
+            data-success="Code accepted."
+          >
+            <label>Sector code</label
+            ><input
+              type="text"
+              value="A7"
+              pattern="[A-Z][0-9]"
+              readonly
+              aria-invalid="false"
+            />
+            <div role="status">Code accepted.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document
+        .querySelectorAll(".tx-inline-validation")
+        .forEach((root, index) => {
+          if (root.hasAttribute("data-tx-ready")) return;
+          root.dataset.txReady = "";
+          const input = root.querySelector("input"),
+            message = root.querySelector("[role=status]");
+          input.id = root.querySelector("label").htmlFor =
+            "tx-inline-validation-" + index;
+          message.id = input.id + "-help";
+          input.setAttribute("aria-describedby", message.id);
+          function update() {
+            if (input.readOnly || input.disabled) return;
+            const error = !new RegExp("^(?:" + input.pattern + ")$").test(
+              input.value,
+            );
+            input.setAttribute("aria-invalid", String(error));
+            message.textContent = error
+              ? root.dataset.error
+              : root.dataset.success;
+          }
+          input.oninput = update;
+          input.onblur = update;
+        });
+    </script>
+  </body>
+</html>
