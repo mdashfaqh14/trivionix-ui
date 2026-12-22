@@ -22,10 +22,13 @@ const items = entries.map(({ slug, file, meta }) => {
     ({ name }) =>
       name === "tx-tokens" || source.includes("registry/lib/" + name),
   );
-  // Preserve the picker’s ../calendar/component import after installation.
-  const nested = slug === "date-picker" || slug === "calendar";
+  // Keep relative imports between composed primitives intact after installation.
+  const nested = ["calendar", "date-picker", "table", "data-table"].includes(
+    slug,
+  );
   const dependencies = required.map(({ name }) => url(name));
   if (slug === "date-picker") dependencies.push(url("calendar"));
+  if (slug === "data-table") dependencies.push(url("table"));
   return {
     name: slug,
     type: "registry:component",

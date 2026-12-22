@@ -32,6 +32,8 @@
       svg {
         display: block;
       }
+    </style>
+    <style data-table>
       .tx-table {
         min-width: 0;
         max-width: 100%;
@@ -50,7 +52,7 @@
         width: 28rem;
         font-size: 14px;
       }
-      .tx-table button {
+      .tx-table > button {
         display: flex;
         align-items: center;
         gap: 8px;
@@ -60,13 +62,13 @@
         margin-inline-start: auto;
         margin-bottom: 10px;
       }
-      .tx-table button::before {
+      .tx-table > button::before {
         content: "";
         width: 12px;
         height: 8px;
         border-block: 2px solid currentColor;
       }
-      .tx-table button[aria-pressed="true"] {
+      .tx-table > button[aria-pressed="true"] {
         background: var(--tx-ink);
         color: var(--tx-surface);
       }
@@ -130,6 +132,8 @@
         transition: none !important;
         animation: none !important;
       }
+    </style>
+    <style>
       .tx-states {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -397,7 +401,7 @@
         </section>
       </div>
     </main>
-    <script>
+    <script data-table>
       document.querySelectorAll(".tx-table").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";

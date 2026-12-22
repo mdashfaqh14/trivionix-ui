@@ -1,14 +1,16 @@
 "use client";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
 
 export type TableProps = {
   /** Table title and scroll region name. */
   caption?: string;
   /** Column headings. */
-  columns?: string[];
+  columns?: ReactNode[];
   /** Row data, beginning with the row heading. */
-  rows?: string[][];
+  rows?: ReactNode[][];
+  /** Current sort header and order when composed with a data table. */
+  sort?: { column: number; direction: "ascending" | "descending" } | null;
   /** Alternate row backgrounds. */
   zebra?: boolean;
   /** Start with compact rows. */
@@ -32,6 +34,7 @@ export function Table({
     ["Slate", "7", "0.8"],
     ["Ledge", "6", "5.1"],
   ],
+  sort = null,
   zebra = true,
   defaultCompact = false,
   onDensityChange = () => {},
@@ -46,9 +49,9 @@ export function Table({
  .tx-table:focus-visible,.tx-table :focus-visible{outline:2px solid var(--tx-ink);outline-offset:3px}
  .tx-table button{cursor:pointer}
  .tx-table{width:28rem;font-size:14px}
-.tx-table button{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--tx-line);border-radius:calc(var(--tx-radius)*.6);margin-inline-start:auto;margin-bottom:10px}
-.tx-table button::before{content:"";width:12px;height:8px;border-block:2px solid currentColor}
-.tx-table button[aria-pressed=true]{background:var(--tx-ink);color:var(--tx-surface)}
+.tx-table>button{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--tx-line);border-radius:calc(var(--tx-radius)*.6);margin-inline-start:auto;margin-bottom:10px}
+.tx-table>button::before{content:"";width:12px;height:8px;border-block:2px solid currentColor}
+.tx-table>button[aria-pressed=true]{background:var(--tx-ink);color:var(--tx-surface)}
 .tx-table [role=region]{overflow:auto;max-height:220px;border:1px solid var(--tx-line);border-radius:var(--tx-radius)}
 .tx-table table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums}
 .tx-table caption{padding:10px;text-align:start;font-weight:650}
@@ -83,7 +86,11 @@ export function Table({
             <thead>
               <tr>
                 {columns.map((column, i) => (
-                  <th scope="col" key={i}>
+                  <th
+                    scope="col"
+                    key={i}
+                    aria-sort={i === sort?.column ? sort.direction : undefined}
+                  >
                     {column}
                   </th>
                 ))}
