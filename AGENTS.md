@@ -81,7 +81,7 @@ No image files. No canvas, except where noted.
 - Optional per-component props where meaningful: `tone?: "accent" | "neutral"`, `intensity?: 0–1` (glow, tilt, spread), `speed?: number`.
 
 ## 4. Component contract (every slug)
-1. **Self-contained.** It imports only React, `@/registry/lib/*` (declared in `registryDependencies`) and allowed deps.
+1. **Self-contained.** It imports only React, declared compositions, `@/registry/lib/*` (declared in `registryDependencies`) and allowed deps.
 2. **Motion.**
    - Animate only `transform`, `opacity` and `filter: blur()` on small elements.
    - Durations come from the tokens. Never animate width, height, top or left. Measure, then use transform.
@@ -103,6 +103,8 @@ No image files. No canvas, except where noted.
 8. **SSR-safe.** No `window`/`document` access during render. Mark `"use client"` only when hooks or events are used.
 9. **No placeholders.** No TODOs, lorem ipsum, real brand logos or real people. Write believable fictional sample content.
 10. **Primitive states grid.** Render every variant × size plus every supported disabled, loading, error or invalid, and read-only state together in both demo.tsx and index.html. Keep the whole labeled grid visible to axe and visual snapshots.
+11. Components are reusable: all sample content (labels, data, copy) lives in demo.tsx. A component's props must let a user render their own data; the spec must exercise at least two different prop sets.
+12. **Composition.** Declare component dependencies in `meta.json` as `"composes": ["slug"]`. Import the dependency via `../slug/component`, mark its shared HTML blocks `<style data-part>` and `<script data-part>`, and put `<!-- tx:include slug -->` after the consuming markup and before its script. Both HTML exports and the installable registry use this declaration.
 
 ## 5. Quality gates: `pnpm check`
 `pnpm check` runs, in order:

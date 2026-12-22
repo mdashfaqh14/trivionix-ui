@@ -33,7 +33,7 @@
         display: block;
       }
     </style>
-    <style data-table>
+    <style data-part>
       .tx-table {
         min-width: 0;
         max-width: 100%;
@@ -401,7 +401,7 @@
         </section>
       </div>
     </main>
-    <script data-table>
+    <script data-part>
       document.querySelectorAll(".tx-table").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";

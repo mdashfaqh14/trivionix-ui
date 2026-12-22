@@ -3,6 +3,9 @@
   "title": "Data Table",
   "type": "primitive",
   "category": "primitives",
+  "composes": [
+    "table"
+  ],
   "tags": [
     "data-display",
     "data",

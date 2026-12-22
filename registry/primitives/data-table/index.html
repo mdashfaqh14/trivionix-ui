@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Data Table</title>
     <!-- tx:tokens -->
-    <!-- tx:table-style -->
     <style>
       * {
         box-sizing: border-box;
@@ -300,6 +299,7 @@
         </section>
       </div>
     </main>
+    <!-- tx:include table -->
     <script>
       document.querySelectorAll(".tx-data-table").forEach((root) => {
         if (root.hasAttribute("data-tx-ready")) return;
@@ -527,6 +527,5 @@
           ),
         );
     </script>
-    <!-- tx:table-script -->
   </body>
 </html>

@@ -3,6 +3,9 @@
   "title": "Date Picker",
   "type": "primitive",
   "category": "primitives",
+  "composes": [
+    "calendar"
+  ],
   "tags": [
     "input",
     "date",

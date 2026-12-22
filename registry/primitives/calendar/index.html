@@ -33,7 +33,7 @@
         display: block;
       }
     </style>
-    <style data-calendar>
+    <style data-part>
       .tx-calendar {
         min-width: 0;
         max-width: 100%;
@@ -210,11 +210,10 @@
         </section>
       </div>
     </main>
-    <script>
+    <script data-part>
       document.querySelectorAll(".tx-calendar").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        /* calendar:start */
         const stamp = (day) => day.toISOString().slice(0, 10);
         const date = (iso) => new Date(iso + "T00:00:00Z");
         function month(day, delta) {
@@ -439,7 +438,13 @@
           }
           render();
         }
-        /* calendar:end */ mountCalendar(root);
+        root.mountCalendar = (options = root) => mountCalendar(root, options);
+        root.calendarDate = date;
+      });
+    </script>
+    <script>
+      document.querySelectorAll(".tx-calendar").forEach((root) => {
+        root.mountCalendar();
       });
     </script>
   </body>
