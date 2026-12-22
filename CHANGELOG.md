@@ -54,3 +54,4 @@
 - Make avatars static by default, label portraits and groups, and fall back to initials when lazy photos fail.
 - Add data-table in React and standalone HTML. Review field visits and carry selections across pages.
 - Add code-block in React and standalone HTML. Explore small source files and copy their original text.
+- Add timeline in React and standalone HTML. Trace a route with expandable notes at each waypoint.

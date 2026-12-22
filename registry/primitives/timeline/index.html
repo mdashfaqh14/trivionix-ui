@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Timeline</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-timeline {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-timeline:focus-visible,
+      .tx-timeline :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-timeline button {
+        cursor: pointer;
+      }
+      .tx-timeline {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .tx-timeline li {
+        position: relative;
+        padding: 0 0 20px 18px;
+        border-left: 1px solid var(--tx-muted);
+      }
+      .tx-timeline li:last-child {
+        padding-bottom: 0;
+        border-color: transparent;
+      }
+      .tx-timeline li::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -5px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--tx-accent);
+      }
+      .tx-timeline details {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .tx-timeline summary {
+        cursor: pointer;
+        font-weight: 600;
+        display: block;
+        font-size: 15px;
+      }
+      .tx-timeline summary::after {
+        content: " +";
+        color: var(--tx-muted);
+      }
+      .tx-timeline [open] summary::after {
+        content: " −";
+      }
+      .tx-timeline time {
+        display: block;
+        color: var(--tx-muted);
+        font: 12px/1.25 var(--tx-font-mono);
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 4px;
+      }
+      .tx-timeline[data-layout="alternating"] li {
+        margin-left: 50%;
+      }
+      .tx-timeline[data-layout="alternating"] li:nth-child(even) details {
+        transform: translateX(calc(-100% - 36px));
+        text-align: right;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-timeline,
+        .tx-timeline * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-timeline,
+      .tx-timeline[data-motion="off"],
+      [data-motion="off"] .tx-timeline *,
+      .tx-timeline[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>vertical</small>
+          <ol class="tx-timeline" data-layout="vertical">
+            <li>
+              <details>
+                <summary><time>07:20</time>Set out</summary>
+                Leave the lower gate.
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><time>09:15</time>Cross creek</summary>
+                Take the footbridge.
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><time>11:40</time>Reach pass</summary>
+                Record wind speed.
+              </details>
+            </li>
+          </ol>
+        </section>
+        <section data-example="1">
+          <small>alternating</small>
+          <ol class="tx-timeline" data-layout="alternating">
+            <li>
+              <details>
+                <summary><time>07:20</time>Set out</summary>
+                Leave the lower gate.
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><time>09:15</time>Cross creek</summary>
+                Take the footbridge.
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary><time>11:40</time>Reach pass</summary>
+                Record wind speed.
+              </details>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-timeline").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+      });
+    </script>
+  </body>
+</html>
