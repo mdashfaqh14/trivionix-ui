@@ -39,3 +39,4 @@
 - Add date-picker in React and standalone HTML. Choose a departure or a complete date interval in an anchored calendar popover.
 - Add transfer-list in React and standalone HTML. Assemble a survey route by moving stops between available and included lists.
 - Add file-input in React and standalone HTML. Read a dropped file locally and preview a photo or a short text excerpt.
+- Localize calendar and picker displays, honor locale week starts and skip unavailable dates while preserving ISO values.

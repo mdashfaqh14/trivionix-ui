@@ -1,8 +1,19 @@
 "use client";
 import { type CSSProperties, useState, useRef, useId, useEffect } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
-import Calendar from "../calendar/component";
+import Calendar, { useCalendarLocale } from "../calendar/component";
 export type DatePickerProps = {
+  /** Browser language, or a BCP 47 locale override. */
+  locale?: string;
+  /** First weekday, Sunday (0) through Saturday (6). Defaults to the locale. */
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Earliest allowed ISO date, inclusive. */
+  min?: string;
+  /** Latest allowed ISO date, inclusive. */
+  max?: string;
+  /** Return true for unavailable ISO dates. */
+  isDateDisabled?: (iso: string) => boolean;
+
   /** Wait for two endpoints before committing. */
   range?: boolean;
   /** Empty trigger label. */
@@ -21,6 +32,11 @@ export type DatePickerProps = {
   style?: CSSProperties;
 };
 export function DatePicker({
+  locale = undefined,
+  weekStartsOn = undefined,
+  min = "",
+  max = "",
+  isDateDisabled = () => false,
   range = false,
   label = range ? "Choose range" : "Choose date",
   start = "2027-06-12",
@@ -30,7 +46,13 @@ export function DatePicker({
   className = "",
   style = {},
 }: DatePickerProps) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion(),
+    language = useCalendarLocale(locale);
+  const format = new Intl.DateTimeFormat(language, {
+    dateStyle: "medium",
+    calendar: "gregory",
+    timeZone: "UTC",
+  });
   const [dates, setDates] = useState(defaultValue),
     [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null),
@@ -93,11 +115,20 @@ export function DatePicker({
           aria-controls={id}
           onClick={() => setOpen(!open)}
         >
-          {dates.length ? dates.join(" – ") : label}
+          {dates.length
+            ? dates
+                .map((iso) => format.format(new Date(iso + "T00:00:00Z")))
+                .join(" – ")
+            : label}
         </button>
         <div hidden={!open} role="dialog" aria-label="Choose dates" id={id}>
           {open && (
             <Calendar
+              locale={language}
+              weekStartsOn={weekStartsOn}
+              min={min}
+              max={max}
+              isDateDisabled={isDateDisabled}
               autoFocus
               range={range}
               defaultValue={dates}
