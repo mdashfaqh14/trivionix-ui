@@ -66,3 +66,4 @@
 - Derive reusable HTML parts, relative import checks and registry dependencies from component metadata.\n- Add spinner in React and standalone HTML. Pair a concise loading label with a ring, dots or rising bars.
 - Add banner-sticky in React and standalone HTML. Keep a notice visible at either edge of a scrolling section.
 - Add inline-validation in React and standalone HTML. Explain a field requirement and validate the entry in place.
+- Add status-dot in React and standalone HTML. Read availability by shape and text alongside colour.
