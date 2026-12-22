@@ -43,3 +43,4 @@
 - Run both desktop light previews on shared changes, with a full matrix for a daily five-component sample and all changed components.
 - Add avatar in React and standalone HTML. Open a compact crew roster from a single portrait or a stack of overlapping initials.
 - Add badge in React and standalone HTML. Show a review status or let a reader remove and restore it as a filter.
+- Add kbd in React and standalone HTML. Teach a shortcut with raised keycaps that respond when practiced.
