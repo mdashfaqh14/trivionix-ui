@@ -32,3 +32,4 @@
 - Add radio-group in React and standalone HTML. Pick a report format from a compact list or a stack of outlined cards.
 - Add switch in React and standalone HTML. Set quiet hours with a spring thumb that settles against either end of its track.
 - Add slider in React and standalone HTML. Dial in a mix level or a bounded interval with two independent thumbs.
+- Add toggle-group in React and standalone HTML. Change the agenda scale with a sliding pill that follows the selected view.
