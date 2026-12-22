@@ -53,3 +53,4 @@
 - Add empty in React and standalone HTML. Start a blank field notebook with one clear action and an inline result.
 - Make avatars static by default, label portraits and groups, and fall back to initials when lazy photos fail.
 - Add data-table in React and standalone HTML. Review field visits and carry selections across pages.
+- Add code-block in React and standalone HTML. Explore small source files and copy their original text.

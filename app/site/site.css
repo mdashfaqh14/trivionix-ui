@@ -594,7 +594,7 @@
 }
 .live,
 .editor,
-.detail pre,
+.detail pre:not(:where(.live *)),
 .command {
   border: 1px solid var(--rule);
   border-radius: 16px;
@@ -719,7 +719,7 @@
 }
 .tabs,
 .command,
-.detail pre {
+.detail pre:not(:where(.live *)) {
   background: var(--soft);
 }
 .tabs {
@@ -731,12 +731,12 @@
 .tabs button {
   padding: 7px 14px;
 }
-.detail pre,
+.detail pre:not(:where(.live *)),
 .command code,
 .prop-list {
   font: 13px/1.65 var(--tx-font-mono);
 }
-.detail pre {
+.detail pre:not(:where(.live *)) {
   height: 520px;
   overflow: auto;
   padding: 20px;
