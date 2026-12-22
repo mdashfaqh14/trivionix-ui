@@ -1,0 +1,79 @@
+{
+  "slug": "date-picker",
+  "title": "Date Picker",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "date",
+    "picker",
+    "initial dates"
+  ],
+  "summary": "Choose a departure or a complete date interval in an anchored calendar popover.",
+  "whyItWorks": [
+    "The trigger keeps the last committed value while the calendar tracks a draft range.",
+    "Enter opens the calendar at the current date. Arrows and Page Up or Down navigate before Enter selects.",
+    "Escape discards an incomplete range and restores focus to the trigger. Reduced motion preserves all cues without movement."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "initial dates",
+      "range mode",
+      "trigger label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "date-picker react 360 light trivionix / component contract": true,
+      "date-picker react 360 light obsidian / component contract": true,
+      "date-picker react 360 light aurora / component contract": true,
+      "date-picker react 360 dark trivionix / component contract": true,
+      "date-picker react 360 dark obsidian / component contract": true,
+      "date-picker react 360 dark aurora / component contract": true,
+      "date-picker react 768 light trivionix / component contract": true,
+      "date-picker react 768 light obsidian / component contract": true,
+      "date-picker react 768 light aurora / component contract": true,
+      "date-picker react 768 dark trivionix / component contract": true,
+      "date-picker react 768 dark obsidian / component contract": true,
+      "date-picker react 768 dark aurora / component contract": true,
+      "date-picker react 1440 light trivionix / component contract": true,
+      "date-picker react 1440 light obsidian / component contract": true,
+      "date-picker react 1440 light aurora / component contract": true,
+      "date-picker react 1440 dark trivionix / component contract": true,
+      "date-picker react 1440 dark obsidian / component contract": true,
+      "date-picker react 1440 dark aurora / component contract": true,
+      "date-picker html 360 light trivionix / component contract": true,
+      "date-picker html 360 light obsidian / component contract": true,
+      "date-picker html 360 light aurora / component contract": true,
+      "date-picker html 360 dark trivionix / component contract": true,
+      "date-picker html 360 dark obsidian / component contract": true,
+      "date-picker html 360 dark aurora / component contract": true,
+      "date-picker html 768 light trivionix / component contract": true,
+      "date-picker html 768 light obsidian / component contract": true,
+      "date-picker html 768 light aurora / component contract": true,
+      "date-picker html 768 dark trivionix / component contract": true,
+      "date-picker html 768 dark obsidian / component contract": true,
+      "date-picker html 768 dark aurora / component contract": true,
+      "date-picker html 1440 light trivionix / component contract": true,
+      "date-picker html 1440 light obsidian / component contract": true,
+      "date-picker html 1440 light aurora / component contract": true,
+      "date-picker html 1440 dark trivionix / component contract": true,
+      "date-picker html 1440 dark obsidian / component contract": true,
+      "date-picker html 1440 dark aurora / component contract": true
+    }
+  }
+}

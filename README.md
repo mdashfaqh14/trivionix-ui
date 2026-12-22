@@ -19,6 +19,7 @@ On a bare Linux host use `pnpm exec playwright install --with-deps chromium` to 
 
 ## Registry workflow
 
+- Dev, build and check run `pnpm generate` before using the site. It creates the ignored registry, static demos, search data, docs, theme fragments and downloads. Copy HTML includes both modes of the chosen preset, the selected decorations and system font fallbacks. The full theme system download includes all presets and embedded fonts.
 - Add each component under `registry/<category>/<slug>/` per AGENTS.md. Default-export a zero-argument React component from `demo.tsx`. Place `<!-- tx:tokens -->` in the HTML head. Keep token definitions out of the source. Run `pnpm build-html` to inline them into `public/html/<slug>.html`.
 - Run `pnpm build-registry-index` after adding or removing demos. It generates the static demo imports and shadcn registry. Set `REGISTRY_ORIGIN` to the public site origin before generating deployment files. The local default is `http://localhost:3000`.
 - Visit `/preview/react/<slug>?theme=ocean&mode=dark&bg=mesh&texture=grain&count=2` or replace `react` with `html`.

@@ -121,31 +121,268 @@
         transition: none !important;
         animation: none !important;
       }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
     </style>
   </head>
   <body>
     <main>
-      <button
-        class="tx-button"
-        type="button"
-        data-variant="accent"
-        data-size="md"
-        aria-busy="false"
-      >
-        Send update<span aria-hidden="true">→</span>
-      </button>
+      <div class="tx-states" data-compact>
+        <section data-example="0">
+          <small>Accent · md</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="accent"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="1">
+          <small>Accent · sm</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="accent"
+            data-size="sm"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="2">
+          <small>Accent · lg</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="accent"
+            data-size="lg"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="3">
+          <small>Outline · md</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="outline"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="4">
+          <small>Outline · sm</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="outline"
+            data-size="sm"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="5">
+          <small>Outline · lg</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="outline"
+            data-size="lg"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="6">
+          <small>Ghost · md</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="ghost"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="7">
+          <small>Ghost · sm</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="ghost"
+            data-size="sm"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="8">
+          <small>Ghost · lg</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="ghost"
+            data-size="lg"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="9">
+          <small>Soft · md</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="soft"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="10">
+          <small>Soft · sm</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="soft"
+            data-size="sm"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="11">
+          <small>Soft · lg</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="soft"
+            data-size="lg"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="12">
+          <small>Link · md</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="link"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="13">
+          <small>Link · sm</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="link"
+            data-size="sm"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="14">
+          <small>Link · lg</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="link"
+            data-size="lg"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="15">
+          <small>Disabled</small
+          ><button
+            disabled
+            class="tx-button"
+            type="button"
+            data-variant="accent"
+            data-size="md"
+            aria-busy="false"
+          >
+            Send update<span aria-hidden="true">→</span>
+          </button>
+        </section>
+        <section data-example="16">
+          <small>Loading</small
+          ><button
+            class="tx-button"
+            type="button"
+            data-variant="accent"
+            data-size="md"
+            aria-disabled="true"
+            aria-busy="true"
+          >
+            Sending…
+          </button>
+        </section>
+      </div>
     </main>
     <script>
       document.querySelectorAll(".tx-button").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        root.onclick = () => {
+        root.onclick = (event) => {
+          if (root.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+          }
+          if (index !== 0) return;
           const original = root.innerHTML;
-          root.disabled = true;
+          root.setAttribute("aria-disabled", "true");
           root.setAttribute("aria-busy", "true");
           root.textContent = "Sending…";
           setTimeout(() => {
-            root.disabled = false;
+            root.removeAttribute("aria-disabled");
             root.setAttribute("aria-busy", "false");
             root.innerHTML = original;
           }, 900);

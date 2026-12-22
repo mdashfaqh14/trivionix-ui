@@ -111,23 +111,85 @@
         transition: none !important;
         animation: none !important;
       }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
     </style>
   </head>
   <body>
     <main>
-      <div class="tx-icon-button">
-        <button type="button" aria-pressed="false" aria-label="Bookmark note">
-          <svg
-            aria-hidden="true"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            fill="none"
-          >
-            <path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z" />
-          </svg></button
-        ><span role="tooltip">Bookmark note</span>
+      <div class="tx-states" data-compact>
+        <section data-example="0">
+          <small>Available</small>
+          <div class="tx-icon-button">
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-label="Bookmark note"
+            >
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z" />
+              </svg></button
+            ><span role="tooltip">Bookmark note</span>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Bookmarked</small>
+          <div class="tx-icon-button">
+            <button
+              type="button"
+              aria-pressed="true"
+              aria-label="Bookmark note"
+            >
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+              >
+                <path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z" />
+              </svg></button
+            ><span role="tooltip">Bookmark note</span>
+          </div>
+        </section>
       </div>
     </main>
     <script>

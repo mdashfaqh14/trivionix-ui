@@ -26,3 +26,16 @@
 - Add select in React and standalone HTML. Choose a trail route from a listbox that separates the highlighted row from the saved choice.
 - Add combobox in React and standalone HTML. Search a crew directory asynchronously and collect one or more teams in removable chips.
 - Add checkbox in React and standalone HTML. Turn a mixed selection into a clear yes or no with a two-stroke checkmark.
+- Show labeled state grids for every primitive in React and standalone HTML, including all button sizes and finishes.
+- Generate site artifacts during dev, build and check. Copy HTML includes only the selected theme and decorations. The complete theme system remains available for download.
+- Retain button focus during pending work and suppress additional activation until completion.
+- Add radio-group in React and standalone HTML. Pick a report format from a compact list or a stack of outlined cards.
+- Add switch in React and standalone HTML. Set quiet hours with a spring thumb that settles against either end of its track.
+- Add slider in React and standalone HTML. Dial in a mix level or a bounded interval with two independent thumbs.
+- Add toggle-group in React and standalone HTML. Change the agenda scale with a sliding pill that follows the selected view.
+- Add input-otp in React and standalone HTML. Enter a six-digit access code one digit at a time or paste the entire code.
+- Add rating in React and standalone HTML. Rate a trail in half steps with a row of stars or a custom marker.
+- Add calendar in React and standalone HTML. Navigate a month grid and mark one field date or a complete interval.
+- Add date-picker in React and standalone HTML. Choose a departure or a complete date interval in an anchored calendar popover.
+- Add transfer-list in React and standalone HTML. Assemble a survey route by moving stops between available and included lists.
+- Add file-input in React and standalone HTML. Read a dropped file locally and preview a photo or a short text excerpt.

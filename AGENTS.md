@@ -102,16 +102,16 @@ No image files. No canvas, except where noted.
 7. **Vanilla parity.** `index.html` does the same thing as `component.tsx`: same states, same keyboard support, same tokens. The shared Playwright spec runs against both.
 8. **SSR-safe.** No `window`/`document` access during render. Mark `"use client"` only when hooks or events are used.
 9. **No placeholders.** No TODOs, lorem ipsum, real brand logos or real people. Write believable fictional sample content.
+10. **Primitive states grid.** Render every variant × size plus every supported disabled, loading, error or invalid, and read-only state together in both demo.tsx and index.html. Keep the whole labeled grid visible to axe and visual snapshots.
 
 ## 5. Quality gates: `pnpm check`
 `pnpm check` runs, in order:
-1. `tsc --noEmit`
+1. `pnpm generate` (modes, registry index, shadcn, search, HTML and site data), then `tsc --noEmit`
 2. `eslint`
 3. `check-hex`
 4. `check-contrast`
-5. `build-registry-index && shadcn build`
-6. `build-meta`
-7. `playwright test`
+5. `build-meta`
+6. `playwright test`
 
 For each component, Playwright checks:
 - Both React and HTML previews, at 360 / 768 / 1440 widths, in light and dark, for the `trivionix`, `obsidian` and `aurora` presets.

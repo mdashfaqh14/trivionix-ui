@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Slider</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-slider {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-slider:focus-visible,
+      .tx-slider :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-slider button {
+        cursor: pointer;
+      }
+      .tx-slider {
+        width: 19rem;
+        padding: 14px;
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+      }
+      .tx-slider > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tx-slider output {
+        font: 500 14px var(--tx-font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-slider .rail {
+        position: relative;
+        margin: 8px 10px 0;
+        height: 40px;
+      }
+      .tx-slider .rail::before,
+      .tx-slider b {
+        content: "";
+        position: absolute;
+        top: 18px;
+        height: 4px;
+        left: 0;
+        right: 0;
+        background: var(--tx-line);
+        border-radius: 8px;
+      }
+      .tx-slider b {
+        background: var(--tx-accent);
+      }
+      .tx-slider input {
+        appearance: none;
+        position: absolute;
+        left: -10px;
+        top: 0;
+        width: calc(100% + 20px);
+        height: 40px;
+        background: transparent;
+        cursor: pointer;
+        margin: 0;
+      }
+      .tx-slider .rail:has(input + input) input {
+        pointer-events: none;
+      }
+      .tx-slider input::-webkit-slider-thumb {
+        appearance: none;
+        pointer-events: auto;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--tx-surface);
+        border: 5px solid var(--tx-accent);
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-slider input::-moz-range-thumb {
+        pointer-events: auto;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--tx-surface);
+        border: 5px solid var(--tx-accent);
+      }
+      .tx-slider input:active::-webkit-slider-thumb {
+        transform: scale(1.12);
+      }
+      .tx-slider input:focus-visible {
+        z-index: 1;
+      }
+      .tx-slider .ticks {
+        margin: 0 10px;
+      }
+      .tx-slider i {
+        width: 1px;
+        height: 6px;
+        background: var(--tx-muted);
+      }
+      .tx-slider:has(:disabled) {
+        color: var(--tx-muted);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-slider,
+        .tx-slider * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-slider,
+      .tx-slider[data-motion="off"],
+      [data-motion="off"] .tx-slider *,
+      .tx-slider[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Single</small>
+          <div class="tx-slider">
+            <div>Mix level<output></output></div>
+            <div class="rail">
+              <b></b><input type="range" aria-label="Mix level" value="25" />
+            </div>
+            <div class="ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Range</small>
+          <div class="tx-slider">
+            <div>Mix level<output></output></div>
+            <div class="rail">
+              <b></b
+              ><input
+                type="range"
+                aria-label="Lower Mix level"
+                value="25"
+              /><input type="range" aria-label="Upper Mix level" value="75" />
+            </div>
+            <div class="ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Disabled</small>
+          <div class="tx-slider">
+            <div>Mix level<output></output></div>
+            <div class="rail">
+              <b></b
+              ><input type="range" aria-label="Mix level" value="25" disabled />
+            </div>
+            <div class="ticks" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-slider").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const fields = [...root.querySelectorAll("input")],
+          fill = root.querySelector("b"),
+          output = root.querySelector("output");
+        function update(i) {
+          if (fields.length === 2) {
+            const [a, b] = fields;
+            if (+a.value > +b.value) fields[i].value = fields[1 - i].value;
+          }
+          output.textContent = fields.map((f) => f.value).join(" – ");
+          fill.style.left = (fields.length === 2 ? fields[0].value : 0) + "%";
+          fill.style.right = 100 - fields.at(-1).value + "%";
+        }
+        fields.forEach((f, i) => (f.oninput = () => update(i)));
+        update(0);
+      });
+    </script>
+  </body>
+</html>

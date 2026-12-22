@@ -1,3 +1,0 @@
-{
-  "prompt": "# Input Group\n\nBuild a responsive React control and matching standalone HTML version. Search a named collection with a shortcut hint that changes while you type.\n\n- A separate leading scope and trailing keyboard key frame the query.\n- Press / outside editable fields to jump to the first search box. Escape clears and releases focus.\n- A quiet surface and an inset divider keep the scope distinct from typed text.\n\nSupport scope, hint, search prompt. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion=\"off\". Isolate each instance.\n"
-}

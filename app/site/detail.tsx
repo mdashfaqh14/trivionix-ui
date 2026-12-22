@@ -4,6 +4,7 @@ import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Shell, CopyButton } from "./shell";
 import { Editor, Live, source } from "./editor";
+import { slimHtml } from "./slim-html";
 import { useSettings } from "./use-settings";
 
 type Props = {
@@ -42,6 +43,8 @@ export default function Detail({
     () => "",
   );
   const command = "npx shadcn@latest add " + origin + "/r/" + slug + ".json";
+  const snippet = (raw: string) =>
+    tab === "HTML" ? slimHtml(raw, studio.s) : raw;
   function open(name: string) {
     select(name);
     if (name !== "Preview" && !cache[name])
@@ -97,7 +100,7 @@ export default function Detail({
             <CopyButton
               key={tab}
               label={"Copy " + tab}
-              get={() => source(slug, tab)}
+              get={async () => snippet(await source(slug, tab))}
             />
           )}
         </div>
@@ -105,7 +108,14 @@ export default function Detail({
           {tab === "Preview" ? (
             <Live studio={studio}>{children}</Live>
           ) : (
-            <pre>{cache[tab] ?? "Loading…"}</pre>
+            <>
+              {tab === "HTML" && (
+                <a className="btn" download href={"/html/" + slug + ".html"}>
+                  Download full theme system
+                </a>
+              )}
+              <pre>{cache[tab] ? snippet(cache[tab]) : "Loading…"}</pre>
+            </>
           )}
         </div>
         <div className="command">

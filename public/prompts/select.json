@@ -1,3 +1,0 @@
-{
-  "prompt": "# Select\n\nBuild a responsive React control and matching standalone HTML version. Choose a trail route from a listbox that separates the highlighted row from the saved choice.\n\n- The current route carries a check while a leading rule marks keyboard focus.\n- Type a prefix or use arrows, Home and End to explore. Enter or Space commits and Escape cancels.\n- Focus stays on the trigger. Active descendants expose each move and the disclosure turns without shifting the label.\n\nSupport routes, default selection, field name. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion=\"off\". Isolate each instance.\n"
-}

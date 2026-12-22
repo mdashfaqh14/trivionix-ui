@@ -1,0 +1,78 @@
+{
+  "slug": "rating",
+  "title": "Rating",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "rating",
+    "marker"
+  ],
+  "summary": "Rate a trail in half steps with a row of stars or a custom marker.",
+  "whyItWorks": [
+    "A numeric readout reinforces partially filled glyphs.",
+    "A transparent native slider provides pointer, arrow, Home and End control across the whole row.",
+    "A short scale cue confirms a press. Reduced motion leaves only the updated score."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "marker",
+      "initial score",
+      "step"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "rating react 360 light trivionix / component contract": true,
+      "rating react 360 light obsidian / component contract": true,
+      "rating react 360 light aurora / component contract": true,
+      "rating react 360 dark trivionix / component contract": true,
+      "rating react 360 dark obsidian / component contract": true,
+      "rating react 360 dark aurora / component contract": true,
+      "rating react 768 light trivionix / component contract": true,
+      "rating react 768 light obsidian / component contract": true,
+      "rating react 768 light aurora / component contract": true,
+      "rating react 768 dark trivionix / component contract": true,
+      "rating react 768 dark obsidian / component contract": true,
+      "rating react 768 dark aurora / component contract": true,
+      "rating react 1440 light trivionix / component contract": true,
+      "rating react 1440 light obsidian / component contract": true,
+      "rating react 1440 light aurora / component contract": true,
+      "rating react 1440 dark trivionix / component contract": true,
+      "rating react 1440 dark obsidian / component contract": true,
+      "rating react 1440 dark aurora / component contract": true,
+      "rating html 360 light trivionix / component contract": true,
+      "rating html 360 light obsidian / component contract": true,
+      "rating html 360 light aurora / component contract": true,
+      "rating html 360 dark trivionix / component contract": true,
+      "rating html 360 dark obsidian / component contract": true,
+      "rating html 360 dark aurora / component contract": true,
+      "rating html 768 light trivionix / component contract": true,
+      "rating html 768 light obsidian / component contract": true,
+      "rating html 768 light aurora / component contract": true,
+      "rating html 768 dark trivionix / component contract": true,
+      "rating html 768 dark obsidian / component contract": true,
+      "rating html 768 dark aurora / component contract": true,
+      "rating html 1440 light trivionix / component contract": true,
+      "rating html 1440 light obsidian / component contract": true,
+      "rating html 1440 light aurora / component contract": true,
+      "rating html 1440 dark trivionix / component contract": true,
+      "rating html 1440 dark obsidian / component contract": true,
+      "rating html 1440 dark aurora / component contract": true
+    }
+  }
+}

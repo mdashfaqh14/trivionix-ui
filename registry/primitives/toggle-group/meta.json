@@ -1,0 +1,79 @@
+{
+  "slug": "toggle-group",
+  "title": "Toggle Group",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "toggle",
+    "group",
+    "view labels"
+  ],
+  "summary": "Change the agenda scale with a sliding pill that follows the selected view.",
+  "whyItWorks": [
+    "Equal columns keep the indicator aligned across narrow screens.",
+    "Left, Right, Home and End move focus and choose a view. Space activates a focused button.",
+    "A single translated indicator moves behind the labels. Reduced motion sets its position instantly."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "view labels",
+      "selected index",
+      "group name"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "toggle-group react 360 light trivionix / component contract": true,
+      "toggle-group react 360 light obsidian / component contract": true,
+      "toggle-group react 360 light aurora / component contract": true,
+      "toggle-group react 360 dark trivionix / component contract": true,
+      "toggle-group react 360 dark obsidian / component contract": true,
+      "toggle-group react 360 dark aurora / component contract": true,
+      "toggle-group react 768 light trivionix / component contract": true,
+      "toggle-group react 768 light obsidian / component contract": true,
+      "toggle-group react 768 light aurora / component contract": true,
+      "toggle-group react 768 dark trivionix / component contract": true,
+      "toggle-group react 768 dark obsidian / component contract": true,
+      "toggle-group react 768 dark aurora / component contract": true,
+      "toggle-group react 1440 light trivionix / component contract": true,
+      "toggle-group react 1440 light obsidian / component contract": true,
+      "toggle-group react 1440 light aurora / component contract": true,
+      "toggle-group react 1440 dark trivionix / component contract": true,
+      "toggle-group react 1440 dark obsidian / component contract": true,
+      "toggle-group react 1440 dark aurora / component contract": true,
+      "toggle-group html 360 light trivionix / component contract": true,
+      "toggle-group html 360 light obsidian / component contract": true,
+      "toggle-group html 360 light aurora / component contract": true,
+      "toggle-group html 360 dark trivionix / component contract": true,
+      "toggle-group html 360 dark obsidian / component contract": true,
+      "toggle-group html 360 dark aurora / component contract": true,
+      "toggle-group html 768 light trivionix / component contract": true,
+      "toggle-group html 768 light obsidian / component contract": true,
+      "toggle-group html 768 light aurora / component contract": true,
+      "toggle-group html 768 dark trivionix / component contract": true,
+      "toggle-group html 768 dark obsidian / component contract": true,
+      "toggle-group html 768 dark aurora / component contract": true,
+      "toggle-group html 1440 light trivionix / component contract": true,
+      "toggle-group html 1440 light obsidian / component contract": true,
+      "toggle-group html 1440 light aurora / component contract": true,
+      "toggle-group html 1440 dark trivionix / component contract": true,
+      "toggle-group html 1440 dark obsidian / component contract": true,
+      "toggle-group html 1440 dark aurora / component contract": true
+    }
+  }
+}

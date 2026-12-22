@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "pnpm build-site && next build --webpack",
+    "dev": "pnpm generate && next dev --webpack",
+    "build": "pnpm generate && next build --webpack",
     "check-hex": "tsx scripts/check-hex.ts",
     "check-contrast": "tsx scripts/check-contrast.ts",
     "build-registry-index": "tsx scripts/build-registry-index.ts",
@@ -13,9 +13,10 @@
     "check": "tsx scripts/check.ts",
     "build-modes": "tsx scripts/build-modes.ts",
     "build-html": "tsx scripts/build-html.ts",
-    "check:gates": "tsc --noEmit && eslint . && pnpm check-hex && pnpm build-modes && pnpm check-contrast && pnpm build-registry-index && shadcn build && pnpm build-meta && pnpm build-search-index && pnpm build-html && pnpm build-site && playwright test",
+    "check:gates": "pnpm generate && tsc --noEmit && eslint . && pnpm check-hex && pnpm check-contrast && pnpm build-meta && playwright test",
     "check:full": "tsx scripts/check.ts --full",
-    "build-site": "tsx scripts/build-site.ts"
+    "build-site": "tsx scripts/build-site.ts",
+    "generate": "pnpm build-modes && pnpm build-registry-index && shadcn build && pnpm build-search-index && pnpm build-html && pnpm build-site"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "5.3.1",

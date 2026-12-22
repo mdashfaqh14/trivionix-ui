@@ -1,3 +1,0 @@
-{
-  "prompt": "# Select Native\n\nBuild a responsive React control and matching standalone HTML version. Set a delivery cadence with the platform picker and a compact paired chevron.\n\n- A visible label stays attached to the native select.\n- The paired chevron sits in a separate end zone without intercepting taps.\n- Arrow keys and typeahead follow platform conventions. The focus cue stays visible without motion.\n\nSupport choices, label, field name. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion=\"off\". Isolate each instance.\n"
-}

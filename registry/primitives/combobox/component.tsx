@@ -15,6 +15,8 @@ async function searchTeams(query: string) {
   );
 }
 export type ComboboxProps = {
+  /** External directory availability. */
+  availability?: "ready" | "loading" | "error";
   /** Visible label. */
   label?: string;
   /** Allow multiple teams. */
@@ -31,6 +33,7 @@ export type ComboboxProps = {
   style?: CSSProperties;
 };
 export function Combobox({
+  availability = "ready",
   label = "Field crews",
   multiple = true,
   name = "crew",
@@ -106,7 +109,7 @@ export function Combobox({
     }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      if (!open) search(query);
+      if (availability === "ready" && !open) search(query);
       else if (items.length)
         highlight(
           (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) %
@@ -172,16 +175,30 @@ export function Combobox({
             aria-activedescendant={
               open && items[active] ? list + "-" + active : undefined
             }
-            onFocus={() => search(query)}
+            readOnly={availability !== "ready"}
+            aria-busy={availability === "loading"}
+            aria-disabled={availability === "loading"}
+            aria-invalid={availability === "error"}
+            onFocus={() => {
+              if (availability === "ready") search(query);
+            }}
             onClick={() => {
-              if (!open) search(query);
+              if (availability === "ready" && !open) search(query);
             }}
             onBlur={close}
             onChange={(e) => search(e.target.value)}
-            onKeyDown={navigate}
+            onKeyDown={availability === "ready" ? navigate : undefined}
           />
         </div>
-        <div role="status">{open ? status : ""}</div>
+        <div role="status">
+          {availability === "loading"
+            ? "Searching…"
+            : availability === "error"
+              ? "Directory unavailable"
+              : open
+                ? status
+                : ""}
+        </div>
         <ul
           role="listbox"
           id={list}

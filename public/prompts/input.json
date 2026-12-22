@@ -1,3 +1,0 @@
-{
-  "prompt": "# Input\n\nBuild a responsive React control and matching standalone HTML version. Edit a project slug between fixed path segments and clear it without losing focus.\n\n- Fixed slots keep the surrounding address out of the editable value.\n- Only the center field shrinks on narrow screens. A token surface isolates the URL from the background.\n- Tab to the clear button and press Space to reset. The caret returns to the field.\n\nSupport path slots, initial value, field label. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion=\"off\". Isolate each instance.\n"
-}

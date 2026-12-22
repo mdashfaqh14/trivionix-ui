@@ -1,9 +1,14 @@
 "use client";
+import { States } from "@/app/preview/states";
 import Input from "./component";
 export default function Demo() {
   return (
-    <div className="grid grid-cols-1 place-items-center px-4 py-12">
-      <Input />
-    </div>
+    <States
+      examples={[
+        ["Path slots", <Input key="Path slots" />],
+        ["Empty", <Input key="Empty" defaultValue="" />],
+        ["No slots", <Input key="No slots" prefix={null} suffix={null} />],
+      ]}
+    />
   );
 }

@@ -1,9 +1,15 @@
 "use client";
+import { States } from "@/app/preview/states";
 import Combobox from "./component";
 export default function Demo() {
   return (
-    <div className="grid grid-cols-1 place-items-center px-4 py-12">
-      <Combobox />
-    </div>
+    <States
+      examples={[
+        ["Multiple", <Combobox key="Multiple" />],
+        ["Single", <Combobox key="Single" multiple={false} />],
+        ["Loading", <Combobox key="Loading" availability="loading" />],
+        ["Error", <Combobox key="Error" availability="error" />],
+      ]}
+    />
   );
 }
