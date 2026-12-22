@@ -63,4 +63,4 @@
 - Add progress in React and standalone HTML. Track a route export with a line, ring or segmented scale.
 - Add skeleton in React and standalone HTML. Reserve a place for survey results while data loads.
 - Generalize Data Table with typed fields, configurable filtering and controlled or local selection across pages.
-- Derive reusable HTML parts, relative import checks and registry dependencies from component metadata.\n
+- Derive reusable HTML parts, relative import checks and registry dependencies from component metadata.\n- Add spinner in React and standalone HTML. Pair a concise loading label with a ring, dots or rising bars.
