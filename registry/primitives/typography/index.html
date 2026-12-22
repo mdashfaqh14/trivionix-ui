@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Typography</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-typography {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-typography:focus-visible,
+      .tx-typography :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-typography button {
+        cursor: pointer;
+      }
+      .tx-typography {
+        width: 60ch;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+        font-size: 16px;
+        font-weight: 400;
+      }
+      .tx-typography[data-size="large"] {
+        font-size: 19px;
+      }
+      .tx-typography :is(h2, h3, h4) {
+        margin: 0;
+        line-height: 1.2;
+        font-weight: 680;
+        letter-spacing: -0.02em;
+      }
+      .tx-typography h2 {
+        font-size: 1.65em;
+      }
+      .tx-typography h3 {
+        font-size: 1.35em;
+      }
+      .tx-typography h4 {
+        font-size: 1.1em;
+      }
+      .tx-typography strong {
+        font-weight: 680;
+      }
+      .tx-typography :is(p, blockquote, ul, ol) {
+        margin: 0;
+      }
+      .tx-typography :is(ul, ol) {
+        padding-inline-start: 1.25em;
+      }
+      .tx-typography ul {
+        list-style: disc;
+      }
+      .tx-typography ol {
+        list-style: decimal;
+      }
+      .tx-typography > * + * {
+        margin-block-start: 0.85em !important;
+      }
+      .tx-typography blockquote {
+        border-inline-start: 3px solid var(--tx-accent);
+        padding-inline-start: 1em;
+        color: var(--tx-muted);
+        font-style: italic;
+      }
+      .tx-typography code {
+        font: 500 0.9em var(--tx-font-mono);
+        background: var(--tx-surface-2);
+        padding: 0.1em 0.3em;
+        border-radius: calc(var(--tx-radius) * 0.35);
+      }
+      .tx-typography a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-typography,
+        .tx-typography * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-typography,
+      .tx-typography[data-motion="off"],
+      [data-motion="off"] .tx-typography *,
+      .tx-typography[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+      .tx-reading {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .tx-reading button {
+        cursor: pointer;
+        padding: 8px 12px;
+        margin-bottom: 14px;
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+        font: 500 14px var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-reading button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-reading button[aria-pressed="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Standard</small>
+          <div class="tx-reading">
+            <button type="button" aria-pressed="false">Larger text</button>
+            <article class="tx-typography" data-size="standard">
+              <h2>Read the tide</h2>
+              <p>Cross the flats before the <strong>second bell</strong>.</p>
+              <blockquote>Mark the last dry stone.</blockquote>
+              <ul>
+                <li>Log the crossing.</li>
+                <li>Use route <code>NW-04</code>.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Large</small>
+          <div class="tx-reading">
+            <button type="button" aria-pressed="true">Larger text</button>
+            <article class="tx-typography" data-size="large">
+              <h2>Read the tide</h2>
+              <p>Cross the flats before the <strong>second bell</strong>.</p>
+              <blockquote>Mark the last dry stone.</blockquote>
+              <ul>
+                <li>Log the crossing.</li>
+                <li>Use route <code>NW-04</code>.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-typography").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.closest(".tx-reading")?.querySelector("button");
+        if (button)
+          button.onclick = () => {
+            const large = root.dataset.size !== "large";
+            root.dataset.size = large ? "large" : "standard";
+            button.setAttribute("aria-pressed", String(large));
+          };
+      });
+    </script>
+  </body>
+</html>
