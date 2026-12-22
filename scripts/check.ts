@@ -34,6 +34,23 @@ if (!process.argv.includes("--full")) {
           file.split("/").slice(2, -1).includes(slug)),
     ),
   );
+  if (shared) {
+    const remaining = slugs.filter((slug) => !full.includes(slug));
+    const now = new Date();
+    const day = Math.floor(
+      (now.getTime() - Date.UTC(now.getUTCFullYear(), 0, 1)) / 86_400_000,
+    );
+    // Consecutive blocks cover every remaining component before repeating.
+    const sample = Array.from(
+      { length: Math.min(5, remaining.length) },
+      (_, i) => remaining[(5 * day + i) % remaining.length],
+    );
+    console.log(
+      "Rotating sample (UTC day " + (day + 1) + "):",
+      sample.join(", ") || "(none)",
+    );
+    full.push(...sample);
+  }
 }
 console.log("Full matrix:", full.join(", ") || "(none)");
 console.log(

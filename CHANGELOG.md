@@ -40,3 +40,4 @@
 - Add transfer-list in React and standalone HTML. Assemble a survey route by moving stops between available and included lists.
 - Add file-input in React and standalone HTML. Read a dropped file locally and preview a photo or a short text excerpt.
 - Localize calendar and picker displays, honor locale week starts and skip unavailable dates while preserving ISO values.
+- Run both desktop light previews on shared changes, with a full matrix for a daily five-component sample and all changed components.
