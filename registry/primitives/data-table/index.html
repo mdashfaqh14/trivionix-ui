@@ -34,73 +34,72 @@
         display: block;
       }
       .tx-data-table {
-        min-width: 0;
-        max-width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
         font: 500 15px/1.4 var(--tx-font-display);
         color: var(--tx-ink);
       }
-      .tx-data-table:focus-visible,
+      .tx-data-table .tx-table {
+        width: 100%;
+      }
+      .tx-data-table button,
+      .tx-data-table summary {
+        cursor: pointer;
+      }
       .tx-data-table :focus-visible {
         outline: 2px solid var(--tx-ink);
         outline-offset: 3px;
       }
-      .tx-data-table button {
-        cursor: pointer;
-      }
-      .tx-data-table {
-        width: 100%;
-        display: grid;
-        gap: 12px;
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .tx-data-table > label:first-child {
-        display: grid;
-        gap: 4px;
+      .tx-data-table thead :focus-visible {
+        outline-color: var(--tx-surface);
       }
       .tx-data-table input[type="search"] {
+        width: 100%;
+        min-width: 0;
+        background: var(--tx-surface);
+        color: var(--tx-ink);
         border: 1px solid var(--tx-muted);
         border-radius: var(--tx-radius);
-        padding: 7px;
-        min-width: 0;
-        width: 100%;
+        padding: 9px;
       }
-      .tx-data-table input {
+      .tx-data-table input::placeholder {
+        color: var(--tx-muted);
+        opacity: 1;
+      }
+      .tx-data-table input[type="checkbox"] {
+        margin-inline-end: 7px;
         accent-color: var(--tx-accent);
+      }
+      .tx-data-table details label {
+        display: block;
+        margin-top: 8px;
+      }
+      .tx-data-table thead button {
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
       .tx-data-table footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        font-size: 13px;
-        font-variant-numeric: tabular-nums;
       }
-      .tx-data-table footer button {
-        padding: 6px;
-        background: var(--tx-surface-2);
+      .tx-data-table footer button,
+      .tx-data-table > button {
+        padding: 7px 12px;
+        background: var(--tx-surface);
         border-radius: var(--tx-radius);
       }
       .tx-data-table button:disabled {
-        color: var(--tx-muted);
         cursor: default;
+        color: var(--tx-muted);
       }
-      .tx-data-table thead button {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .tx-data-table,
-        .tx-data-table * {
-          transition: none !important;
-          animation: none !important;
-        }
-      }
-      [data-motion="off"] .tx-data-table,
-      .tx-data-table[data-motion="off"],
-      [data-motion="off"] .tx-data-table *,
-      .tx-data-table[data-motion="off"] * {
-        transition: none !important;
-        animation: none !important;
+      .tx-data-table output,
+      .tx-data-table footer {
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
       }
       .tx-states {
         display: grid;
@@ -140,47 +139,161 @@
     <main>
       <div class="tx-states">
         <section data-example="0">
-          <small>Paged records</small>
-          <div class="tx-data-table" data-empty="false">
-            <label>Filter sites<input type="search" /></label
-            ><label><input type="checkbox" checked /> Show km</label>
+          <small>Controlled</small>
+          <div class="tx-data-table">
+            <script type="application/json" data-config>
+              {
+                "caption": "Field visits",
+                "columns": [
+                  {
+                    "id": "site",
+                    "header": "Site",
+                    "accessor": "site",
+                    "sortable": true,
+                    "hideable": false,
+                    "align": "left"
+                  },
+                  {
+                    "id": "visits",
+                    "header": "Visits",
+                    "accessor": "visits",
+                    "sortable": true,
+                    "hideable": true,
+                    "align": "right"
+                  },
+                  {
+                    "id": "km",
+                    "header": "Km",
+                    "accessor": "km",
+                    "sortable": true,
+                    "hideable": true,
+                    "align": "right"
+                  }
+                ],
+                "rows": [
+                  { "site": "Saddle", "visits": 16, "km": 2 },
+                  { "site": "Bay", "visits": 8, "km": 5 },
+                  { "site": "Ledge", "visits": 12, "km": 1.12 },
+                  { "site": "Pine", "visits": 24, "km": 1.2 }
+                ],
+                "getRowId": "site",
+                "filter": "site",
+                "filterPlaceholder": "Filter sites",
+                "pageSize": 2,
+                "selectable": true,
+                "selected": [],
+                "emptyState": "No sites"
+              }
+            </script>
+            <input type="search" />
+            <details><summary>Columns</summary></details>
             <div class="tx-table" data-zebra="true">
               <button type="button" aria-pressed="false">Compact rows</button>
-              <div role="region" aria-label="Field visits" tabindex="0">
+              <div role="region" tabindex="0">
                 <table>
-                  <caption>
-                    Field visits
-                  </caption>
+                  <caption></caption>
                   <thead></thead>
                   <tbody></tbody>
                 </table>
               </div>
             </div>
+            <div data-empty hidden></div>
+            <button type="button" data-all></button><output></output>
             <footer>
-              <button type="button">Back</button><output></output
+              <button type="button">Back</button><span></span
               ><button type="button">Next</button>
             </footer>
           </div>
         </section>
         <section data-example="1">
-          <small>Empty</small>
-          <div class="tx-data-table" data-empty="true">
-            <label>Filter sites<input type="search" /></label
-            ><label><input type="checkbox" checked /> Show km</label>
+          <small>Uncontrolled</small>
+          <div class="tx-data-table">
+            <script type="application/json" data-config>
+              {
+                "caption": "Reading list",
+                "columns": [
+                  { "id": "title", "header": "Book", "accessor": "title" },
+                  {
+                    "id": "year",
+                    "header": "Published",
+                    "accessor": "year",
+                    "sortValue": "year",
+                    "sortable": true,
+                    "align": "right"
+                  }
+                ],
+                "rows": [
+                  { "code": "A1", "title": "The Tide Atlas", "year": 2016 },
+                  { "code": "B2", "title": "Cold Rivers", "year": 2023 }
+                ],
+                "getRowId": "code",
+                "filterPlaceholder": "Search books",
+                "selectable": true,
+                "defaultSelected": ["B2"],
+                "emptyState": "No books"
+              }
+            </script>
+            <input type="search" />
+            <details><summary>Columns</summary></details>
             <div class="tx-table" data-zebra="true">
               <button type="button" aria-pressed="false">Compact rows</button>
-              <div role="region" aria-label="Field visits" tabindex="0">
+              <div role="region" tabindex="0">
                 <table>
-                  <caption>
-                    Field visits
-                  </caption>
+                  <caption></caption>
                   <thead></thead>
                   <tbody></tbody>
                 </table>
               </div>
             </div>
+            <div data-empty hidden></div>
+            <button type="button" data-all></button><output></output>
             <footer>
-              <button type="button">Back</button><output></output
+              <button type="button">Back</button><span></span
+              ><button type="button">Next</button>
+            </footer>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Empty</small>
+          <div class="tx-data-table">
+            <script type="application/json" data-config>
+              {
+                "caption": "Reading list",
+                "columns": [
+                  { "id": "title", "header": "Book", "accessor": "title" },
+                  {
+                    "id": "year",
+                    "header": "Published",
+                    "accessor": "year",
+                    "sortValue": "year",
+                    "sortable": true,
+                    "align": "right"
+                  }
+                ],
+                "rows": [],
+                "getRowId": "code",
+                "filterPlaceholder": "Search books",
+                "selectable": false,
+                "defaultSelected": [],
+                "emptyState": "No books"
+              }
+            </script>
+            <input type="search" />
+            <details><summary>Columns</summary></details>
+            <div class="tx-table" data-zebra="true">
+              <button type="button" aria-pressed="false">Compact rows</button>
+              <div role="region" tabindex="0">
+                <table>
+                  <caption></caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div data-empty hidden></div>
+            <button type="button" data-all></button><output></output>
+            <footer>
+              <button type="button">Back</button><span></span
               ><button type="button">Next</button>
             </footer>
           </div>
@@ -188,95 +301,213 @@
       </div>
     </main>
     <script>
-      document.querySelectorAll(".tx-data-table").forEach((root, index) => {
+      document.querySelectorAll(".tx-data-table").forEach((root) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        const names = ["Site", "Visits", "Km"];
-        const rows =
-          root.dataset.empty === "true"
-            ? []
-            : [
-                ["Saddle", 16, 2],
-                ["Bay", 8, 5],
-                ["Ledge", 12, 4],
-                ["Pine", 24, 3],
-              ];
-        const [filter, km] = root.querySelectorAll("input"),
-          [back, next] = root.querySelectorAll("footer button"),
-          selected = new Set();
-        let page = 0,
-          col = -1,
-          desc = false;
-        function render() {
-          const list = rows.filter((row) =>
-            row[0].toLowerCase().includes(filter.value.toLowerCase()),
+        const config = JSON.parse(
+          root.querySelector("[data-config]").textContent,
+        );
+        // JSON uses field names. A host may provide functions through dataTableOptions.
+        const options = { ...config, ...root.dataTableOptions };
+        const {
+          columns,
+          rows,
+          getRowId,
+          filter,
+          selectable = false,
+          filterPlaceholder = "Filter records",
+          pageSize = 10,
+          caption = "Records",
+          emptyState = "No results",
+        } = options;
+        const read = (field, row) =>
+          typeof field === "function" ? field(row) : row[field];
+        const id = (row) => String(read(getRowId, row));
+        const value = (c, row) => read(c.sortValue ?? c.accessor ?? c.id, row);
+        const query = root.querySelector("input"),
+          menu = root.querySelector("details"),
+          head = root.querySelector("thead"),
+          body = root.querySelector("tbody"),
+          empty = root.querySelector("[data-empty]"),
+          all = root.querySelector("[data-all]"),
+          [back, next] = root.querySelectorAll("footer button");
+        query.placeholder = filterPlaceholder;
+        query.setAttribute("aria-label", filterPlaceholder);
+        root.querySelector("[role=region]").setAttribute("aria-label", caption);
+        root.querySelector("caption").textContent = caption;
+        const hidden = new Set(),
+          checks = new Map();
+        let selected = new Set(
+            options.selected ?? options.defaultSelected ?? [],
+          ),
+          page = 0,
+          sort,
+          descending = false;
+        function select(items, checked) {
+          const result = new Set(selected);
+          for (const item of items)
+            checked ? result.add(id(item)) : result.delete(id(item));
+          const ids = [...result];
+          if (options.selected === undefined) selected = result;
+          options.onSelectionChange?.(ids);
+          root.dispatchEvent(
+            new CustomEvent("tx-selection-change", {
+              detail: ids,
+              bubbles: true,
+            }),
           );
-          if (col >= 0)
-            list.sort(
-              (a, b) =>
-                String(a[col]).localeCompare(String(b[col]), "en", {
-                  numeric: true,
-                }) * (desc ? -1 : 1),
-            );
-          const head = root.querySelector("thead"),
-            body = root.querySelector("tbody");
+          render();
+        }
+        root.setSelected = (ids) => {
+          selected = new Set(ids);
+          render();
+        };
+        function checkbox(label, checked, change) {
+          const check = document.createElement("input");
+          check.type = "checkbox";
+          check.checked = checked;
+          if (label) check.setAttribute("aria-label", label);
+          check.onchange = () => change(check.checked);
+          return check;
+        }
+        for (const c of columns.filter((c) => c.hideable)) {
+          const label = document.createElement("label");
+          const check = checkbox("", true, (show) => {
+            show ? hidden.delete(c.id) : hidden.add(c.id);
+            if (c === sort) sort = null;
+            render();
+          });
+          checks.set(c, check);
+          label.append(check, c.header);
+          menu.append(label);
+        }
+        menu.hidden = !checks.size;
+        function render() {
+          const term = query.value.toLowerCase();
+          const matches = rows.filter(
+            (row) =>
+              !term ||
+              (typeof filter === "function"
+                ? filter(row, query.value)
+                : filter
+                  ? String(read(filter, row)).toLowerCase().includes(term)
+                  : columns.some((c) =>
+                      String(value(c, row) ?? "")
+                        .toLowerCase()
+                        .includes(term),
+                    )),
+          );
+          if (sort)
+            matches.sort((a, b) => {
+              const left = value(sort, a),
+                right = value(sort, b);
+              const delta =
+                typeof left === "number" && typeof right === "number"
+                  ? left - right
+                  : String(left).localeCompare(String(right), undefined, {
+                      numeric: true,
+                    });
+              return descending ? -delta : delta;
+            });
+          const visible = columns.filter((c) => !hidden.has(c.id)),
+            limit = Math.max(1, Math.floor(pageSize)),
+            pages = Math.max(1, Math.ceil(matches.length / limit));
+          const slice = matches.slice(page * limit, (page + 1) * limit);
+          const count = slice.filter((r) => selected.has(id(r))).length;
+          checks.forEach(
+            (check, c) =>
+              (check.disabled = visible.length === 1 && visible[0] === c),
+          );
+          const focus = document.activeElement?.dataset.focusKey;
           head.replaceChildren();
           body.replaceChildren();
           const tr = head.insertRow();
-          names.slice(0, km.checked ? 3 : 2).forEach((name, i) => {
-            const th = document.createElement("th"),
-              b = document.createElement("button");
+          visible.forEach((c, i) => {
+            const th = document.createElement("th");
             th.scope = "col";
-            b.type = "button";
-            b.textContent = name;
-            if (i === col) {
-              th.setAttribute("aria-sort", desc ? "descending" : "ascending");
-              b.textContent += desc ? " ↓" : " ↑";
+            th.style.textAlign = c.align ?? "left";
+            tr.append(th);
+            if (!i && selectable) {
+              const check = checkbox(
+                "Select current page",
+                count > 0 && count === slice.length,
+                (checked) => select(slice, checked),
+              );
+              check.indeterminate = count > 0 && count < slice.length;
+              check.disabled = !slice.length;
+              check.dataset.focusKey = "page";
+              th.append(check);
             }
+            if (!c.sortable) {
+              th.append(c.header);
+              return;
+            }
+            const b = document.createElement("button");
+            b.type = "button";
+            b.dataset.focusKey = "sort:" + c.id;
+            const desc = c === sort && !descending;
+            th.setAttribute(
+              "aria-sort",
+              c !== sort ? "none" : descending ? "descending" : "ascending",
+            );
+            b.textContent =
+              c.header + (c === sort ? (descending ? " ↓" : " ↑") : "");
+            b.setAttribute(
+              "aria-label",
+              "Sort by " +
+                c.header +
+                ", " +
+                (desc ? "descending" : "ascending"),
+            );
             b.onclick = () => {
-              desc = i === col && !desc;
-              col = i;
+              sort = c;
+              descending = desc;
               page = 0;
               render();
-              head.querySelectorAll("button")[i].focus();
             };
             th.append(b);
-            tr.append(th);
           });
-          for (const [site, count, distance] of list.slice(
-            page * 2,
-            page * 2 + 2,
-          )) {
-            const row = body.insertRow(),
-              heading = document.createElement("th"),
-              label = document.createElement("label"),
-              box = document.createElement("input");
-            box.type = "checkbox";
-            box.checked = selected.has(site);
-            box.onchange = () => {
-              box.checked ? selected.add(site) : selected.delete(site);
-              status();
-            };
-            label.append(box, " " + site);
-            heading.scope = "row";
-            heading.append(label);
-            row.append(heading);
-            row.insertCell().textContent = count;
-            if (km.checked) row.insertCell().textContent = distance;
-          }
-          function status() {
-            root.querySelector("output").textContent =
-              (list.length
-                ? page + 1 + " / " + Math.ceil(list.length / 2)
-                : "No sites") +
-              " · " +
-              selected.size +
-              " selected";
-          }
-          status();
+          slice.forEach((row) => {
+            const tr = body.insertRow();
+            visible.forEach((c, i) => {
+              const cell = document.createElement(i ? "td" : "th");
+              if (!i) cell.scope = "row";
+              cell.style.textAlign = c.align ?? "left";
+              if (!i && selectable) {
+                const check = checkbox(
+                  "Select " + id(row),
+                  selected.has(id(row)),
+                  (checked) => select([row], checked),
+                );
+                check.dataset.focusKey = "row:" + id(row);
+                cell.append(check);
+              }
+              cell.append(read(c.accessor ?? c.id, row) ?? "");
+              tr.append(cell);
+            });
+          });
+          empty.hidden = matches.length > 0;
+          empty.textContent = emptyState;
+          all.hidden = !selectable || !matches.length;
+          all.textContent = "Select all " + matches.length + " matching";
+          all.onclick = () => select(matches, true);
+          root.querySelector("output").textContent =
+            matches.length +
+            (matches.length === 1 ? " result" : " results") +
+            (selectable ? " · " + selected.size + " selected" : "");
+          root.querySelector("footer span").textContent =
+            page + 1 + " / " + pages;
           back.disabled = !page;
-          next.disabled = (page + 1) * 2 >= list.length;
+          next.disabled = page + 1 >= pages;
+          if (focus)
+            Array.from(root.querySelectorAll("[data-focus-key]"))
+              .find((el) => el.dataset.focusKey === focus)
+              ?.focus();
         }
+        query.oninput = () => {
+          page = 0;
+          render();
+        };
         back.onclick = () => {
           page--;
           render();
@@ -285,16 +516,16 @@
           page++;
           render();
         };
-        filter.oninput = () => {
-          page = 0;
-          render();
-        };
-        km.onchange = () => {
-          if (col === 2) col = -1;
-          render();
-        };
         render();
       });
+      // Controlled example: the parent accepts the proposed selection.
+      document
+        .querySelectorAll('[data-example="0"] .tx-data-table')
+        .forEach((root) =>
+          root.addEventListener("tx-selection-change", (e) =>
+            root.setSelected(e.detail),
+          ),
+        );
     </script>
     <!-- tx:table-script -->
   </body>

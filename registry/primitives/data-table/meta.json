@@ -9,11 +9,11 @@
     "table",
     "column labels"
   ],
-  "summary": "Review field visits and carry selections across pages.",
+  "summary": "Browse arbitrary records and select a page or all matching rows.",
   "whyItWorks": [
-    "Sort by site, visits or distance without changing the underlying records.",
-    "Filter names before paginating.",
-    "Keep the site in each row heading beside its selection box."
+    "Use stable row IDs across filters and pages.",
+    "Separate rendered cells from sort keys.",
+    "Choose visible columns without losing selections."
   ],
   "safeToEdit": {
     "edit": [

@@ -62,3 +62,4 @@
 - Add toast in React and standalone HTML. Stack archive notices with undo and swipe dismissal.
 - Add progress in React and standalone HTML. Track a route export with a line, ring or segmented scale.
 - Add skeleton in React and standalone HTML. Reserve a place for survey results while data loads.
+- Generalize Data Table with typed fields, configurable filtering and controlled or local selection across pages.
