@@ -48,3 +48,4 @@
 - Add hover-card in React and standalone HTML. Preview a crew member and follow their field updates without leaving the roster.
 - Add table in React and standalone HTML. Compare field visits with a pinned header and switchable row density.
 - Add list in React and standalone HTML. Keep a departure checklist aligned with leading markers and trailing estimates.
+- Add separator in React and standalone HTML. Divide a pair of labels along either axis with a single hairline.

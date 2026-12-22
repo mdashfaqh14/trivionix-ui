@@ -1,0 +1,78 @@
+{
+  "slug": "separator",
+  "title": "Separator",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "separator",
+    "orientation"
+  ],
+  "summary": "Divide a pair of labels along either axis with a single hairline.",
+  "whyItWorks": [
+    "The divider carries the same orientation in its geometry and accessible role.",
+    "A demo button switches orientation with Space or Enter. The separator itself never enters the tab order.",
+    "The rule redraws immediately, including with reduced motion."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "orientation",
+      "accessible label",
+      "parent spacing"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "separator react 360 light trivionix / component contract": true,
+      "separator react 360 light obsidian / component contract": true,
+      "separator react 360 light aurora / component contract": true,
+      "separator react 360 dark trivionix / component contract": true,
+      "separator react 360 dark obsidian / component contract": true,
+      "separator react 360 dark aurora / component contract": true,
+      "separator react 768 light trivionix / component contract": true,
+      "separator react 768 light obsidian / component contract": true,
+      "separator react 768 light aurora / component contract": true,
+      "separator react 768 dark trivionix / component contract": true,
+      "separator react 768 dark obsidian / component contract": true,
+      "separator react 768 dark aurora / component contract": true,
+      "separator react 1440 light trivionix / component contract": true,
+      "separator react 1440 light obsidian / component contract": true,
+      "separator react 1440 light aurora / component contract": true,
+      "separator react 1440 dark trivionix / component contract": true,
+      "separator react 1440 dark obsidian / component contract": true,
+      "separator react 1440 dark aurora / component contract": true,
+      "separator html 360 light trivionix / component contract": true,
+      "separator html 360 light obsidian / component contract": true,
+      "separator html 360 light aurora / component contract": true,
+      "separator html 360 dark trivionix / component contract": true,
+      "separator html 360 dark obsidian / component contract": true,
+      "separator html 360 dark aurora / component contract": true,
+      "separator html 768 light trivionix / component contract": true,
+      "separator html 768 light obsidian / component contract": true,
+      "separator html 768 light aurora / component contract": true,
+      "separator html 768 dark trivionix / component contract": true,
+      "separator html 768 dark obsidian / component contract": true,
+      "separator html 768 dark aurora / component contract": true,
+      "separator html 1440 light trivionix / component contract": true,
+      "separator html 1440 light obsidian / component contract": true,
+      "separator html 1440 light aurora / component contract": true,
+      "separator html 1440 dark trivionix / component contract": true,
+      "separator html 1440 dark obsidian / component contract": true,
+      "separator html 1440 dark aurora / component contract": true
+    }
+  }
+}
