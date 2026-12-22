@@ -1,0 +1,78 @@
+{
+  "slug": "stat",
+  "title": "Stat",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "stat",
+    "metric name"
+  ],
+  "summary": "Read a single metric and reveal its comparison period.",
+  "whyItWorks": [
+    "Reserve a small slot for a trend line.",
+    "Use tabular digits for the value and signed change.",
+    "Place the comparison explanation on demand."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "metric name",
+      "formatted value",
+      "trend slot"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "stat react 360 light trivionix / component contract": true,
+      "stat react 360 light obsidian / component contract": true,
+      "stat react 360 light aurora / component contract": true,
+      "stat react 360 dark trivionix / component contract": true,
+      "stat react 360 dark obsidian / component contract": true,
+      "stat react 360 dark aurora / component contract": true,
+      "stat react 768 light trivionix / component contract": true,
+      "stat react 768 light obsidian / component contract": true,
+      "stat react 768 light aurora / component contract": true,
+      "stat react 768 dark trivionix / component contract": true,
+      "stat react 768 dark obsidian / component contract": true,
+      "stat react 768 dark aurora / component contract": true,
+      "stat react 1440 light trivionix / component contract": true,
+      "stat react 1440 light obsidian / component contract": true,
+      "stat react 1440 light aurora / component contract": true,
+      "stat react 1440 dark trivionix / component contract": true,
+      "stat react 1440 dark obsidian / component contract": true,
+      "stat react 1440 dark aurora / component contract": true,
+      "stat html 360 light trivionix / component contract": true,
+      "stat html 360 light obsidian / component contract": true,
+      "stat html 360 light aurora / component contract": true,
+      "stat html 360 dark trivionix / component contract": true,
+      "stat html 360 dark obsidian / component contract": true,
+      "stat html 360 dark aurora / component contract": true,
+      "stat html 768 light trivionix / component contract": true,
+      "stat html 768 light obsidian / component contract": true,
+      "stat html 768 light aurora / component contract": true,
+      "stat html 768 dark trivionix / component contract": true,
+      "stat html 768 dark obsidian / component contract": true,
+      "stat html 768 dark aurora / component contract": true,
+      "stat html 1440 light trivionix / component contract": true,
+      "stat html 1440 light obsidian / component contract": true,
+      "stat html 1440 light aurora / component contract": true,
+      "stat html 1440 dark trivionix / component contract": true,
+      "stat html 1440 dark obsidian / component contract": true,
+      "stat html 1440 dark aurora / component contract": true
+    }
+  }
+}

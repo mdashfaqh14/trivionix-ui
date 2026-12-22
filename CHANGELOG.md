@@ -56,3 +56,4 @@
 - Add code-block in React and standalone HTML. Explore small source files and copy their original text.
 - Add timeline in React and standalone HTML. Trace a route with expandable notes at each waypoint.
 - Add tree-view in React and standalone HTML. Browse nested project files with one tab stop.
+- Add stat in React and standalone HTML. Read a single metric and reveal its comparison period.
