@@ -1,0 +1,79 @@
+{
+  "slug": "transfer-list",
+  "title": "Transfer List",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "transfer",
+    "list",
+    "stops"
+  ],
+  "summary": "Assemble a survey route by moving stops between available and included lists.",
+  "whyItWorks": [
+    "Each list has its own selection and action so the direction is unambiguous.",
+    "Tab reaches each row, Space marks stops and Enter moves the checked items. A live result reports the count.",
+    "A stacked layout fits small screens. Reduced motion skips button feedback."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "stops",
+      "initial selection",
+      "disabled state"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "transfer-list react 360 light trivionix / component contract": true,
+      "transfer-list react 360 light obsidian / component contract": true,
+      "transfer-list react 360 light aurora / component contract": true,
+      "transfer-list react 360 dark trivionix / component contract": true,
+      "transfer-list react 360 dark obsidian / component contract": true,
+      "transfer-list react 360 dark aurora / component contract": true,
+      "transfer-list react 768 light trivionix / component contract": true,
+      "transfer-list react 768 light obsidian / component contract": true,
+      "transfer-list react 768 light aurora / component contract": true,
+      "transfer-list react 768 dark trivionix / component contract": true,
+      "transfer-list react 768 dark obsidian / component contract": true,
+      "transfer-list react 768 dark aurora / component contract": true,
+      "transfer-list react 1440 light trivionix / component contract": true,
+      "transfer-list react 1440 light obsidian / component contract": true,
+      "transfer-list react 1440 light aurora / component contract": true,
+      "transfer-list react 1440 dark trivionix / component contract": true,
+      "transfer-list react 1440 dark obsidian / component contract": true,
+      "transfer-list react 1440 dark aurora / component contract": true,
+      "transfer-list html 360 light trivionix / component contract": true,
+      "transfer-list html 360 light obsidian / component contract": true,
+      "transfer-list html 360 light aurora / component contract": true,
+      "transfer-list html 360 dark trivionix / component contract": true,
+      "transfer-list html 360 dark obsidian / component contract": true,
+      "transfer-list html 360 dark aurora / component contract": true,
+      "transfer-list html 768 light trivionix / component contract": true,
+      "transfer-list html 768 light obsidian / component contract": true,
+      "transfer-list html 768 light aurora / component contract": true,
+      "transfer-list html 768 dark trivionix / component contract": true,
+      "transfer-list html 768 dark obsidian / component contract": true,
+      "transfer-list html 768 dark aurora / component contract": true,
+      "transfer-list html 1440 light trivionix / component contract": true,
+      "transfer-list html 1440 light obsidian / component contract": true,
+      "transfer-list html 1440 light aurora / component contract": true,
+      "transfer-list html 1440 dark trivionix / component contract": true,
+      "transfer-list html 1440 dark obsidian / component contract": true,
+      "transfer-list html 1440 dark aurora / component contract": true
+    }
+  }
+}
