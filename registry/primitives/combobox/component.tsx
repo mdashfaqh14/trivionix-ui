@@ -177,6 +177,7 @@ export function Combobox({
             }
             readOnly={availability !== "ready"}
             aria-busy={availability === "loading"}
+            aria-disabled={availability === "loading"}
             aria-invalid={availability === "error"}
             onFocus={() => {
               if (availability === "ready") search(query);
