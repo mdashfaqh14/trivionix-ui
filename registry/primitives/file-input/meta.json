@@ -1,0 +1,78 @@
+{
+  "slug": "file-input",
+  "title": "File Input",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "file",
+    "file size limit"
+  ],
+  "summary": "Read a dropped file locally and preview a photo or a short text excerpt.",
+  "whyItWorks": [
+    "The native picker fills the drop zone. Enter or Space opens it, and the next button removes a selection.",
+    "A progress meter follows local file reads. Status text reports completion, size errors and failures without sending data anywhere.",
+    "Reduced motion keeps the progress value and removes the drop cue transition."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "file size limit",
+      "prompt",
+      "progress"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "file-input react 360 light trivionix / component contract": true,
+      "file-input react 360 light obsidian / component contract": true,
+      "file-input react 360 light aurora / component contract": true,
+      "file-input react 360 dark trivionix / component contract": true,
+      "file-input react 360 dark obsidian / component contract": true,
+      "file-input react 360 dark aurora / component contract": true,
+      "file-input react 768 light trivionix / component contract": true,
+      "file-input react 768 light obsidian / component contract": true,
+      "file-input react 768 light aurora / component contract": true,
+      "file-input react 768 dark trivionix / component contract": true,
+      "file-input react 768 dark obsidian / component contract": true,
+      "file-input react 768 dark aurora / component contract": true,
+      "file-input react 1440 light trivionix / component contract": true,
+      "file-input react 1440 light obsidian / component contract": true,
+      "file-input react 1440 light aurora / component contract": true,
+      "file-input react 1440 dark trivionix / component contract": true,
+      "file-input react 1440 dark obsidian / component contract": true,
+      "file-input react 1440 dark aurora / component contract": true,
+      "file-input html 360 light trivionix / component contract": true,
+      "file-input html 360 light obsidian / component contract": true,
+      "file-input html 360 light aurora / component contract": true,
+      "file-input html 360 dark trivionix / component contract": true,
+      "file-input html 360 dark obsidian / component contract": true,
+      "file-input html 360 dark aurora / component contract": true,
+      "file-input html 768 light trivionix / component contract": true,
+      "file-input html 768 light obsidian / component contract": true,
+      "file-input html 768 light aurora / component contract": true,
+      "file-input html 768 dark trivionix / component contract": true,
+      "file-input html 768 dark obsidian / component contract": true,
+      "file-input html 768 dark aurora / component contract": true,
+      "file-input html 1440 light trivionix / component contract": true,
+      "file-input html 1440 light obsidian / component contract": true,
+      "file-input html 1440 light aurora / component contract": true,
+      "file-input html 1440 dark trivionix / component contract": true,
+      "file-input html 1440 dark obsidian / component contract": true,
+      "file-input html 1440 dark aurora / component contract": true
+    }
+  }
+}

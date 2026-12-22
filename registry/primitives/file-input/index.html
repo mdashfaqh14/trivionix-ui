@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>File Input</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-file-input {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-file-input:focus-visible,
+      .tx-file-input :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-file-input button {
+        cursor: pointer;
+      }
+      .tx-file-input {
+        width: 20rem;
+      }
+      .tx-file-input label {
+        display: grid;
+        place-items: center;
+        position: relative;
+        background: var(--tx-surface);
+        border: 1px dashed var(--tx-muted);
+        border-radius: var(--tx-radius);
+        min-height: 96px;
+        padding: 14px;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-file-input label[data-drag="true"] {
+        border-color: var(--tx-accent);
+        transform: scale(0.98);
+      }
+      .tx-file-input label:focus-within {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-file-input input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        opacity: 0;
+      }
+      .tx-file-input label:has(:disabled) {
+        color: var(--tx-muted);
+      }
+      .tx-file-input input:disabled {
+        cursor: not-allowed;
+      }
+      .tx-file-input progress {
+        width: 100%;
+        accent-color: var(--tx-accent);
+      }
+      .tx-file-input output:not(:empty),
+      .tx-file-input .preview:not(:empty) {
+        display: block;
+        padding: 8px 0;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .tx-file-input .preview {
+        color: var(--tx-muted);
+      }
+      .tx-file-input .preview div {
+        height: 128px;
+        background: no-repeat center/contain;
+      }
+      .tx-file-input button {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-file-input,
+        .tx-file-input * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-file-input,
+      .tx-file-input[data-motion="off"],
+      [data-motion="off"] .tx-file-input *,
+      .tx-file-input[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Choose file</small>
+          <div class="tx-file-input">
+            <label>Drop a photo or note<input type="file" /></label
+            ><output></output
+            ><progress aria-label="Reading file" max="100" hidden></progress>
+            <div class="preview"></div>
+            <button type="button" hidden>Remove file</button>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Reading</small>
+          <div class="tx-file-input">
+            <label
+              >Drop a photo or note<input
+                type="file"
+                aria-disabled="true" /></label
+            ><output>Reading…</output
+            ><progress
+              aria-label="Reading file"
+              max="100"
+              value="60"
+            ></progress>
+            <div class="preview"></div>
+            <button type="button" hidden>Remove file</button>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Invalid</small>
+          <div class="tx-file-input">
+            <label
+              >Drop a photo or note<input
+                type="file"
+                aria-invalid="true" /></label
+            ><output>File exceeds 5000000 bytes.</output
+            ><progress aria-label="Reading file" max="100" hidden></progress>
+            <div class="preview"></div>
+            <button type="button" hidden>Remove file</button>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Disabled</small>
+          <div class="tx-file-input">
+            <label>Drop a photo or note<input type="file" disabled /></label
+            ><output></output
+            ><progress aria-label="Reading file" max="100" hidden></progress>
+            <div class="preview"></div>
+            <button type="button" hidden>Remove file</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-file-input").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const input = root.querySelector("input"),
+          label = root.querySelector("label"),
+          meter = root.querySelector("progress"),
+          status = root.querySelector("output"),
+          preview = root.querySelector(".preview"),
+          remove = root.querySelector("button");
+        function locked() {
+          return (
+            input.disabled || input.getAttribute("aria-disabled") === "true"
+          );
+        }
+        function reset() {
+          input.value = "";
+          status.textContent = "";
+          meter.hidden = true;
+          remove.hidden = true;
+          preview.replaceChildren();
+          input.setAttribute("aria-invalid", "false");
+        }
+        function fail(error) {
+          reset();
+          input.setAttribute("aria-invalid", "true");
+          status.textContent = error;
+        }
+        function read(file) {
+          if (!file || locked()) return;
+          reset();
+          if (file.size > 5000000) {
+            fail("File exceeds 5000000 bytes.");
+            return;
+          }
+          const reader = new FileReader(),
+            photo = /^image\/(jpeg|png|webp|gif)$/.test(file.type);
+          status.textContent = "Reading…";
+          input.setAttribute("aria-disabled", "true");
+          meter.value = 0;
+          meter.hidden = false;
+          reader.onprogress = (e) => {
+            if (e.total) meter.value = (100 * e.loaded) / e.total;
+          };
+          reader.onerror = () => {
+            input.setAttribute("aria-disabled", "false");
+            fail("Unable to read this file.");
+          };
+          reader.onload = () => {
+            input.setAttribute("aria-disabled", "false");
+            status.textContent = file.name + " · " + file.size + " bytes";
+            meter.value = 100;
+            remove.hidden = false;
+            if (photo) {
+              const node = document.createElement("div");
+              node.setAttribute("role", "img");
+              node.setAttribute("aria-label", "Photo preview");
+              node.style.backgroundImage = "url(" + reader.result + ")";
+              preview.append(node);
+            } else if (file.type.startsWith("text/"))
+              preview.textContent = reader.result.slice(0, 120);
+          };
+          if (photo) reader.readAsDataURL(file);
+          else reader.readAsText(file);
+        }
+        input.onclick = (e) => {
+          if (locked()) e.preventDefault();
+        };
+        input.onchange = () => read(input.files[0]);
+        label.ondragover = (e) => {
+          e.preventDefault();
+          if (!locked()) label.dataset.drag = "true";
+        };
+        label.ondragleave = () => (label.dataset.drag = "false");
+        label.ondrop = (e) => {
+          e.preventDefault();
+          label.dataset.drag = "false";
+          read(e.dataTransfer.files[0]);
+        };
+        remove.onclick = () => {
+          reset();
+          input.focus();
+        };
+      });
+    </script>
+  </body>
+</html>
