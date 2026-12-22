@@ -1,0 +1,78 @@
+{
+  "slug": "calendar",
+  "title": "Calendar",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "calendar",
+    "initial ISO date"
+  ],
+  "summary": "Navigate a month grid and mark one field date or a complete interval.",
+  "whyItWorks": [
+    "The month heading announces navigation while a single tab stop follows the active date.",
+    "Arrows travel by day or week. Home and End visit week boundaries, Page Up and Page Down change months, and Enter chooses a date.",
+    "UTC date arithmetic keeps the grid stable across time zones. Reduced motion removes the press transition."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "initial ISO date",
+      "selection mode",
+      "selected dates"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "calendar react 360 light trivionix / component contract": true,
+      "calendar react 360 light obsidian / component contract": true,
+      "calendar react 360 light aurora / component contract": true,
+      "calendar react 360 dark trivionix / component contract": true,
+      "calendar react 360 dark obsidian / component contract": true,
+      "calendar react 360 dark aurora / component contract": true,
+      "calendar react 768 light trivionix / component contract": true,
+      "calendar react 768 light obsidian / component contract": true,
+      "calendar react 768 light aurora / component contract": true,
+      "calendar react 768 dark trivionix / component contract": true,
+      "calendar react 768 dark obsidian / component contract": true,
+      "calendar react 768 dark aurora / component contract": true,
+      "calendar react 1440 light trivionix / component contract": true,
+      "calendar react 1440 light obsidian / component contract": true,
+      "calendar react 1440 light aurora / component contract": true,
+      "calendar react 1440 dark trivionix / component contract": true,
+      "calendar react 1440 dark obsidian / component contract": true,
+      "calendar react 1440 dark aurora / component contract": true,
+      "calendar html 360 light trivionix / component contract": true,
+      "calendar html 360 light obsidian / component contract": true,
+      "calendar html 360 light aurora / component contract": true,
+      "calendar html 360 dark trivionix / component contract": true,
+      "calendar html 360 dark obsidian / component contract": true,
+      "calendar html 360 dark aurora / component contract": true,
+      "calendar html 768 light trivionix / component contract": true,
+      "calendar html 768 light obsidian / component contract": true,
+      "calendar html 768 light aurora / component contract": true,
+      "calendar html 768 dark trivionix / component contract": true,
+      "calendar html 768 dark obsidian / component contract": true,
+      "calendar html 768 dark aurora / component contract": true,
+      "calendar html 1440 light trivionix / component contract": true,
+      "calendar html 1440 light obsidian / component contract": true,
+      "calendar html 1440 light aurora / component contract": true,
+      "calendar html 1440 dark trivionix / component contract": true,
+      "calendar html 1440 dark obsidian / component contract": true,
+      "calendar html 1440 dark aurora / component contract": true
+    }
+  }
+}

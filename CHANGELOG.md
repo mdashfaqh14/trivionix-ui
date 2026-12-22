@@ -35,3 +35,4 @@
 - Add toggle-group in React and standalone HTML. Change the agenda scale with a sliding pill that follows the selected view.
 - Add input-otp in React and standalone HTML. Enter a six-digit access code one digit at a time or paste the entire code.
 - Add rating in React and standalone HTML. Rate a trail in half steps with a row of stars or a custom marker.
+- Add calendar in React and standalone HTML. Navigate a month grid and mark one field date or a complete interval.

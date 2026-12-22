@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calendar</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+    <style data-calendar>
+      .tx-calendar {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-calendar:focus-visible,
+      .tx-calendar :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-calendar button {
+        cursor: pointer;
+      }
+      .tx-calendar {
+        width: 20rem;
+        padding: 10px;
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+        background: var(--tx-surface);
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-calendar header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        font-weight: 650;
+      }
+      .tx-calendar table {
+        width: 100%;
+        table-layout: fixed;
+        border-spacing: 0;
+        border-collapse: collapse;
+      }
+      .tx-calendar th {
+        font: 500 12px var(--tx-font-mono);
+        padding: 8px 0;
+        color: var(--tx-muted);
+      }
+      .tx-calendar td {
+        padding: 1px;
+      }
+      .tx-calendar button {
+        font: inherit;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        display: block;
+        width: 100%;
+        height: 36px;
+        border-radius: calc(var(--tx-radius) * 0.6);
+      }
+      .tx-calendar header button {
+        width: 36px;
+        font-size: 21px;
+      }
+      .tx-calendar button:hover {
+        background: var(--tx-surface-2);
+      }
+      .tx-calendar button[aria-pressed="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      .tx-calendar button[data-edge="true"] {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+      }
+      .tx-calendar button:focus-visible {
+        outline-offset: -2px;
+        box-shadow: inset 0 0 0 4px var(--tx-surface);
+      }
+      .tx-calendar button:not(:disabled):active {
+        transform: scale(0.94);
+      }
+      .tx-calendar button {
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-calendar button:disabled {
+        cursor: not-allowed;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tx-calendar,
+        .tx-calendar * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-calendar,
+      .tx-calendar[data-motion="off"],
+      [data-motion="off"] .tx-calendar *,
+      .tx-calendar[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+    <style>
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Single date</small>
+          <div class="tx-calendar"></div>
+        </section>
+        <section data-example="1">
+          <small>Range</small>
+          <div
+            class="tx-calendar"
+            data-range
+            data-selected="2027-06-08,2027-06-12"
+          ></div>
+        </section>
+        <section data-example="2">
+          <small>Disabled</small>
+          <div class="tx-calendar" data-disabled></div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-calendar").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        /* calendar:start */
+        const stamp = (day) => day.toISOString().slice(0, 10);
+        const date = (iso) => new Date(iso + "T00:00:00Z");
+        function month(day, delta) {
+          const y = day.getUTCFullYear(),
+            m = day.getUTCMonth() + delta;
+          return new Date(
+            Date.UTC(
+              y,
+              m,
+              Math.min(
+                day.getUTCDate(),
+                new Date(Date.UTC(y, m + 1, 0)).getUTCDate(),
+              ),
+            ),
+          );
+        }
+        const monthName = (day) =>
+          day.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          });
+        function move(day, key) {
+          const offset = day.getUTCDay();
+          const steps = {
+            ArrowRight: 1,
+            ArrowLeft: -1,
+            ArrowUp: -7,
+            ArrowDown: 7,
+            Home: -offset,
+            End: 6 - offset,
+          };
+          if (key === "PageUp" || key === "PageDown")
+            return month(day, key === "PageUp" ? -1 : 1);
+          if (Object.hasOwn(steps, key))
+            return new Date(day.getTime() + steps[key] * 86400000);
+        }
+        function days(day) {
+          const y = day.getUTCFullYear(),
+            m = day.getUTCMonth();
+          const start = new Date(Date.UTC(y, m, 1)).getUTCDay(),
+            length = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+          return Array.from(
+            { length: Math.ceil((start + length) / 7) },
+            (_, week) =>
+              Array.from({ length: 7 }, (_, weekday) => {
+                const n = week * 7 + weekday - start + 1;
+                return n < 1 || n > length
+                  ? ""
+                  : stamp(new Date(Date.UTC(y, m, n)));
+              }),
+          );
+        }
+        function mountCalendar(root) {
+          const range = root.hasAttribute("data-range"),
+            disabled = root.hasAttribute("data-disabled");
+          let selected =
+            root.dataset.selected?.split(",").filter(Boolean) ?? [];
+          let cursor = date(selected[0] || root.dataset.start || "2027-06-12");
+          root.innerHTML =
+            '<header><button type="button" aria-label="Previous month">‹</button><span aria-live="polite"></span><button type="button" aria-label="Next month">›</button></header><table><thead><tr></tr></thead><tbody></tbody></table>';
+          const [prev, next] = root.querySelectorAll("header button");
+          prev.disabled = next.disabled = disabled;
+          prev.onclick = () => {
+            cursor = month(cursor, -1);
+            render();
+          };
+          next.onclick = () => {
+            cursor = month(cursor, 1);
+            render();
+          };
+          for (const name of ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]) {
+            const th = document.createElement("th");
+            th.scope = "col";
+            th.textContent = name;
+            root.querySelector("tr").append(th);
+          }
+          function render(focus = false) {
+            root.querySelector("header span").textContent = monthName(cursor);
+            root
+              .querySelector("table")
+              .setAttribute("aria-label", monthName(cursor));
+            const body = root.querySelector("tbody");
+            body.replaceChildren();
+            for (const week of days(cursor)) {
+              const row = body.insertRow();
+              for (const iso of week) {
+                const cell = row.insertCell();
+                if (!iso) continue;
+                const b = document.createElement("button");
+                cell.append(b);
+                b.type = "button";
+                b.disabled = disabled;
+                b.textContent = iso.slice(-2);
+                b.tabIndex = iso === stamp(cursor) ? 0 : -1;
+                b.setAttribute("aria-label", iso);
+                const edge = selected.includes(iso);
+                b.dataset.edge = String(edge);
+                b.setAttribute(
+                  "aria-pressed",
+                  String(
+                    edge ||
+                      (selected.length === 2 &&
+                        iso > selected[0] &&
+                        iso < selected[1]),
+                  ),
+                );
+                b.onkeydown = (e) => {
+                  const day = move(date(iso), e.key);
+                  if (day) {
+                    e.preventDefault();
+                    cursor = day;
+                    render(true);
+                  }
+                };
+                b.onclick = () => {
+                  cursor = date(iso);
+                  selected =
+                    range && selected.length === 1
+                      ? [selected[0], iso].sort()
+                      : [iso];
+                  root.dataset.selected = selected.join(",");
+                  render(true);
+                  root.dispatchEvent(
+                    new CustomEvent("tx-date", {
+                      detail: selected,
+                      bubbles: true,
+                    }),
+                  );
+                };
+              }
+            }
+            if (focus) root.querySelector('[tabindex="0"]')?.focus();
+          }
+          render();
+        }
+        /* calendar:end */ mountCalendar(root);
+      });
+    </script>
+  </body>
+</html>
