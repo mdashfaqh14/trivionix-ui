@@ -39,3 +39,15 @@
 - Add date-picker in React and standalone HTML. Choose a departure or a complete date interval in an anchored calendar popover.
 - Add transfer-list in React and standalone HTML. Assemble a survey route by moving stops between available and included lists.
 - Add file-input in React and standalone HTML. Read a dropped file locally and preview a photo or a short text excerpt.
+- Localize calendar and picker displays, honor locale week starts and skip unavailable dates while preserving ISO values.
+- Run both desktop light previews on shared changes, with a full matrix for a daily five-component sample and all changed components.
+- Add avatar in React and standalone HTML. Open a compact crew roster from a single portrait or a stack of overlapping initials.
+- Add badge in React and standalone HTML. Show a review status or let a reader remove and restore it as a filter.
+- Add kbd in React and standalone HTML. Teach a shortcut with raised keycaps that respond when practiced.
+- Add tooltip in React and standalone HTML. Reveal a scale hint next to a map label without moving the surrounding layout.
+- Add hover-card in React and standalone HTML. Preview a crew member and follow their field updates without leaving the roster.
+- Add table in React and standalone HTML. Compare field visits with a pinned header and switchable row density.
+- Add list in React and standalone HTML. Keep a departure checklist aligned with leading markers and trailing estimates.
+- Add separator in React and standalone HTML. Divide a pair of labels along either axis with a single hairline.
+- Add typography in React and standalone HTML. Set field notes in a readable measure with headings, lists, quotations and inline code.
+- Add empty in React and standalone HTML. Start a blank field notebook with one clear action and an inline result.

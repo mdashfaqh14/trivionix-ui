@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Separator</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-separator {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-separator:focus-visible,
+      .tx-separator :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-separator button {
+        cursor: pointer;
+      }
+      .tx-separator {
+        background: var(--tx-muted);
+        flex: none;
+      }
+      .tx-separator[aria-orientation="horizontal"] {
+        width: 100%;
+        height: 1px;
+      }
+      .tx-separator[aria-orientation="vertical"] {
+        width: 1px;
+        align-self: stretch;
+        min-height: 1em;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-separator,
+        .tx-separator * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-separator,
+      .tx-separator[data-motion="off"],
+      [data-motion="off"] .tx-separator *,
+      .tx-separator[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+      .tx-divider-demo {
+        width: 100%;
+        text-align: center;
+        font: 500 15px var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-divider-demo > div {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        min-height: 80px;
+      }
+      .tx-divider-demo > div:has([aria-orientation="horizontal"]) {
+        flex-direction: column;
+      }
+      .tx-divider-demo button {
+        margin-top: 12px;
+        cursor: pointer;
+        padding: 9px 12px;
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+        background: var(--tx-surface);
+      }
+      .tx-divider-demo button[aria-pressed="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      .tx-divider-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Horizontal</small>
+          <div class="tx-divider-demo">
+            <div>
+              Draft
+              <div
+                class="tx-separator"
+                role="separator"
+                aria-orientation="horizontal"
+              ></div>
+              Release
+            </div>
+            <button type="button" aria-pressed="false">Vertical divider</button>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Vertical</small>
+          <div class="tx-divider-demo">
+            <div>
+              Draft
+              <div
+                class="tx-separator"
+                role="separator"
+                aria-orientation="vertical"
+              ></div>
+              Release
+            </div>
+            <button type="button" aria-pressed="true">Vertical divider</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-separator").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root
+          .closest(".tx-divider-demo")
+          ?.querySelector("button");
+        if (button?.matches("button"))
+          button.onclick = () => {
+            const vertical =
+              root.getAttribute("aria-orientation") === "horizontal";
+            root.setAttribute(
+              "aria-orientation",
+              vertical ? "vertical" : "horizontal",
+            );
+            button.setAttribute("aria-pressed", String(vertical));
+          };
+      });
+    </script>
+  </body>
+</html>

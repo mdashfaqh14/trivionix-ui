@@ -1,0 +1,78 @@
+{
+  "slug": "badge",
+  "title": "Badge",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "badge",
+    "status label"
+  ],
+  "summary": "Show a review status or let a reader remove and restore it as a filter.",
+  "whyItWorks": [
+    "A dot marks status and a named action distinguishes an editable chip.",
+    "After removal, focus moves to Undo. Enter restores the chip and its focus.",
+    "A short press scales the close mark. Reduced motion keeps the focus transfer."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "status label",
+      "tone",
+      "removable state"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "badge react 360 light trivionix / component contract": true,
+      "badge react 360 light obsidian / component contract": true,
+      "badge react 360 light aurora / component contract": true,
+      "badge react 360 dark trivionix / component contract": true,
+      "badge react 360 dark obsidian / component contract": true,
+      "badge react 360 dark aurora / component contract": true,
+      "badge react 768 light trivionix / component contract": true,
+      "badge react 768 light obsidian / component contract": true,
+      "badge react 768 light aurora / component contract": true,
+      "badge react 768 dark trivionix / component contract": true,
+      "badge react 768 dark obsidian / component contract": true,
+      "badge react 768 dark aurora / component contract": true,
+      "badge react 1440 light trivionix / component contract": true,
+      "badge react 1440 light obsidian / component contract": true,
+      "badge react 1440 light aurora / component contract": true,
+      "badge react 1440 dark trivionix / component contract": true,
+      "badge react 1440 dark obsidian / component contract": true,
+      "badge react 1440 dark aurora / component contract": true,
+      "badge html 360 light trivionix / component contract": true,
+      "badge html 360 light obsidian / component contract": true,
+      "badge html 360 light aurora / component contract": true,
+      "badge html 360 dark trivionix / component contract": true,
+      "badge html 360 dark obsidian / component contract": true,
+      "badge html 360 dark aurora / component contract": true,
+      "badge html 768 light trivionix / component contract": true,
+      "badge html 768 light obsidian / component contract": true,
+      "badge html 768 light aurora / component contract": true,
+      "badge html 768 dark trivionix / component contract": true,
+      "badge html 768 dark obsidian / component contract": true,
+      "badge html 768 dark aurora / component contract": true,
+      "badge html 1440 light trivionix / component contract": true,
+      "badge html 1440 light obsidian / component contract": true,
+      "badge html 1440 light aurora / component contract": true,
+      "badge html 1440 dark trivionix / component contract": true,
+      "badge html 1440 dark obsidian / component contract": true,
+      "badge html 1440 dark aurora / component contract": true
+    }
+  }
+}

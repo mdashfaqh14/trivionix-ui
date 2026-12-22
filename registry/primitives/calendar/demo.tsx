@@ -15,6 +15,16 @@ export default function Demo() {
           />,
         ],
         ["Disabled", <Calendar key="Disabled" disabled />],
+        [
+          "Limited",
+          <Calendar
+            key="Limited"
+            min="2027-06-12"
+            max="2027-06-19"
+            weekStartsOn={1}
+            isDateDisabled={(iso) => iso === "2027-06-13"}
+          />,
+        ],
       ]}
     />
   );

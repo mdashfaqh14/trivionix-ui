@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>List</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-list {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-list:focus-visible,
+      .tx-list :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-list button {
+        cursor: pointer;
+      }
+      .tx-list {
+        width: 24rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-list li + li {
+        border-top: 1px solid var(--tx-line);
+      }
+      .tx-list li > * {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        text-align: start;
+        width: 100%;
+        padding: 13px 10px;
+        overflow-wrap: anywhere;
+      }
+      .tx-list li span {
+        color: var(--tx-muted);
+        font: 500 12px var(--tx-font-mono);
+        font-variant-numeric: tabular-nums;
+        max-width: 9ch;
+      }
+      .tx-list strong {
+        font-weight: 550;
+        min-width: 0;
+      }
+      .tx-list button:hover {
+        background: var(--tx-surface);
+      }
+      .tx-list [aria-pressed="true"] strong {
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+        text-decoration-color: var(--tx-accent);
+      }
+      .tx-list button span:first-child {
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-list button:active span:first-child {
+        transform: scale(0.9);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-list,
+        .tx-list * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-list,
+      .tx-list[data-motion="off"],
+      [data-motion="off"] .tx-list *,
+      .tx-list[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Checklist</small>
+          <ul class="tx-list" aria-label="Departure tasks">
+            <li>
+              <button type="button" aria-pressed="false">
+                <span>01</span><strong>Check tide notes</strong
+                ><span>5 min</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-pressed="true">
+                <span>02</span><strong>Pack filters</strong><span>12 min</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-pressed="false">
+                <span>03</span><strong>Log mileage</strong><span>3 min</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section data-example="1">
+          <small>Read only</small>
+          <ul class="tx-list" aria-label="Departure tasks">
+            <li>
+              <div>
+                <span>01</span><strong>Check tide notes</strong
+                ><span>5 min</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span>02</span><strong>Pack filters</strong><span>12 min</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <span>03</span><strong>Log mileage</strong><span>3 min</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-list").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        for (const button of root.querySelectorAll("button"))
+          button.onclick = () =>
+            button.setAttribute(
+              "aria-pressed",
+              String(button.getAttribute("aria-pressed") !== "true"),
+            );
+      });
+    </script>
+  </body>
+</html>

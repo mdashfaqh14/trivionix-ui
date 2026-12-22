@@ -7,3 +7,5 @@ Build a responsive React control and matching standalone HTML version. Choose a 
 - Escape discards an incomplete range and restores focus to the trigger. Reduced motion preserves all cues without movement.
 
 Support initial dates, range mode, trigger label. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion="off". Isolate each instance.
+
+Use Intl for localized labels and weekday order. Keep ISO values, mark today, respect inclusive bounds and skip unavailable days when navigating. Support locale, weekStartsOn, min, max and isDateDisabled(iso).

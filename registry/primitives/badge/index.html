@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Badge</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-badge {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-badge:focus-visible,
+      .tx-badge :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-badge button {
+        cursor: pointer;
+      }
+      .tx-badge {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      .tx-badge > span:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: calc(var(--tx-radius) * 2);
+        padding: 5px 12px;
+        min-height: 34px;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+      }
+      .tx-badge > span::before {
+        content: "";
+        border-radius: 50%;
+        width: 8px;
+        height: 8px;
+        flex: none;
+        background: var(--tx-muted);
+      }
+      .tx-badge[data-tone="accent"] > span::before {
+        background: var(--tx-accent);
+      }
+      .tx-badge[data-tone="accent"] > span {
+        background: color-mix(in srgb, var(--tx-accent) 8%, var(--tx-surface));
+      }
+      .tx-badge span button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 20px;
+        line-height: 1;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-badge span button:hover {
+        background: var(--tx-surface-2);
+      }
+      .tx-badge span button:active {
+        transform: scale(0.85);
+      }
+      .tx-badge span button:disabled {
+        color: var(--tx-muted);
+        cursor: not-allowed;
+      }
+      .tx-badge > button {
+        padding: 10px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-badge,
+        .tx-badge * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-badge,
+      .tx-badge[data-motion="off"],
+      [data-motion="off"] .tx-badge *,
+      .tx-badge[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Chip · accent</small>
+          <div class="tx-badge" data-tone="accent">
+            <span
+              >Field review<button
+                type="button"
+                aria-label="Remove Field review"
+              >
+                ×
+              </button></span
+            ><button type="button" hidden>Undo removal</button>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Badge · accent</small>
+          <div class="tx-badge" data-tone="accent">
+            <span>Field review</span>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Chip · neutral</small>
+          <div class="tx-badge" data-tone="neutral">
+            <span
+              >Field review<button
+                type="button"
+                aria-label="Remove Field review"
+              >
+                ×
+              </button></span
+            ><button type="button" hidden>Undo removal</button>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Badge · neutral</small>
+          <div class="tx-badge" data-tone="neutral">
+            <span>Field review</span>
+          </div>
+        </section>
+        <section data-example="4">
+          <small>Disabled</small>
+          <div class="tx-badge" data-tone="accent">
+            <span
+              >Field review<button
+                type="button"
+                aria-label="Remove Field review"
+                disabled
+              >
+                ×
+              </button></span
+            ><button type="button" hidden>Undo removal</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-badge").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const tag = root.querySelector("span"),
+          remove = tag.querySelector("button"),
+          undo = root.querySelector(":scope > button");
+        function change(present) {
+          tag.hidden = !present;
+          undo.hidden = present;
+          (present ? remove : undo).focus();
+        }
+        if (remove) {
+          remove.onclick = () => change(false);
+          undo.onclick = () => change(true);
+        }
+      });
+    </script>
+  </body>
+</html>

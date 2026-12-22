@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Empty</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-empty {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-empty:focus-visible,
+      .tx-empty :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-empty button {
+        cursor: pointer;
+      }
+      .tx-empty {
+        width: 21rem;
+        text-align: center;
+        padding: 18px 12px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface);
+        overflow-wrap: anywhere;
+      }
+      .tx-empty svg {
+        display: block;
+        margin: 0 auto 12px;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        stroke-width: 2;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-empty svg path:last-child {
+        stroke: var(--tx-accent);
+        stroke-width: 3;
+      }
+      .tx-empty:has(button:not(:disabled):hover) svg {
+        transform: translateY(-3px);
+      }
+      .tx-empty h2 {
+        font-size: 19px;
+        font-weight: 650;
+        margin: 0;
+      }
+      .tx-empty p {
+        margin: 6px 0 18px;
+        color: var(--tx-muted);
+        font-size: 14px;
+      }
+      .tx-empty button {
+        padding: 10px 16px;
+        min-height: 42px;
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+        font-weight: 650;
+        border-radius: var(--tx-radius);
+      }
+      .tx-empty button:disabled {
+        background: var(--tx-surface-2);
+        color: var(--tx-muted);
+        cursor: not-allowed;
+      }
+      .tx-empty button[aria-busy="true"] {
+        cursor: progress;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-empty,
+        .tx-empty * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-empty,
+      .tx-empty[data-motion="off"],
+      [data-motion="off"] .tx-empty *,
+      .tx-empty[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Ready</small>
+          <section class="tx-empty">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 56 50"
+              width="56"
+              height="50"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M8 13h14l5 5h21v23H8z" />
+              <path d="M13 13V7h30v11" />
+              <path d="M23 29h10m-5-5v10" />
+            </svg>
+            <h2>No field notes yet</h2>
+            <p role="status">Save your first observation here.</p>
+            <button type="button">Create a note</button>
+          </section>
+        </section>
+        <section data-example="1">
+          <small>Loading</small>
+          <section class="tx-empty">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 56 50"
+              width="56"
+              height="50"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M8 13h14l5 5h21v23H8z" />
+              <path d="M13 13V7h30v11" />
+              <path d="M23 29h10m-5-5v10" />
+            </svg>
+            <h2>No field notes yet</h2>
+            <p role="status">Save your first observation here.</p>
+            <button type="button" aria-disabled="true" aria-busy="true">
+              Creating…
+            </button>
+          </section>
+        </section>
+        <section data-example="2">
+          <small>Error</small>
+          <section class="tx-empty">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 56 50"
+              width="56"
+              height="50"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M8 13h14l5 5h21v23H8z" />
+              <path d="M13 13V7h30v11" />
+              <path d="M23 29h10m-5-5v10" />
+            </svg>
+            <h2>No field notes yet</h2>
+            <p role="status">Could not create a note. Try again.</p>
+            <button type="button">Try again</button>
+          </section>
+        </section>
+        <section data-example="3">
+          <small>Disabled</small>
+          <section class="tx-empty">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 56 50"
+              width="56"
+              height="50"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path d="M8 13h14l5 5h21v23H8z" />
+              <path d="M13 13V7h30v11" />
+              <path d="M23 29h10m-5-5v10" />
+            </svg>
+            <h2>No field notes yet</h2>
+            <p role="status">Save your first observation here.</p>
+            <button type="button" disabled>Create a note</button>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-empty").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const title = root.querySelector("h2"),
+          status = root.querySelector("p"),
+          button = root.querySelector("button");
+        const original = [
+          title.textContent,
+          status.textContent,
+          button.textContent,
+        ];
+        let created = false;
+        button.onclick = (e) => {
+          if (button.getAttribute("aria-disabled") === "true") {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          created = !created;
+          title.textContent = created ? "First note" : original[0];
+          status.textContent = created ? "Note created." : original[1];
+          button.textContent = created ? "Reset demo" : original[2];
+        };
+      });
+    </script>
+  </body>
+</html>

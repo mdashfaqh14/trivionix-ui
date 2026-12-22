@@ -13,7 +13,10 @@ const docs = parser.parse(entries.map((entry) => entry.file));
 const props: Record<string, unknown> = {};
 for (const { file, slug, dir } of entries) {
   const doc = docs.find(
-    (d) => d.filePath.endsWith(file) && Object.keys(d.props).length,
+    (d) =>
+      d.filePath.endsWith(file) &&
+      !d.displayName.startsWith("use") &&
+      Object.keys(d.props).length,
   );
   if (!doc) throw Error("Missing props for " + slug);
   props[slug] = Object.values(doc.props).map((p) => ({

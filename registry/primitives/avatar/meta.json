@@ -1,0 +1,78 @@
+{
+  "slug": "avatar",
+  "title": "Avatar",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "avatar",
+    "members"
+  ],
+  "summary": "Open a compact crew roster from a single portrait or a stack of overlapping initials.",
+  "whyItWorks": [
+    "Each member keeps an initials fallback when an image is unavailable.",
+    "A count replaces overflow portraits. The disclosure lists every full name.",
+    "Space and Enter open the roster and Escape closes it. Reduced motion removes the portrait lift."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "members",
+      "size",
+      "visible portrait count"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "avatar react 360 light trivionix / component contract": true,
+      "avatar react 360 light obsidian / component contract": true,
+      "avatar react 360 light aurora / component contract": true,
+      "avatar react 360 dark trivionix / component contract": true,
+      "avatar react 360 dark obsidian / component contract": true,
+      "avatar react 360 dark aurora / component contract": true,
+      "avatar react 768 light trivionix / component contract": true,
+      "avatar react 768 light obsidian / component contract": true,
+      "avatar react 768 light aurora / component contract": true,
+      "avatar react 768 dark trivionix / component contract": true,
+      "avatar react 768 dark obsidian / component contract": true,
+      "avatar react 768 dark aurora / component contract": true,
+      "avatar react 1440 light trivionix / component contract": true,
+      "avatar react 1440 light obsidian / component contract": true,
+      "avatar react 1440 light aurora / component contract": true,
+      "avatar react 1440 dark trivionix / component contract": true,
+      "avatar react 1440 dark obsidian / component contract": true,
+      "avatar react 1440 dark aurora / component contract": true,
+      "avatar html 360 light trivionix / component contract": true,
+      "avatar html 360 light obsidian / component contract": true,
+      "avatar html 360 light aurora / component contract": true,
+      "avatar html 360 dark trivionix / component contract": true,
+      "avatar html 360 dark obsidian / component contract": true,
+      "avatar html 360 dark aurora / component contract": true,
+      "avatar html 768 light trivionix / component contract": true,
+      "avatar html 768 light obsidian / component contract": true,
+      "avatar html 768 light aurora / component contract": true,
+      "avatar html 768 dark trivionix / component contract": true,
+      "avatar html 768 dark obsidian / component contract": true,
+      "avatar html 768 dark aurora / component contract": true,
+      "avatar html 1440 light trivionix / component contract": true,
+      "avatar html 1440 light obsidian / component contract": true,
+      "avatar html 1440 light aurora / component contract": true,
+      "avatar html 1440 dark trivionix / component contract": true,
+      "avatar html 1440 dark obsidian / component contract": true,
+      "avatar html 1440 dark aurora / component contract": true
+    }
+  }
+}

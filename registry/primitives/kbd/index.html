@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kbd</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-kbd {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-kbd:focus-visible,
+      .tx-kbd :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-kbd button {
+        cursor: pointer;
+      }
+      .tx-kbd {
+        text-align: center;
+      }
+      .tx-kbd span {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .tx-kbd kbd {
+        padding: 8px 12px;
+        min-width: 38px;
+        border: 1px solid var(--tx-line);
+        border-bottom: 3px solid var(--tx-muted);
+        border-radius: calc(var(--tx-radius) * 0.65);
+        background: var(--tx-surface);
+        font: 600 14px var(--tx-font-mono);
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+        overflow-wrap: anywhere;
+      }
+      .tx-kbd i {
+        font-style: normal;
+        color: var(--tx-muted);
+      }
+      .tx-kbd button {
+        padding: 4px;
+      }
+      .tx-kbd button:active kbd {
+        transform: translateY(2px);
+      }
+      .tx-kbd output {
+        display: block;
+        color: var(--tx-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        margin-top: 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-kbd,
+        .tx-kbd * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-kbd,
+      .tx-kbd[data-motion="off"],
+      [data-motion="off"] .tx-kbd *,
+      .tx-kbd[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Practice</small>
+          <div class="tx-kbd">
+            <button
+              type="button"
+              aria-label="Try Shift + K"
+              aria-keyshortcuts="Shift+K"
+            >
+              <span
+                ><kbd>Shift</kbd><i aria-hidden="true">+</i><kbd>K</kbd></span
+              ></button
+            ><output>Try the shortcut</output>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Chord</small>
+          <div class="tx-kbd">
+            <span><kbd>Shift</kbd><i aria-hidden="true">+</i><kbd>K</kbd></span>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Single key</small>
+          <div class="tx-kbd">
+            <span><kbd>Esc</kbd></span>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-kbd").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.querySelector("button");
+        if (!button) return;
+        let count = 0;
+        button.onclick = () =>
+          (root.querySelector("output").textContent = "Practiced · " + ++count);
+        const keys = button.getAttribute("aria-keyshortcuts").split("+");
+        button.onkeydown = (e) => {
+          const modifiers = {
+            Shift: e.shiftKey,
+            Control: e.ctrlKey,
+            Alt: e.altKey,
+            Meta: e.metaKey,
+          };
+          if (
+            e.key.toLowerCase() === keys.at(-1).toLowerCase() &&
+            Object.entries(modifiers).every(
+              ([key, down]) => keys.slice(0, -1).includes(key) === down,
+            )
+          ) {
+            e.preventDefault();
+            if (!e.repeat) button.click();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>

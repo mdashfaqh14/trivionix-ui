@@ -1,0 +1,78 @@
+{
+  "slug": "typography",
+  "title": "Typography",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "typography",
+    "prose content"
+  ],
+  "summary": "Set field notes in a readable measure with headings, lists, quotations and inline code.",
+  "whyItWorks": [
+    "Spacing follows the text size and lines stop at a comfortable reading width.",
+    "A demo control enlarges all text together. Tab to the control and press Space to compare the two scales.",
+    "Type reflows without size animation, including when reduced motion is enabled."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "prose content",
+      "type scale",
+      "reading width"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "typography react 360 light trivionix / component contract": true,
+      "typography react 360 light obsidian / component contract": true,
+      "typography react 360 light aurora / component contract": true,
+      "typography react 360 dark trivionix / component contract": true,
+      "typography react 360 dark obsidian / component contract": true,
+      "typography react 360 dark aurora / component contract": true,
+      "typography react 768 light trivionix / component contract": true,
+      "typography react 768 light obsidian / component contract": true,
+      "typography react 768 light aurora / component contract": true,
+      "typography react 768 dark trivionix / component contract": true,
+      "typography react 768 dark obsidian / component contract": true,
+      "typography react 768 dark aurora / component contract": true,
+      "typography react 1440 light trivionix / component contract": true,
+      "typography react 1440 light obsidian / component contract": true,
+      "typography react 1440 light aurora / component contract": true,
+      "typography react 1440 dark trivionix / component contract": true,
+      "typography react 1440 dark obsidian / component contract": true,
+      "typography react 1440 dark aurora / component contract": true,
+      "typography html 360 light trivionix / component contract": true,
+      "typography html 360 light obsidian / component contract": true,
+      "typography html 360 light aurora / component contract": true,
+      "typography html 360 dark trivionix / component contract": true,
+      "typography html 360 dark obsidian / component contract": true,
+      "typography html 360 dark aurora / component contract": true,
+      "typography html 768 light trivionix / component contract": true,
+      "typography html 768 light obsidian / component contract": true,
+      "typography html 768 light aurora / component contract": true,
+      "typography html 768 dark trivionix / component contract": true,
+      "typography html 768 dark obsidian / component contract": true,
+      "typography html 768 dark aurora / component contract": true,
+      "typography html 1440 light trivionix / component contract": true,
+      "typography html 1440 light obsidian / component contract": true,
+      "typography html 1440 light aurora / component contract": true,
+      "typography html 1440 dark trivionix / component contract": true,
+      "typography html 1440 dark obsidian / component contract": true,
+      "typography html 1440 dark aurora / component contract": true
+    }
+  }
+}

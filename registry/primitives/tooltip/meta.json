@@ -1,0 +1,78 @@
+{
+  "slug": "tooltip",
+  "title": "Tooltip",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "tooltip",
+    "hint text"
+  ],
+  "summary": "Reveal a scale hint next to a map label without moving the surrounding layout.",
+  "whyItWorks": [
+    "The button refers to the hint by a unique description ID.",
+    "Hover, focus or tap reveals the text. A pointer bridge keeps it open while reading. Escape dismisses it.",
+    "Only the hint fades in. Reduced motion makes the text available immediately."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "hint text",
+      "trigger label",
+      "placement"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "tooltip react 360 light trivionix / component contract": true,
+      "tooltip react 360 light obsidian / component contract": true,
+      "tooltip react 360 light aurora / component contract": true,
+      "tooltip react 360 dark trivionix / component contract": true,
+      "tooltip react 360 dark obsidian / component contract": true,
+      "tooltip react 360 dark aurora / component contract": true,
+      "tooltip react 768 light trivionix / component contract": true,
+      "tooltip react 768 light obsidian / component contract": true,
+      "tooltip react 768 light aurora / component contract": true,
+      "tooltip react 768 dark trivionix / component contract": true,
+      "tooltip react 768 dark obsidian / component contract": true,
+      "tooltip react 768 dark aurora / component contract": true,
+      "tooltip react 1440 light trivionix / component contract": true,
+      "tooltip react 1440 light obsidian / component contract": true,
+      "tooltip react 1440 light aurora / component contract": true,
+      "tooltip react 1440 dark trivionix / component contract": true,
+      "tooltip react 1440 dark obsidian / component contract": true,
+      "tooltip react 1440 dark aurora / component contract": true,
+      "tooltip html 360 light trivionix / component contract": true,
+      "tooltip html 360 light obsidian / component contract": true,
+      "tooltip html 360 light aurora / component contract": true,
+      "tooltip html 360 dark trivionix / component contract": true,
+      "tooltip html 360 dark obsidian / component contract": true,
+      "tooltip html 360 dark aurora / component contract": true,
+      "tooltip html 768 light trivionix / component contract": true,
+      "tooltip html 768 light obsidian / component contract": true,
+      "tooltip html 768 light aurora / component contract": true,
+      "tooltip html 768 dark trivionix / component contract": true,
+      "tooltip html 768 dark obsidian / component contract": true,
+      "tooltip html 768 dark aurora / component contract": true,
+      "tooltip html 1440 light trivionix / component contract": true,
+      "tooltip html 1440 light obsidian / component contract": true,
+      "tooltip html 1440 light aurora / component contract": true,
+      "tooltip html 1440 dark trivionix / component contract": true,
+      "tooltip html 1440 dark obsidian / component contract": true,
+      "tooltip html 1440 dark aurora / component contract": true
+    }
+  }
+}

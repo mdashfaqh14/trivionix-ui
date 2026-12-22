@@ -32,7 +32,7 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
             full &&
             !full.includes(slug) &&
             !(process.env.TX_SHARED_CHANGED === "true"
-              ? width !== 768 && theme === "trivionix"
+              ? width === 1440 && mode === "light" && theme === "trivionix"
               : kind === "react" &&
                 width === 1440 &&
                 mode === "light" &&

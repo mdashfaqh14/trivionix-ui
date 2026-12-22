@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avatar</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-avatar {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-avatar:focus-visible,
+      .tx-avatar :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-avatar button {
+        cursor: pointer;
+      }
+      .tx-avatar button {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 4px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-avatar button > span {
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: 50px;
+        aspect-ratio: 1;
+        background: var(--tx-ink);
+        color: var(--tx-canvas);
+        border: 3px solid var(--tx-canvas);
+        border-radius: 50%;
+        font-weight: 650;
+        overflow: hidden;
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-avatar button > span + span {
+        margin-inline-start: -10px;
+      }
+      .tx-avatar button > span:nth-child(even) {
+        background: var(--tx-surface-2);
+        color: var(--tx-ink);
+      }
+      .tx-avatar button > span:first-child {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+      }
+      .tx-avatar[data-size="sm"] button > span {
+        width: 38px;
+        font-size: 12px;
+      }
+      .tx-avatar .photo {
+        position: absolute;
+        inset: 0;
+        background: center/cover no-repeat;
+      }
+      .tx-avatar button:is(:hover, :focus-visible) > span {
+        transform: translateY(-2px);
+      }
+      .tx-avatar ul {
+        padding: 10px;
+        margin: 8px 0 0;
+        list-style: none;
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+        overflow-wrap: anywhere;
+      }
+      .tx-avatar li {
+        padding: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-avatar,
+        .tx-avatar * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-avatar,
+      .tx-avatar[data-motion="off"],
+      [data-motion="off"] .tx-avatar *,
+      .tx-avatar[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Crew · md</small>
+          <div class="tx-avatar" data-size="md">
+            <button type="button" title="Show crew" aria-expanded="false">
+              <span>AV</span><span>MF</span><span>TP</span><span>+1</span>
+            </button>
+            <ul hidden>
+              <li>Aster Vale</li>
+              <li>Mira Fern</li>
+              <li>Teo Pine</li>
+              <li>Sol Reed</li>
+            </ul>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Single · md</small>
+          <div class="tx-avatar" data-size="md">
+            <button type="button" title="Show profile" aria-expanded="false">
+              <span>AV</span>
+            </button>
+            <ul hidden>
+              <li>Aster Vale</li>
+            </ul>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Crew · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <button type="button" title="Show crew" aria-expanded="false">
+              <span>AV</span><span>MF</span><span>TP</span><span>+1</span>
+            </button>
+            <ul hidden>
+              <li>Aster Vale</li>
+              <li>Mira Fern</li>
+              <li>Teo Pine</li>
+              <li>Sol Reed</li>
+            </ul>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Single · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <button type="button" title="Show profile" aria-expanded="false">
+              <span>AV</span>
+            </button>
+            <ul hidden>
+              <li>Aster Vale</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-avatar").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.querySelector("button"),
+          list = root.querySelector("ul");
+        list.id = "tx-avatar-" + index;
+        button.setAttribute("aria-controls", list.id);
+        function show(open) {
+          button.setAttribute("aria-expanded", String(open));
+          list.hidden = !open;
+        }
+        button.onclick = () => show(list.hidden);
+        button.onkeydown = (e) => {
+          if (e.key === "Escape") show(false);
+        };
+      });
+    </script>
+  </body>
+</html>
