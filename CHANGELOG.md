@@ -46,3 +46,4 @@
 - Add kbd in React and standalone HTML. Teach a shortcut with raised keycaps that respond when practiced.
 - Add tooltip in React and standalone HTML. Reveal a scale hint next to a map label without moving the surrounding layout.
 - Add hover-card in React and standalone HTML. Preview a crew member and follow their field updates without leaving the roster.
+- Add table in React and standalone HTML. Compare field visits with a pinned header and switchable row density.

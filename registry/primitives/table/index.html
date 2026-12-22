@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Table</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-table {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-table:focus-visible,
+      .tx-table :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-table button {
+        cursor: pointer;
+      }
+      .tx-table {
+        width: 28rem;
+        font-size: 14px;
+      }
+      .tx-table button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border: 1px solid var(--tx-line);
+        border-radius: calc(var(--tx-radius) * 0.6);
+        margin-inline-start: auto;
+        margin-bottom: 10px;
+      }
+      .tx-table button::before {
+        content: "";
+        width: 12px;
+        height: 8px;
+        border-block: 2px solid currentColor;
+      }
+      .tx-table button[aria-pressed="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      .tx-table [role="region"] {
+        overflow: auto;
+        max-height: 220px;
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-table table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-table caption {
+        padding: 10px;
+        text-align: start;
+        font-weight: 650;
+      }
+      .tx-table th,
+      .tx-table td {
+        padding: 11px 10px;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--tx-line);
+      }
+      .tx-table th:first-child {
+        text-align: start;
+      }
+      .tx-table thead th {
+        position: sticky;
+        top: 0;
+        color: var(--tx-surface);
+        background: var(--tx-ink);
+        font-weight: 600;
+      }
+      .tx-table tbody th {
+        font-weight: 500;
+      }
+      .tx-table[data-zebra="true"] tbody tr:nth-child(even) {
+        background: var(--tx-surface);
+      }
+      .tx-table [aria-pressed="true"] + div tbody :is(th, td) {
+        padding-block: 5px;
+      }
+      .tx-table tbody tr:hover {
+        background: var(--tx-surface-2);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-table,
+        .tx-table * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-table,
+      .tx-table[data-motion="off"],
+      [data-motion="off"] .tx-table *,
+      .tx-table[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Zebra · regular</small>
+          <div class="tx-table" data-zebra="true">
+            <button type="button" aria-pressed="false">Compact rows</button>
+            <div role="region" aria-label="Field visits" tabindex="0">
+              <table>
+                <caption>
+                  Field visits
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Site</th>
+                    <th scope="col">Visits</th>
+                    <th scope="col">Km</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Black Pine</th>
+                    <td>18</td>
+                    <td>2.1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saddle</th>
+                    <td>16</td>
+                    <td>1.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fern Gully</th>
+                    <td>14</td>
+                    <td>3.2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">East Bay</th>
+                    <td>12</td>
+                    <td>4.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Driftwood</th>
+                    <td>9</td>
+                    <td>1.3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Slate</th>
+                    <td>7</td>
+                    <td>0.8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ledge</th>
+                    <td>6</td>
+                    <td>5.1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Zebra · compact</small>
+          <div class="tx-table" data-zebra="true">
+            <button type="button" aria-pressed="true">Compact rows</button>
+            <div role="region" aria-label="Field visits" tabindex="0">
+              <table>
+                <caption>
+                  Field visits
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Site</th>
+                    <th scope="col">Visits</th>
+                    <th scope="col">Km</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Black Pine</th>
+                    <td>18</td>
+                    <td>2.1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saddle</th>
+                    <td>16</td>
+                    <td>1.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fern Gully</th>
+                    <td>14</td>
+                    <td>3.2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">East Bay</th>
+                    <td>12</td>
+                    <td>4.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Driftwood</th>
+                    <td>9</td>
+                    <td>1.3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Slate</th>
+                    <td>7</td>
+                    <td>0.8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ledge</th>
+                    <td>6</td>
+                    <td>5.1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Plain · regular</small>
+          <div class="tx-table" data-zebra="false">
+            <button type="button" aria-pressed="false">Compact rows</button>
+            <div role="region" aria-label="Field visits" tabindex="0">
+              <table>
+                <caption>
+                  Field visits
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Site</th>
+                    <th scope="col">Visits</th>
+                    <th scope="col">Km</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Black Pine</th>
+                    <td>18</td>
+                    <td>2.1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saddle</th>
+                    <td>16</td>
+                    <td>1.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fern Gully</th>
+                    <td>14</td>
+                    <td>3.2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">East Bay</th>
+                    <td>12</td>
+                    <td>4.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Driftwood</th>
+                    <td>9</td>
+                    <td>1.3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Slate</th>
+                    <td>7</td>
+                    <td>0.8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ledge</th>
+                    <td>6</td>
+                    <td>5.1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Plain · compact</small>
+          <div class="tx-table" data-zebra="false">
+            <button type="button" aria-pressed="true">Compact rows</button>
+            <div role="region" aria-label="Field visits" tabindex="0">
+              <table>
+                <caption>
+                  Field visits
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Site</th>
+                    <th scope="col">Visits</th>
+                    <th scope="col">Km</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Black Pine</th>
+                    <td>18</td>
+                    <td>2.1</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Saddle</th>
+                    <td>16</td>
+                    <td>1.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Fern Gully</th>
+                    <td>14</td>
+                    <td>3.2</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">East Bay</th>
+                    <td>12</td>
+                    <td>4.6</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Driftwood</th>
+                    <td>9</td>
+                    <td>1.3</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Slate</th>
+                    <td>7</td>
+                    <td>0.8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ledge</th>
+                    <td>6</td>
+                    <td>5.1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-table").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.querySelector("button");
+        button.onclick = () =>
+          button.setAttribute(
+            "aria-pressed",
+            String(button.getAttribute("aria-pressed") !== "true"),
+          );
+      });
+    </script>
+  </body>
+</html>
