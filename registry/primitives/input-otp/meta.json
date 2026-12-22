@@ -1,0 +1,78 @@
+{
+  "slug": "input-otp",
+  "title": "Input Otp",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "input",
+    "otp",
+    "length"
+  ],
+  "summary": "Enter a six-digit access code one digit at a time or paste the entire code.",
+  "whyItWorks": [
+    "The code is split across named numeric inputs with one visible digit per slot.",
+    "Typing advances focus. Left and Right revisit a digit, and Backspace clears the previous slot when empty.",
+    "The active outline remains visible without motion and the error message explains how to retry."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "length",
+      "initial digits",
+      "validation message"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "input-otp react 360 light trivionix / component contract": true,
+      "input-otp react 360 light obsidian / component contract": true,
+      "input-otp react 360 light aurora / component contract": true,
+      "input-otp react 360 dark trivionix / component contract": true,
+      "input-otp react 360 dark obsidian / component contract": true,
+      "input-otp react 360 dark aurora / component contract": true,
+      "input-otp react 768 light trivionix / component contract": true,
+      "input-otp react 768 light obsidian / component contract": true,
+      "input-otp react 768 light aurora / component contract": true,
+      "input-otp react 768 dark trivionix / component contract": true,
+      "input-otp react 768 dark obsidian / component contract": true,
+      "input-otp react 768 dark aurora / component contract": true,
+      "input-otp react 1440 light trivionix / component contract": true,
+      "input-otp react 1440 light obsidian / component contract": true,
+      "input-otp react 1440 light aurora / component contract": true,
+      "input-otp react 1440 dark trivionix / component contract": true,
+      "input-otp react 1440 dark obsidian / component contract": true,
+      "input-otp react 1440 dark aurora / component contract": true,
+      "input-otp html 360 light trivionix / component contract": true,
+      "input-otp html 360 light obsidian / component contract": true,
+      "input-otp html 360 light aurora / component contract": true,
+      "input-otp html 360 dark trivionix / component contract": true,
+      "input-otp html 360 dark obsidian / component contract": true,
+      "input-otp html 360 dark aurora / component contract": true,
+      "input-otp html 768 light trivionix / component contract": true,
+      "input-otp html 768 light obsidian / component contract": true,
+      "input-otp html 768 light aurora / component contract": true,
+      "input-otp html 768 dark trivionix / component contract": true,
+      "input-otp html 768 dark obsidian / component contract": true,
+      "input-otp html 768 dark aurora / component contract": true,
+      "input-otp html 1440 light trivionix / component contract": true,
+      "input-otp html 1440 light obsidian / component contract": true,
+      "input-otp html 1440 light aurora / component contract": true,
+      "input-otp html 1440 dark trivionix / component contract": true,
+      "input-otp html 1440 dark obsidian / component contract": true,
+      "input-otp html 1440 dark aurora / component contract": true
+    }
+  }
+}

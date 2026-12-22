@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Input Otp</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-input-otp {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-input-otp:focus-visible,
+      .tx-input-otp :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-input-otp button {
+        cursor: pointer;
+      }
+      .tx-input-otp {
+        width: 19rem;
+      }
+      .tx-input-otp > div {
+        display: flex;
+        gap: 6px;
+      }
+      .tx-input-otp input {
+        min-width: 0;
+        flex: 1;
+        width: 0;
+        text-align: center;
+        height: 48px;
+        font: 600 18px var(--tx-font-mono);
+        font-variant-numeric: tabular-nums;
+        border: 1px solid var(--tx-muted);
+        border-radius: calc(var(--tx-radius) * 0.6);
+        background: var(--tx-surface);
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-input-otp input:focus {
+        border-color: var(--tx-accent);
+        transform: translateY(-2px);
+      }
+      .tx-input-otp input:disabled {
+        background: var(--tx-surface-2);
+        color: var(--tx-muted);
+      }
+      .tx-input-otp input[aria-invalid="true"] {
+        border-bottom: 3px solid var(--tx-accent);
+      }
+      .tx-input-otp small:not(:empty) {
+        display: block;
+        padding-top: 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-input-otp,
+        .tx-input-otp * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-input-otp,
+      .tx-input-otp[data-motion="off"],
+      [data-motion="off"] .tx-input-otp *,
+      .tx-input-otp[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Enter code</small>
+          <div class="tx-input-otp" role="group" aria-label="Access code">
+            <div>
+              <input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 1 of 6"
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 2 of 6"
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 3 of 6"
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 4 of 6"
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 5 of 6"
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 6 of 6"
+                value=""
+              />
+            </div>
+            <small></small>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Invalid</small>
+          <div class="tx-input-otp" role="group" aria-label="Access code">
+            <div>
+              <input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 1 of 6"
+                aria-invalid="true"
+                value="1"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 2 of 6"
+                aria-invalid="true"
+                value="0"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 3 of 6"
+                aria-invalid="true"
+                value="5"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 4 of 6"
+                aria-invalid="true"
+                value="3"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 5 of 6"
+                aria-invalid="true"
+                value="9"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 6 of 6"
+                aria-invalid="true"
+                value="2"
+              />
+            </div>
+            <small>Code expired. Request a new one.</small>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Read only</small>
+          <div class="tx-input-otp" role="group" aria-label="Access code">
+            <div>
+              <input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 1 of 6"
+                readonly
+                value="4"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 2 of 6"
+                readonly
+                value="1"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 3 of 6"
+                readonly
+                value="6"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 4 of 6"
+                readonly
+                value="8"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 5 of 6"
+                readonly
+                value="3"
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 6 of 6"
+                readonly
+                value="7"
+              />
+            </div>
+            <small></small>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Disabled</small>
+          <div class="tx-input-otp" role="group" aria-label="Access code">
+            <div>
+              <input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 1 of 6"
+                disabled
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 2 of 6"
+                disabled
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 3 of 6"
+                disabled
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 4 of 6"
+                disabled
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 5 of 6"
+                disabled
+                value=""
+              /><input
+                inputmode="numeric"
+                type="text"
+                aria-label="Digit 6 of 6"
+                disabled
+                value=""
+              />
+            </div>
+            <small></small>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-input-otp").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const fields = [...root.querySelectorAll("input")],
+          hint = root.querySelector("small");
+        hint.id = "tx-input-otp-" + index;
+        function enter(i, text) {
+          if (fields[i].readOnly) return;
+          const digits = text.replace(/\D/g, "").slice(0, fields.length - i);
+          if (!digits) fields[i].value = "";
+          Array.from(digits).forEach((d, j) => (fields[i + j].value = d));
+          const field = fields[Math.min(i + digits.length, fields.length - 1)];
+          field.focus();
+          field.select();
+        }
+        fields.forEach((field, i) => {
+          field.autocomplete = i ? "off" : "one-time-code";
+          if (hint.textContent.trim())
+            field.setAttribute("aria-describedby", hint.id);
+          field.onfocus = field.onclick = () => field.select();
+          field.oninput = () => enter(i, field.value);
+          field.onpaste = (e) => {
+            e.preventDefault();
+            enter(i, e.clipboardData.getData("text"));
+          };
+          field.onkeydown = (e) => {
+            if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+              e.preventDefault();
+              fields[i + (e.key === "ArrowLeft" ? -1 : 1)]?.focus();
+            } else if (e.key === "Backspace" && !field.readOnly) {
+              e.preventDefault();
+              enter(!field.value && i ? i - 1 : i, "");
+            }
+          };
+        });
+      });
+    </script>
+  </body>
+</html>
