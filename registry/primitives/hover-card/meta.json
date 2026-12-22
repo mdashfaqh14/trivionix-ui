@@ -1,0 +1,79 @@
+{
+  "slug": "hover-card",
+  "title": "Hover Card",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "hover",
+    "card",
+    "member name"
+  ],
+  "summary": "Preview a crew member and follow their field updates without leaving the roster.",
+  "whyItWorks": [
+    "A dotted name opens a profile on hover, focus or touch.",
+    "Tab reaches the follow action. Escape dismisses the details and returns focus to the name.",
+    "The details enter with a short translation. Reduced motion reveals them in place."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "member name",
+      "profile copy",
+      "initial visibility"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "hover-card react 360 light trivionix / component contract": true,
+      "hover-card react 360 light obsidian / component contract": true,
+      "hover-card react 360 light aurora / component contract": true,
+      "hover-card react 360 dark trivionix / component contract": true,
+      "hover-card react 360 dark obsidian / component contract": true,
+      "hover-card react 360 dark aurora / component contract": true,
+      "hover-card react 768 light trivionix / component contract": true,
+      "hover-card react 768 light obsidian / component contract": true,
+      "hover-card react 768 light aurora / component contract": true,
+      "hover-card react 768 dark trivionix / component contract": true,
+      "hover-card react 768 dark obsidian / component contract": true,
+      "hover-card react 768 dark aurora / component contract": true,
+      "hover-card react 1440 light trivionix / component contract": true,
+      "hover-card react 1440 light obsidian / component contract": true,
+      "hover-card react 1440 light aurora / component contract": true,
+      "hover-card react 1440 dark trivionix / component contract": true,
+      "hover-card react 1440 dark obsidian / component contract": true,
+      "hover-card react 1440 dark aurora / component contract": true,
+      "hover-card html 360 light trivionix / component contract": true,
+      "hover-card html 360 light obsidian / component contract": true,
+      "hover-card html 360 light aurora / component contract": true,
+      "hover-card html 360 dark trivionix / component contract": true,
+      "hover-card html 360 dark obsidian / component contract": true,
+      "hover-card html 360 dark aurora / component contract": true,
+      "hover-card html 768 light trivionix / component contract": true,
+      "hover-card html 768 light obsidian / component contract": true,
+      "hover-card html 768 light aurora / component contract": true,
+      "hover-card html 768 dark trivionix / component contract": true,
+      "hover-card html 768 dark obsidian / component contract": true,
+      "hover-card html 768 dark aurora / component contract": true,
+      "hover-card html 1440 light trivionix / component contract": true,
+      "hover-card html 1440 light obsidian / component contract": true,
+      "hover-card html 1440 light aurora / component contract": true,
+      "hover-card html 1440 dark trivionix / component contract": true,
+      "hover-card html 1440 dark obsidian / component contract": true,
+      "hover-card html 1440 dark aurora / component contract": true
+    }
+  }
+}

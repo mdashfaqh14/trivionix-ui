@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hover Card</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-hover-card {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-hover-card:focus-visible,
+      .tx-hover-card :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-hover-card button {
+        cursor: pointer;
+      }
+      .tx-hover-card {
+        width: 18rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      .tx-hover-card > button {
+        display: inline-block;
+        text-decoration: underline dotted;
+        text-underline-offset: 5px;
+        font-weight: 650;
+        padding: 10px;
+      }
+      .tx-hover-card [role="region"] {
+        text-align: start;
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+        background: var(--tx-surface);
+        padding: 16px;
+        animation: tx-profile-in var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-hover-card p {
+        margin: 6px 0 14px;
+        color: var(--tx-muted);
+        font-size: 14px;
+      }
+      .tx-hover-card [aria-pressed] {
+        padding: 9px 12px;
+        border: 1px solid var(--tx-muted);
+        border-radius: calc(var(--tx-radius) * 0.7);
+      }
+      .tx-hover-card [aria-pressed="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      @keyframes tx-profile-in {
+        from {
+          opacity: 0;
+          transform: translateY(-3px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-hover-card,
+        .tx-hover-card * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-hover-card,
+      .tx-hover-card[data-motion="off"],
+      [data-motion="off"] .tx-hover-card *,
+      .tx-hover-card[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Closed</small>
+          <div class="tx-hover-card">
+            <button type="button" aria-expanded="false">Mira Fern</button>
+            <div role="region" aria-label="Crew details" hidden>
+              <strong>Survey lead</strong>
+              <p>Maps seasonal crossings on the north ridge.</p>
+              <button type="button" aria-pressed="false">Follow updates</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Open</small>
+          <div class="tx-hover-card">
+            <button type="button" aria-expanded="true">Mira Fern</button>
+            <div role="region" aria-label="Crew details">
+              <strong>Survey lead</strong>
+              <p>Maps seasonal crossings on the north ridge.</p>
+              <button type="button" aria-pressed="false">Follow updates</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-hover-card").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const trigger = root.firstElementChild,
+          panel = trigger.nextElementSibling,
+          follow = panel.querySelector("button");
+        panel.id = "tx-hover-card-" + index;
+        trigger.setAttribute("aria-controls", panel.id);
+        function show(open) {
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        }
+        trigger.onmouseenter =
+          trigger.onfocus =
+          trigger.onclick =
+            () => show(true);
+        root.onmouseleave = () => {
+          if (!root.matches(":focus-within")) show(false);
+        };
+        root.onfocusout = (e) => {
+          if (root.contains(e.relatedTarget)) return;
+          // A pointer moves focus on press. Wait for the click before collapsing
+          // this card so the next target doesn't move out from under the pointer.
+          if (
+            e.relatedTarget instanceof Element &&
+            e.relatedTarget.matches(":active")
+          ) {
+            document.addEventListener("click", () => show(false), {
+              once: true,
+            });
+          } else show(false);
+        };
+        root.onkeydown = (e) => {
+          if (e.key === "Escape") {
+            trigger.focus();
+            show(false);
+          }
+        };
+        follow.onclick = () =>
+          follow.setAttribute(
+            "aria-pressed",
+            String(follow.getAttribute("aria-pressed") !== "true"),
+          );
+      });
+    </script>
+  </body>
+</html>
