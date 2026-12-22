@@ -1,0 +1,113 @@
+"use client";
+import { type CSSProperties, useState, useRef, useId, useEffect } from "react";
+import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
+import Calendar from "../calendar/component";
+export type DatePickerProps = {
+  /** Wait for two endpoints before committing. */
+  range?: boolean;
+  /** Empty trigger label. */
+  label?: string;
+  /** Initial calendar date in YYYY-MM-DD format. */
+  start?: string;
+  /** Initial committed ISO dates. */
+  defaultValue?: string[];
+  /** Disable the trigger. */
+  disabled?: boolean;
+  /** Receive complete selections. */
+  onValueChange?: (dates: string[]) => void;
+  /** Additional root classes. */
+  className?: string;
+  /** Root style and token overrides. */
+  style?: CSSProperties;
+};
+export function DatePicker({
+  range = false,
+  label = range ? "Choose range" : "Choose date",
+  start = "2027-06-12",
+  defaultValue = [],
+  disabled = false,
+  onValueChange = () => {},
+  className = "",
+  style = {},
+}: DatePickerProps) {
+  const reduced = useReducedMotion();
+  const [dates, setDates] = useState(defaultValue),
+    [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null),
+    container = useRef<HTMLDivElement>(null),
+    id = useId();
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+  function select(next: string[]) {
+    if (range && next.length !== 2) return;
+    setDates(next);
+    onValueChange(next);
+    close();
+  }
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: PointerEvent) {
+      if (e.target instanceof Node && !container.current?.contains(e.target))
+        setOpen(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  return (
+    <>
+      <style>{`.tx-date-picker{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
+ .tx-date-picker:focus-visible,.tx-date-picker :focus-visible{outline:2px solid var(--tx-ink);outline-offset:3px}
+ .tx-date-picker button{cursor:pointer}
+ .tx-date-picker{width:20rem}
+.tx-date-picker>button{padding:12px 10px;text-align:start;background:var(--tx-surface);border-radius:var(--tx-radius);border:1px solid var(--tx-muted);width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tx-date-picker>button::after{content:"⌄";float:right}
+.tx-date-picker>button:disabled{cursor:not-allowed;color:var(--tx-muted)}
+.tx-date-picker>button[aria-expanded=true]{border-color:var(--tx-accent)}
+.tx-date-picker>[role=dialog]{margin-top:8px;border-radius:var(--tx-radius);box-shadow:0 6px 18px var(--tx-glow)}
+ @media(prefers-reduced-motion:reduce){.tx-date-picker,.tx-date-picker *{transition:none!important;animation:none!important}}
+ [data-motion=off] .tx-date-picker,.tx-date-picker[data-motion=off],[data-motion=off] .tx-date-picker *,.tx-date-picker[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
+      <div
+        className={"tx-date-picker " + className}
+        style={style}
+        data-motion={reduced ? "off" : undefined}
+        ref={container}
+        onKeyDown={(e) => {
+          if (open && e.key === "Escape") {
+            e.preventDefault();
+            close();
+          }
+        }}
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+            setOpen(false);
+        }}
+      >
+        <button
+          type="button"
+          ref={trigger}
+          disabled={disabled}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+        >
+          {dates.length ? dates.join(" – ") : label}
+        </button>
+        <div hidden={!open} role="dialog" aria-label="Choose dates" id={id}>
+          {open && (
+            <Calendar
+              autoFocus
+              range={range}
+              defaultValue={dates}
+              start={start}
+              onValueChange={select}
+            />
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+export default DatePicker;

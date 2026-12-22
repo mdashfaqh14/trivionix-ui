@@ -22,18 +22,23 @@ const items = entries.map(({ slug, file, meta }) => {
     ({ name }) =>
       name === "tx-tokens" || source.includes("registry/lib/" + name),
   );
+  // Preserve the picker’s ../calendar/component import after installation.
+  const nested = slug === "date-picker" || slug === "calendar";
+  const dependencies = required.map(({ name }) => url(name));
+  if (slug === "date-picker") dependencies.push(url("calendar"));
   return {
     name: slug,
     type: "registry:component",
     title: meta.title,
     description: meta.summary ?? meta.description,
     dependencies: meta.dependencies ?? [],
-    registryDependencies: required.map(({ name }) => url(name)),
+    registryDependencies: dependencies,
     files: [
       {
         path: file,
         type: "registry:component",
-        target: "components/trivionix/" + slug + ".tsx",
+        target:
+          "components/trivionix/" + slug + (nested ? "/component.tsx" : ".tsx"),
       },
     ],
   };

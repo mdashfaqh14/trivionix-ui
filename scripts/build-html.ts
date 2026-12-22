@@ -45,7 +45,29 @@ for (const node of parse(readFileSync("registry/lib/tx-tokens.css", "utf8"))
 write("app/site/decorations.json", rules);
 const marker = "<!-- tx:tokens -->";
 for (const file of globSync("registry/**/index.html")) {
-  const html = readFileSync(file, "utf8");
+  let html = readFileSync(file, "utf8");
+  // Inline the same calendar in both full and single-preset exports.
+  if (html.includes("<!-- tx:calendar-style -->")) {
+    const calendar = readFileSync(
+      "registry/primitives/calendar/index.html",
+      "utf8",
+    );
+    const style = calendar.match(/<style data-calendar>[\s\S]*?<\/style>/)?.[0];
+    const script = calendar
+      .split("/* calendar:start */")[1]
+      ?.split("/* calendar:end */")[0];
+    if (
+      !style ||
+      !script ||
+      !calendar.includes("/* calendar:end */") ||
+      !html.includes("/* tx:calendar */")
+    ) {
+      throw Error("Missing reusable calendar styles or script");
+    }
+    html = html
+      .replace("<!-- tx:calendar-style -->", () => style)
+      .replace("/* tx:calendar */", () => script);
+  }
   if (
     html.split(marker).length !== 2 ||
     /--tx-[\w-]+\s*:|tx-tokens\.css/i.test(html)
