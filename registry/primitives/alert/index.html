@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alert</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-alert {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-alert:focus-visible,
+      .tx-alert :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-alert button {
+        cursor: pointer;
+      }
+      .tx-alert button {
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 7px 10px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface-2);
+        font-size: 14px;
+      }
+      .tx-alert button.primary {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+      }
+      .tx-alert button:disabled {
+        cursor: default;
+        color: var(--tx-muted);
+      }
+      .tx-alert {
+        width: 100%;
+        padding: 14px;
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+      }
+      .tx-alert [data-tone] {
+        border-left: 3px solid var(--tx-accent);
+        padding-left: 12px;
+        margin-bottom: 12px;
+      }
+      .tx-alert [data-tone="Warning"] {
+        border-left-style: dashed;
+      }
+      .tx-alert [data-tone="Error"] {
+        border-left: 6px double var(--tx-ink);
+      }
+      .tx-alert [data-tone="Success"] strong:before {
+        content: "✓ ";
+      }
+      .tx-alert strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .tx-alert button {
+        display: block;
+        margin-left: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-alert,
+        .tx-alert * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-alert,
+      .tx-alert[data-motion="off"],
+      [data-motion="off"] .tx-alert *,
+      .tx-alert[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Note</small>
+          <div class="tx-alert">
+            <div role="status" data-tone="Note">
+              <strong>Note</strong
+              ><span>Draft stored locally. Connect to sync.</span>
+            </div>
+            <button type="button">Dismiss</button>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Success</small>
+          <div class="tx-alert">
+            <div role="status" data-tone="Success">
+              <strong>Success</strong
+              ><span>Route synced. Your team can view it.</span>
+            </div>
+            <button type="button">Dismiss</button>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Warning</small>
+          <div class="tx-alert">
+            <div role="status" data-tone="Warning">
+              <strong>Warning</strong
+              ><span>Low storage. Remove old exports.</span>
+            </div>
+            <button type="button">Dismiss</button>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Error</small>
+          <div class="tx-alert">
+            <div role="alert" data-tone="Error">
+              <strong>Error</strong
+              ><span>Sync failed. Check your connection.</span>
+            </div>
+            <button type="button">Dismiss</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-alert").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const b = root.querySelector("button"),
+          notice = root.firstElementChild;
+        b.onclick = () => {
+          notice.hidden = !notice.hidden;
+          b.textContent = notice.hidden ? "Restore notice" : "Dismiss";
+        };
+      });
+    </script>
+  </body>
+</html>

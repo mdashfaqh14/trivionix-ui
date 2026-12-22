@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code Block</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-code-block {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-code-block:focus-visible,
+      .tx-code-block :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-code-block button {
+        cursor: pointer;
+      }
+      .tx-code-block {
+        width: 100%;
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+        padding: 10px;
+        font: 13px/1.7 var(--tx-font-mono);
+      }
+      .tx-code-block [role="tablist"] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tx-code-block button {
+        padding: 4px;
+      }
+      .tx-code-block [aria-selected="true"] {
+        box-shadow: inset 0 -2px var(--tx-accent);
+      }
+      .tx-code-block .copy {
+        display: block;
+        margin: 10px 0 10px auto;
+        background: var(--tx-surface-2);
+        padding-inline: 10px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-code-block pre {
+        margin: 0;
+        overflow: auto;
+      }
+      .tx-code-block code {
+        font: inherit;
+        display: block;
+        padding-inline: 8px;
+        min-width: max-content;
+      }
+      .tx-code-block [data-mark="true"] {
+        background: var(--tx-surface-2);
+        box-shadow: inset 3px 0 var(--tx-accent);
+      }
+      .tx-code-block .comment {
+        color: var(--tx-muted);
+      }
+      .tx-code-block .keyword {
+        font-weight: bold;
+        color: color-mix(in srgb, var(--tx-ink) 84%, var(--tx-accent));
+      }
+      .tx-code-block .literal {
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-code-block,
+        .tx-code-block * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-code-block,
+      .tx-code-block[data-motion="off"],
+      [data-motion="off"] .tx-code-block *,
+      .tx-code-block[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>TypeScript</small>
+          <div class="tx-code-block" data-start="0">
+            <div role="tablist" aria-label="Files"></div>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre role="tabpanel" tabindex="0"></pre>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>JavaScript</small>
+          <div class="tx-code-block" data-start="1">
+            <div role="tablist" aria-label="Files"></div>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre role="tabpanel" tabindex="0"></pre>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>CSS</small>
+          <div class="tx-code-block" data-start="2">
+            <div role="tablist" aria-label="Files"></div>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre role="tabpanel" tabindex="0"></pre>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>HTML</small>
+          <div class="tx-code-block" data-start="3">
+            <div role="tablist" aria-label="Files"></div>
+            <button type="button" class="copy" aria-live="polite">Copy</button>
+            <pre role="tabpanel" tabindex="0"></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-code-block").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const pattern =
+          /(\/\/.*|\/\*.*?\*\/|<!--.*?-->|"[^"]*"|'[^']*'|\b(?:type|const|let|var|return|export|function|import|from|number|string|boolean|class|interface)\b|<\/?[\w-]+|[\w-]+(?=\s*:)|\b\d+(?:\.\d+)?\w*)/g;
+        function tone(part) {
+          return /^(?:\/\/|\/\*|<!--)/.test(part)
+            ? "comment"
+            : /^[\d'"]/.test(part)
+              ? "literal"
+              : "keyword";
+        }
+        const files = [
+            {
+              name: "map.ts",
+              code: "type Point = number;\nconst east: Point = 12;",
+              highlight: [2],
+            },
+            {
+              name: "map.js",
+              code: "// Kilometres\nconst east = 12;",
+              highlight: [2],
+            },
+            {
+              name: "map.css",
+              code: ".east {\n  margin: 12px;\n}",
+              highlight: [2],
+            },
+            {
+              name: "map.html",
+              code: "\u003cdiv>\n  \u003cb>East\u003c/b>\n\u003c/div>",
+              highlight: [2],
+            },
+          ],
+          id = "source-" + index + "-",
+          panel = root.querySelector("pre"),
+          copy = root.querySelector(".copy");
+        panel.id = id;
+        const tabs = files.map(({ name }, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = name;
+          b.id = id + i;
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-controls", id);
+          root.firstElementChild.append(b);
+          b.onclick = () => select(i);
+          b.onkeydown = (e) => {
+            const next = {
+              ArrowRight: (i + 1) % files.length,
+              ArrowLeft: (i + files.length - 1) % files.length,
+              Home: 0,
+              End: files.length - 1,
+            }[e.key];
+            if (next !== undefined) {
+              e.preventDefault();
+              tabs[next].focus();
+              select(next);
+            }
+          };
+          return b;
+        });
+        function select(i) {
+          tabs.forEach((t, j) => {
+            t.tabIndex = j === i ? 0 : -1;
+            t.setAttribute("aria-selected", j === i);
+          });
+          panel.setAttribute("aria-labelledby", id + i);
+          panel.replaceChildren();
+          const file = files[i];
+          file.code.split("\n").forEach((line, n) => {
+            const code = document.createElement("code");
+            code.dataset.mark = file.highlight.includes(n + 1);
+            line.split(pattern).forEach((part, j) => {
+              if (j % 2) {
+                const span = document.createElement("span");
+                span.className = tone(part);
+                span.textContent = part;
+                code.append(span);
+              } else code.append(part);
+            });
+            code.append("\n");
+            panel.append(code);
+          });
+          copy.textContent = "Copy";
+          copy.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(file.code);
+              copy.textContent = "Copied";
+            } catch {
+              copy.textContent = "Copy failed";
+            }
+          };
+        }
+        select(Number(root.dataset.start));
+      });
+    </script>
+  </body>
+</html>

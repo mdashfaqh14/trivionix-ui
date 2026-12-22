@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data Table</title>
+    <!-- tx:tokens -->
+    <!-- tx:table-style -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-data-table {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-data-table:focus-visible,
+      .tx-data-table :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-data-table button {
+        cursor: pointer;
+      }
+      .tx-data-table {
+        width: 100%;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tx-data-table > label:first-child {
+        display: grid;
+        gap: 4px;
+      }
+      .tx-data-table input[type="search"] {
+        border: 1px solid var(--tx-muted);
+        border-radius: var(--tx-radius);
+        padding: 7px;
+        min-width: 0;
+        width: 100%;
+      }
+      .tx-data-table input {
+        accent-color: var(--tx-accent);
+      }
+      .tx-data-table footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-data-table footer button {
+        padding: 6px;
+        background: var(--tx-surface-2);
+        border-radius: var(--tx-radius);
+      }
+      .tx-data-table button:disabled {
+        color: var(--tx-muted);
+        cursor: default;
+      }
+      .tx-data-table thead button {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-data-table,
+        .tx-data-table * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-data-table,
+      .tx-data-table[data-motion="off"],
+      [data-motion="off"] .tx-data-table *,
+      .tx-data-table[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Paged records</small>
+          <div class="tx-data-table" data-empty="false">
+            <label>Filter sites<input type="search" /></label
+            ><label><input type="checkbox" checked /> Show km</label>
+            <div class="tx-table" data-zebra="true">
+              <button type="button" aria-pressed="false">Compact rows</button>
+              <div role="region" aria-label="Field visits" tabindex="0">
+                <table>
+                  <caption>
+                    Field visits
+                  </caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <footer>
+              <button type="button">Back</button><output></output
+              ><button type="button">Next</button>
+            </footer>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Empty</small>
+          <div class="tx-data-table" data-empty="true">
+            <label>Filter sites<input type="search" /></label
+            ><label><input type="checkbox" checked /> Show km</label>
+            <div class="tx-table" data-zebra="true">
+              <button type="button" aria-pressed="false">Compact rows</button>
+              <div role="region" aria-label="Field visits" tabindex="0">
+                <table>
+                  <caption>
+                    Field visits
+                  </caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <footer>
+              <button type="button">Back</button><output></output
+              ><button type="button">Next</button>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-data-table").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const names = ["Site", "Visits", "Km"];
+        const rows =
+          root.dataset.empty === "true"
+            ? []
+            : [
+                ["Saddle", 16, 2],
+                ["Bay", 8, 5],
+                ["Ledge", 12, 4],
+                ["Pine", 24, 3],
+              ];
+        const [filter, km] = root.querySelectorAll("input"),
+          [back, next] = root.querySelectorAll("footer button"),
+          selected = new Set();
+        let page = 0,
+          col = -1,
+          desc = false;
+        function render() {
+          const list = rows.filter((row) =>
+            row[0].toLowerCase().includes(filter.value.toLowerCase()),
+          );
+          if (col >= 0)
+            list.sort(
+              (a, b) =>
+                String(a[col]).localeCompare(String(b[col]), "en", {
+                  numeric: true,
+                }) * (desc ? -1 : 1),
+            );
+          const head = root.querySelector("thead"),
+            body = root.querySelector("tbody");
+          head.replaceChildren();
+          body.replaceChildren();
+          const tr = head.insertRow();
+          names.slice(0, km.checked ? 3 : 2).forEach((name, i) => {
+            const th = document.createElement("th"),
+              b = document.createElement("button");
+            th.scope = "col";
+            b.type = "button";
+            b.textContent = name;
+            if (i === col) {
+              th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+              b.textContent += desc ? " ↓" : " ↑";
+            }
+            b.onclick = () => {
+              desc = i === col && !desc;
+              col = i;
+              page = 0;
+              render();
+              head.querySelectorAll("button")[i].focus();
+            };
+            th.append(b);
+            tr.append(th);
+          });
+          for (const [site, count, distance] of list.slice(
+            page * 2,
+            page * 2 + 2,
+          )) {
+            const row = body.insertRow(),
+              heading = document.createElement("th"),
+              label = document.createElement("label"),
+              box = document.createElement("input");
+            box.type = "checkbox";
+            box.checked = selected.has(site);
+            box.onchange = () => {
+              box.checked ? selected.add(site) : selected.delete(site);
+              status();
+            };
+            label.append(box, " " + site);
+            heading.scope = "row";
+            heading.append(label);
+            row.append(heading);
+            row.insertCell().textContent = count;
+            if (km.checked) row.insertCell().textContent = distance;
+          }
+          function status() {
+            root.querySelector("output").textContent =
+              (list.length
+                ? page + 1 + " / " + Math.ceil(list.length / 2)
+                : "No sites") +
+              " · " +
+              selected.size +
+              " selected";
+          }
+          status();
+          back.disabled = !page;
+          next.disabled = (page + 1) * 2 >= list.length;
+        }
+        back.onclick = () => {
+          page--;
+          render();
+        };
+        next.onclick = () => {
+          page++;
+          render();
+        };
+        filter.oninput = () => {
+          page = 0;
+          render();
+        };
+        km.onchange = () => {
+          if (col === 2) col = -1;
+          render();
+        };
+        render();
+      });
+    </script>
+    <!-- tx:table-script -->
+  </body>
+</html>

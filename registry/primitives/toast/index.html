@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Toast</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-toast {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-toast:focus-visible,
+      .tx-toast :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-toast button {
+        cursor: pointer;
+      }
+      .tx-toast button {
+        font-weight: 600;
+        line-height: 1.4;
+        padding: 7px 10px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface-2);
+        font-size: 14px;
+      }
+      .tx-toast button.primary {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+      }
+      .tx-toast button:disabled {
+        cursor: default;
+        color: var(--tx-muted);
+      }
+      .tx-toast {
+        width: 100%;
+      }
+      .tx-toast ol {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+      .tx-toast li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        touch-action: pan-y;
+        user-select: none;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        padding: 10px;
+      }
+      .tx-toast li span {
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+      .tx-toast li button:last-child {
+        font-size: 20px;
+        padding: 3px 10px;
+      }
+      .tx-toast [role="status"] {
+        font-size: 14px;
+        min-height: 24px;
+        margin-top: 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-toast,
+        .tx-toast * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-toast,
+      .tx-toast[data-motion="off"],
+      [data-motion="off"] .tx-toast *,
+      .tx-toast[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Stack</small>
+          <div class="tx-toast">
+            <button type="button" class="primary">Archive route</button>
+            <ol aria-label="Notifications">
+              <li>
+                <span>Lake loop archived</span
+                ><button type="button">Undo</button
+                ><button type="button" aria-label="Dismiss Lake loop">×</button>
+              </li>
+              <li>
+                <span>Cliff path archived</span
+                ><button type="button">Undo</button
+                ><button type="button" aria-label="Dismiss Cliff path">
+                  ×
+                </button>
+              </li>
+            </ol>
+            <div role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Empty</small>
+          <div class="tx-toast">
+            <button type="button" class="primary">Archive route</button>
+            <ol aria-label="Notifications"></ol>
+            <div role="status" aria-atomic="true"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-toast").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const trigger = root.firstElementChild,
+          list = root.querySelector("ol"),
+          status = root.querySelector("[role=status]");
+        let serial = list.children.length + 1;
+        function bind(li, name) {
+          const [undo, dismiss] = li.querySelectorAll("button");
+          let x;
+          function remove(restore) {
+            const next = li.nextElementSibling || li.previousElementSibling;
+            li.remove();
+            (next?.querySelector("button") || trigger).focus();
+            status.textContent = name + (restore ? " restored" : " dismissed");
+            if (restore)
+              root.dispatchEvent(
+                new CustomEvent("tx-undo", { detail: name, bubbles: true }),
+              );
+          }
+          undo.onclick = () => remove(true);
+          dismiss.onclick = () => remove(false);
+          li.onpointerdown = (e) => {
+            if (!e.isPrimary || e.button !== 0 || e.target.closest("button"))
+              return;
+            li.setPointerCapture(e.pointerId);
+            x = e.clientX;
+          };
+          li.onpointerup = (e) => {
+            if (
+              li.hasPointerCapture(e.pointerId) &&
+              Math.abs(e.clientX - x) >= 64
+            )
+              remove(false);
+          };
+        }
+        list
+          .querySelectorAll("li")
+          .forEach((li) =>
+            bind(li, li.firstElementChild.textContent.slice(0, -9)),
+          );
+        trigger.onclick = () => {
+          const name = "Route " + serial++,
+            li = document.createElement("li"),
+            label = document.createElement("span"),
+            undo = document.createElement("button"),
+            dismiss = document.createElement("button");
+          undo.type = dismiss.type = "button";
+          undo.textContent = "Undo";
+          dismiss.textContent = "×";
+          dismiss.setAttribute("aria-label", "Dismiss " + name);
+          label.textContent = status.textContent = name + " archived";
+          li.append(label, undo, dismiss);
+          list.append(li);
+          bind(li, name);
+        };
+      });
+    </script>
+  </body>
+</html>

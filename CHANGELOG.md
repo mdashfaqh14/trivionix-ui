@@ -51,3 +51,14 @@
 - Add separator in React and standalone HTML. Divide a pair of labels along either axis with a single hairline.
 - Add typography in React and standalone HTML. Set field notes in a readable measure with headings, lists, quotations and inline code.
 - Add empty in React and standalone HTML. Start a blank field notebook with one clear action and an inline result.
+- Make avatars static by default, label portraits and groups, and fall back to initials when lazy photos fail.
+- Add data-table in React and standalone HTML. Review field visits and carry selections across pages.
+- Add code-block in React and standalone HTML. Explore small source files and copy their original text.
+- Add timeline in React and standalone HTML. Trace a route with expandable notes at each waypoint.
+- Add tree-view in React and standalone HTML. Browse nested project files with one tab stop.
+- Add stat in React and standalone HTML. Read a single metric and reveal its comparison period.
+- Add alert in React and standalone HTML. Show a short inline notice with a reversible dismissal.
+- Add alert-dialog in React and standalone HTML. Confirm a discard action and return focus to its trigger.
+- Add toast in React and standalone HTML. Stack archive notices with undo and swipe dismissal.
+- Add progress in React and standalone HTML. Track a route export with a line, ring or segmented scale.
+- Add skeleton in React and standalone HTML. Reserve a place for survey results while data loads.

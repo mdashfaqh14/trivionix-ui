@@ -1,0 +1,78 @@
+{
+  "slug": "progress",
+  "title": "Progress",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "feedback",
+    "progress",
+    "progress label"
+  ],
+  "summary": "Track a route export with a line, ring or segmented scale.",
+  "whyItWorks": [
+    "Show the exact percentage alongside every visual.",
+    "Clamp input and retain partial steps.",
+    "Move the small fill bars with transforms and update the ring immediately."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "progress label",
+      "segment count",
+      "value"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "progress react 360 light trivionix / component contract": true,
+      "progress react 360 light obsidian / component contract": true,
+      "progress react 360 light aurora / component contract": true,
+      "progress react 360 dark trivionix / component contract": true,
+      "progress react 360 dark obsidian / component contract": true,
+      "progress react 360 dark aurora / component contract": true,
+      "progress react 768 light trivionix / component contract": true,
+      "progress react 768 light obsidian / component contract": true,
+      "progress react 768 light aurora / component contract": true,
+      "progress react 768 dark trivionix / component contract": true,
+      "progress react 768 dark obsidian / component contract": true,
+      "progress react 768 dark aurora / component contract": true,
+      "progress react 1440 light trivionix / component contract": true,
+      "progress react 1440 light obsidian / component contract": true,
+      "progress react 1440 light aurora / component contract": true,
+      "progress react 1440 dark trivionix / component contract": true,
+      "progress react 1440 dark obsidian / component contract": true,
+      "progress react 1440 dark aurora / component contract": true,
+      "progress html 360 light trivionix / component contract": true,
+      "progress html 360 light obsidian / component contract": true,
+      "progress html 360 light aurora / component contract": true,
+      "progress html 360 dark trivionix / component contract": true,
+      "progress html 360 dark obsidian / component contract": true,
+      "progress html 360 dark aurora / component contract": true,
+      "progress html 768 light trivionix / component contract": true,
+      "progress html 768 light obsidian / component contract": true,
+      "progress html 768 light aurora / component contract": true,
+      "progress html 768 dark trivionix / component contract": true,
+      "progress html 768 dark obsidian / component contract": true,
+      "progress html 768 dark aurora / component contract": true,
+      "progress html 1440 light trivionix / component contract": true,
+      "progress html 1440 light obsidian / component contract": true,
+      "progress html 1440 light aurora / component contract": true,
+      "progress html 1440 dark trivionix / component contract": true,
+      "progress html 1440 dark obsidian / component contract": true,
+      "progress html 1440 dark aurora / component contract": true
+    }
+  }
+}

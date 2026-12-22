@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Progress</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-progress {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-progress:focus-visible,
+      .tx-progress :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-progress button {
+        cursor: pointer;
+      }
+      .tx-progress {
+        width: 100%;
+      }
+      .tx-progress .summary,
+      .tx-progress .track {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+      }
+      .tx-progress strong {
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-progress .track,
+      .tx-progress svg {
+        margin: 12px auto 0;
+      }
+      .tx-progress .track span {
+        height: 9px;
+        flex: 1;
+        border-radius: var(--tx-radius);
+        overflow: hidden;
+        background: var(--tx-surface-2);
+      }
+      .tx-progress i {
+        display: block;
+        height: 100%;
+        background: var(--tx-accent);
+        transform-origin: left;
+        transition: transform var(--tx-dur) var(--tx-ease);
+      }
+      .tx-progress + [data-advance] {
+        font: 14px/1.4 var(--tx-font-display);
+        cursor: pointer;
+        color: var(--tx-ink);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .tx-progress + [data-advance]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-progress,
+        .tx-progress * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-progress,
+      .tx-progress[data-motion="off"],
+      [data-motion="off"] .tx-progress *,
+      .tx-progress[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Linear 60%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="60"
+            >
+              <div class="summary">Route export <strong>60%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(0.6)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="1">
+          <small>Circular 60%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="60"
+            >
+              <div class="summary">Route export <strong>60%</strong></div>
+              <svg
+                aria-hidden="true"
+                width="76"
+                height="76"
+                viewBox="0 0 76 76"
+              >
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-surface-2)"
+                  stroke-width="7"
+                />
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-accent)"
+                  stroke-width="7"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="40"
+                  transform="rotate(-90 38 38)"
+                />
+              </svg>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="2">
+          <small>Steps 60%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="60"
+            >
+              <div class="summary">Route export <strong>60%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="3">
+          <small>Linear 0%</small>
+          <div class="tx-progress">
+            <div role="progressbar" aria-label="Route export" aria-valuenow="0">
+              <div class="summary">Route export <strong>0%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(0)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="4">
+          <small>Circular 0%</small>
+          <div class="tx-progress">
+            <div role="progressbar" aria-label="Route export" aria-valuenow="0">
+              <div class="summary">Route export <strong>0%</strong></div>
+              <svg
+                aria-hidden="true"
+                width="76"
+                height="76"
+                viewBox="0 0 76 76"
+              >
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-surface-2)"
+                  stroke-width="7"
+                />
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-accent)"
+                  stroke-width="7"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="100"
+                  transform="rotate(-90 38 38)"
+                />
+              </svg>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="5">
+          <small>Steps 0%</small>
+          <div class="tx-progress">
+            <div role="progressbar" aria-label="Route export" aria-valuenow="0">
+              <div class="summary">Route export <strong>0%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(0)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span
+                ><span><i style="transform: scaleX(0)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="6">
+          <small>Linear 100%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="100"
+            >
+              <div class="summary">Route export <strong>100%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(1)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="7">
+          <small>Circular 100%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="100"
+            >
+              <div class="summary">Route export <strong>100%</strong></div>
+              <svg
+                aria-hidden="true"
+                width="76"
+                height="76"
+                viewBox="0 0 76 76"
+              >
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-surface-2)"
+                  stroke-width="7"
+                />
+                <circle
+                  cx="38"
+                  cy="38"
+                  r="32"
+                  fill="none"
+                  stroke="var(--tx-accent)"
+                  stroke-width="7"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 38 38)"
+                />
+              </svg>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+        <section data-example="8">
+          <small>Steps 100%</small>
+          <div class="tx-progress">
+            <div
+              role="progressbar"
+              aria-label="Route export"
+              aria-valuenow="100"
+            >
+              <div class="summary">Route export <strong>100%</strong></div>
+              <div class="track">
+                <span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span
+                ><span><i style="transform: scaleX(1)"></i></span>
+              </div>
+            </div>
+          </div>
+          <button data-advance="" type="button">Advance export</button>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-progress").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const bar = root.firstElementChild,
+          button = root.nextElementSibling;
+        if (!button?.matches("[data-advance]")) return;
+        button.onclick = () => {
+          const n = Number(bar.getAttribute("aria-valuenow")),
+            v = n >= 100 ? 0 : Math.min(100, n + 20);
+          bar.setAttribute("aria-valuenow", v);
+          bar.querySelector("strong").textContent = v + "%";
+          const fills = bar.querySelectorAll("i");
+          fills.forEach(
+            (el, i) =>
+              (el.style.transform =
+                "scaleX(" +
+                Math.min(1, Math.max(0, (v * fills.length) / 100 - i)) +
+                ")"),
+          );
+          bar
+            .querySelector("circle:last-child")
+            ?.setAttribute("stroke-dashoffset", 100 - v);
+        };
+      });
+    </script>
+  </body>
+</html>

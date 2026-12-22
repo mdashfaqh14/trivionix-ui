@@ -1,0 +1,78 @@
+{
+  "slug": "skeleton",
+  "title": "Skeleton",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "feedback",
+    "skeleton",
+    "placeholder shape"
+  ],
+  "summary": "Reserve a place for survey results while data loads.",
+  "whyItWorks": [
+    "Hide the placeholder shapes from assistive technology.",
+    "Announce loading changes outside the busy region.",
+    "Pulse only the placeholder bars and freeze them for reduced motion."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "placeholder shape",
+      "loading label",
+      "loaded content"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "skeleton react 360 light trivionix / component contract": true,
+      "skeleton react 360 light obsidian / component contract": true,
+      "skeleton react 360 light aurora / component contract": true,
+      "skeleton react 360 dark trivionix / component contract": true,
+      "skeleton react 360 dark obsidian / component contract": true,
+      "skeleton react 360 dark aurora / component contract": true,
+      "skeleton react 768 light trivionix / component contract": true,
+      "skeleton react 768 light obsidian / component contract": true,
+      "skeleton react 768 light aurora / component contract": true,
+      "skeleton react 768 dark trivionix / component contract": true,
+      "skeleton react 768 dark obsidian / component contract": true,
+      "skeleton react 768 dark aurora / component contract": true,
+      "skeleton react 1440 light trivionix / component contract": true,
+      "skeleton react 1440 light obsidian / component contract": true,
+      "skeleton react 1440 light aurora / component contract": true,
+      "skeleton react 1440 dark trivionix / component contract": true,
+      "skeleton react 1440 dark obsidian / component contract": true,
+      "skeleton react 1440 dark aurora / component contract": true,
+      "skeleton html 360 light trivionix / component contract": true,
+      "skeleton html 360 light obsidian / component contract": true,
+      "skeleton html 360 light aurora / component contract": true,
+      "skeleton html 360 dark trivionix / component contract": true,
+      "skeleton html 360 dark obsidian / component contract": true,
+      "skeleton html 360 dark aurora / component contract": true,
+      "skeleton html 768 light trivionix / component contract": true,
+      "skeleton html 768 light obsidian / component contract": true,
+      "skeleton html 768 light aurora / component contract": true,
+      "skeleton html 768 dark trivionix / component contract": true,
+      "skeleton html 768 dark obsidian / component contract": true,
+      "skeleton html 768 dark aurora / component contract": true,
+      "skeleton html 1440 light trivionix / component contract": true,
+      "skeleton html 1440 light obsidian / component contract": true,
+      "skeleton html 1440 light aurora / component contract": true,
+      "skeleton html 1440 dark trivionix / component contract": true,
+      "skeleton html 1440 dark obsidian / component contract": true,
+      "skeleton html 1440 dark aurora / component contract": true
+    }
+  }
+}

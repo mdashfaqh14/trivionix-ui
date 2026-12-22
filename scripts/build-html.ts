@@ -46,6 +46,16 @@ write("app/site/decorations.json", rules);
 const marker = "<!-- tx:tokens -->";
 for (const file of globSync("registry/**/index.html")) {
   let html = readFileSync(file, "utf8");
+  if (html.includes("<!-- tx:table-style -->")) {
+    const table = readFileSync("registry/primitives/table/index.html", "utf8");
+    const style = table.match(/<style data-table>[\s\S]*?<\/style>/)?.[0];
+    const script = table.match(/<script data-table>[\s\S]*?<\/script>/)?.[0];
+    if (!style || !script || !html.includes("<!-- tx:table-script -->"))
+      throw Error("Missing shared table implementation");
+    html = html
+      .replace("<!-- tx:table-style -->", () => style)
+      .replace("<!-- tx:table-script -->", () => script);
+  }
   // Inline the same calendar in both full and single-preset exports.
   if (html.includes("<!-- tx:calendar-style -->")) {
     const calendar = readFileSync(

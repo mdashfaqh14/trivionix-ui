@@ -1,9 +1,9 @@
 # Avatar
 
-Build a responsive React control and matching standalone HTML version. Open a compact crew roster from a single portrait or a stack of overlapping initials.
+Build a responsive React control and matching standalone HTML version. Identify a person or team at a glance and optionally open the full roster.
 
-- Each member keeps an initials fallback when an image is unavailable.
-- A count replaces overflow portraits. The disclosure lists every full name.
-- Space and Enter open the roster and Escape closes it. Reduced motion removes the portrait lift.
+- A static portrait is announced by name. Larger groups summarize the first two names and remaining count.
+- Lazy images sit over initials that stay visible on failure. Solid, divided and hollow dots distinguish presence states.
+- Enter and Space reveal the optional roster, Escape dismisses it, and reduced motion removes the lift.
 
-Support members, size, visible portrait count. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion="off". Isolate each instance.
+Support member names and photo URLs, status and size, group interaction. Use only inherited --tx-* tokens, keep focus visible, and remove movement under reduced motion or data-motion="off". Isolate each instance.
