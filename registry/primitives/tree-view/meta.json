@@ -1,0 +1,79 @@
+{
+  "slug": "tree-view",
+  "title": "Tree View",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "tree",
+    "view",
+    "file names"
+  ],
+  "summary": "Browse nested project files with one tab stop.",
+  "whyItWorks": [
+    "Rove focus through visible items only.",
+    "Use arrows to unfold branches and asterisk to expand sibling folders.",
+    "Keep selection independent from focus and support prefix search."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "file names",
+      "initial expansion",
+      "tree label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "tree-view react 360 light trivionix / component contract": true,
+      "tree-view react 360 light obsidian / component contract": true,
+      "tree-view react 360 light aurora / component contract": true,
+      "tree-view react 360 dark trivionix / component contract": true,
+      "tree-view react 360 dark obsidian / component contract": true,
+      "tree-view react 360 dark aurora / component contract": true,
+      "tree-view react 768 light trivionix / component contract": true,
+      "tree-view react 768 light obsidian / component contract": true,
+      "tree-view react 768 light aurora / component contract": true,
+      "tree-view react 768 dark trivionix / component contract": true,
+      "tree-view react 768 dark obsidian / component contract": true,
+      "tree-view react 768 dark aurora / component contract": true,
+      "tree-view react 1440 light trivionix / component contract": true,
+      "tree-view react 1440 light obsidian / component contract": true,
+      "tree-view react 1440 light aurora / component contract": true,
+      "tree-view react 1440 dark trivionix / component contract": true,
+      "tree-view react 1440 dark obsidian / component contract": true,
+      "tree-view react 1440 dark aurora / component contract": true,
+      "tree-view html 360 light trivionix / component contract": true,
+      "tree-view html 360 light obsidian / component contract": true,
+      "tree-view html 360 light aurora / component contract": true,
+      "tree-view html 360 dark trivionix / component contract": true,
+      "tree-view html 360 dark obsidian / component contract": true,
+      "tree-view html 360 dark aurora / component contract": true,
+      "tree-view html 768 light trivionix / component contract": true,
+      "tree-view html 768 light obsidian / component contract": true,
+      "tree-view html 768 light aurora / component contract": true,
+      "tree-view html 768 dark trivionix / component contract": true,
+      "tree-view html 768 dark obsidian / component contract": true,
+      "tree-view html 768 dark aurora / component contract": true,
+      "tree-view html 1440 light trivionix / component contract": true,
+      "tree-view html 1440 light obsidian / component contract": true,
+      "tree-view html 1440 light aurora / component contract": true,
+      "tree-view html 1440 dark trivionix / component contract": true,
+      "tree-view html 1440 dark obsidian / component contract": true,
+      "tree-view html 1440 dark aurora / component contract": true
+    }
+  }
+}

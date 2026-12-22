@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tree View</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-tree-view {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-tree-view:focus-visible,
+      .tx-tree-view :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-tree-view button {
+        cursor: pointer;
+      }
+      .tx-tree-view,
+      .tx-tree-view ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .tx-tree-view {
+        width: 100%;
+      }
+      .tx-tree-view ul {
+        margin-left: 14px;
+        padding-left: 12px;
+        border-left: 1px solid var(--tx-line);
+      }
+      .tx-tree-view span {
+        display: block;
+        cursor: pointer;
+        border-radius: var(--tx-radius);
+        padding: 7px;
+        overflow-wrap: anywhere;
+      }
+      .tx-tree-view [aria-expanded="false"] > ul {
+        display: none;
+      }
+      .tx-tree-view span::before {
+        content: "·" / "";
+        display: inline-block;
+        width: 20px;
+      }
+      .tx-tree-view [aria-expanded="false"] > span::before {
+        content: "▸" / "";
+      }
+      .tx-tree-view [aria-expanded="true"] > span::before {
+        content: "▾" / "";
+      }
+      .tx-tree-view span:hover {
+        background: var(--tx-surface);
+      }
+      .tx-tree-view [aria-selected="true"] > span {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+      }
+      .tx-tree-view li:focus-visible {
+        outline: none;
+      }
+      .tx-tree-view li:focus-visible > span {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 1px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-tree-view,
+        .tx-tree-view * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-tree-view,
+      .tx-tree-view[data-motion="off"],
+      [data-motion="off"] .tx-tree-view *,
+      .tx-tree-view[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Collapsed</small>
+          <ul class="tx-tree-view" role="tree" aria-label="Project files">
+            <li
+              role="treeitem"
+              data-name="Field notes"
+              tabindex="0"
+              aria-selected="false"
+              aria-expanded="false"
+            >
+              <span>Field notes</span>
+              <ul role="group">
+                <li
+                  role="treeitem"
+                  data-name="Readme.md"
+                  tabindex="-1"
+                  aria-selected="false"
+                >
+                  <span>Readme.md</span>
+                </li>
+                <li
+                  role="treeitem"
+                  data-name="Surveys"
+                  tabindex="-1"
+                  aria-selected="false"
+                  aria-expanded="false"
+                >
+                  <span>Surveys</span>
+                  <ul role="group">
+                    <li
+                      role="treeitem"
+                      data-name="Bay.csv"
+                      tabindex="-1"
+                      aria-selected="false"
+                    >
+                      <span>Bay.csv</span>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li
+              role="treeitem"
+              data-name="Images"
+              tabindex="-1"
+              aria-selected="false"
+              aria-expanded="false"
+            >
+              <span>Images</span>
+              <ul role="group">
+                <li
+                  role="treeitem"
+                  data-name="Pass.jpg"
+                  tabindex="-1"
+                  aria-selected="false"
+                >
+                  <span>Pass.jpg</span>
+                </li>
+              </ul>
+            </li>
+            <li
+              role="treeitem"
+              data-name="Index.txt"
+              tabindex="-1"
+              aria-selected="false"
+            >
+              <span>Index.txt</span>
+            </li>
+          </ul>
+        </section>
+        <section data-example="1">
+          <small>Expanded</small>
+          <ul class="tx-tree-view" role="tree" aria-label="Project files">
+            <li
+              role="treeitem"
+              data-name="Field notes"
+              tabindex="0"
+              aria-selected="false"
+              aria-expanded="true"
+            >
+              <span>Field notes</span>
+              <ul role="group">
+                <li
+                  role="treeitem"
+                  data-name="Readme.md"
+                  tabindex="-1"
+                  aria-selected="false"
+                >
+                  <span>Readme.md</span>
+                </li>
+                <li
+                  role="treeitem"
+                  data-name="Surveys"
+                  tabindex="-1"
+                  aria-selected="false"
+                  aria-expanded="true"
+                >
+                  <span>Surveys</span>
+                  <ul role="group">
+                    <li
+                      role="treeitem"
+                      data-name="Bay.csv"
+                      tabindex="-1"
+                      aria-selected="false"
+                    >
+                      <span>Bay.csv</span>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li
+              role="treeitem"
+              data-name="Images"
+              tabindex="-1"
+              aria-selected="false"
+              aria-expanded="true"
+            >
+              <span>Images</span>
+              <ul role="group">
+                <li
+                  role="treeitem"
+                  data-name="Pass.jpg"
+                  tabindex="-1"
+                  aria-selected="false"
+                >
+                  <span>Pass.jpg</span>
+                </li>
+              </ul>
+            </li>
+            <li
+              role="treeitem"
+              data-name="Index.txt"
+              tabindex="-1"
+              aria-selected="false"
+            >
+              <span>Index.txt</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-tree-view").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const report = () => {};
+        const all = Array.from(root.querySelectorAll("[role=treeitem]"));
+        const branch = (item) => item.hasAttribute("aria-expanded");
+        const expand = (item, v) =>
+          item.setAttribute("aria-expanded", String(v));
+        function focus(item) {
+          if (!item) return;
+          all.forEach((node) => (node.tabIndex = node === item ? 0 : -1));
+          item.focus();
+        }
+        function activate(item) {
+          focus(item);
+          all.forEach((node) =>
+            node.setAttribute("aria-selected", String(item === node)),
+          );
+          if (branch(item))
+            expand(item, item.getAttribute("aria-expanded") !== "true");
+          report(item.getAttribute("data-name") || "");
+        }
+        function click(e) {
+          const item = e.target.closest("[role=treeitem]");
+          if (item) activate(item);
+        }
+        let prefix = "",
+          last = 0;
+        function key(e) {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const visible = all.filter((node) => node.getClientRects().length),
+            item = e.target,
+            i = visible.indexOf(item);
+          if (i < 0) return;
+          const open = item.getAttribute("aria-expanded") === "true";
+          switch (e.key) {
+            case "ArrowDown":
+              focus(visible[i + 1]);
+              break;
+            case "ArrowUp":
+              focus(visible[i - 1]);
+              break;
+            case "ArrowRight":
+              if (open) focus(visible[i + 1]);
+              else if (branch(item)) expand(item, true);
+              break;
+            case "ArrowLeft":
+              if (open) expand(item, false);
+              else focus(item.parentElement?.closest("[role=treeitem]"));
+              break;
+            case "Home":
+              focus(visible[0]);
+              break;
+            case "End":
+              focus(visible.at(-1));
+              break;
+            case "*":
+              all
+                .filter(
+                  (node) =>
+                    node.parentElement === item.parentElement && branch(node),
+                )
+                .forEach((node) => expand(node, true));
+              break;
+            case "Enter":
+            case " ":
+              activate(item);
+              break;
+            default:
+              if (e.key.length !== 1) return;
+              prefix =
+                (e.timeStamp - last > 650 ? "" : prefix) + e.key.toLowerCase();
+              last = e.timeStamp;
+              const ordered = visible
+                .slice(i + 1)
+                .concat(visible.slice(0, i + 1));
+              const match = () =>
+                ordered.find((node) =>
+                  node
+                    .getAttribute("data-name")
+                    ?.toLowerCase()
+                    .startsWith(prefix),
+                );
+              let hit = match();
+              if (!hit) {
+                prefix = e.key.toLowerCase();
+                hit = match();
+              }
+              focus(hit);
+          }
+          e.preventDefault();
+        }
+        root.addEventListener("click", click);
+        root.addEventListener("keydown", key);
+      });
+    </script>
+  </body>
+</html>

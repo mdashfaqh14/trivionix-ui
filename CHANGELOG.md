@@ -55,3 +55,4 @@
 - Add data-table in React and standalone HTML. Review field visits and carry selections across pages.
 - Add code-block in React and standalone HTML. Explore small source files and copy their original text.
 - Add timeline in React and standalone HTML. Trace a route with expandable notes at each waypoint.
+- Add tree-view in React and standalone HTML. Browse nested project files with one tab stop.
