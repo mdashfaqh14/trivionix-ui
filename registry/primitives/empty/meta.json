@@ -1,0 +1,78 @@
+{
+  "slug": "empty",
+  "title": "Empty",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "empty",
+    "title"
+  ],
+  "summary": "Start a blank field notebook with one clear action and an inline result.",
+  "whyItWorks": [
+    "An outlined folder anchors the title, guidance and one primary action.",
+    "Enter or Space creates a note in the demo. A live message announces the change and the same button resets it.",
+    "Pending actions retain focus and ignore repeated presses. Reduced motion removes the folder lift."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "title",
+      "description",
+      "action label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "empty react 360 light trivionix / component contract": true,
+      "empty react 360 light obsidian / component contract": true,
+      "empty react 360 light aurora / component contract": true,
+      "empty react 360 dark trivionix / component contract": true,
+      "empty react 360 dark obsidian / component contract": true,
+      "empty react 360 dark aurora / component contract": true,
+      "empty react 768 light trivionix / component contract": true,
+      "empty react 768 light obsidian / component contract": true,
+      "empty react 768 light aurora / component contract": true,
+      "empty react 768 dark trivionix / component contract": true,
+      "empty react 768 dark obsidian / component contract": true,
+      "empty react 768 dark aurora / component contract": true,
+      "empty react 1440 light trivionix / component contract": true,
+      "empty react 1440 light obsidian / component contract": true,
+      "empty react 1440 light aurora / component contract": true,
+      "empty react 1440 dark trivionix / component contract": true,
+      "empty react 1440 dark obsidian / component contract": true,
+      "empty react 1440 dark aurora / component contract": true,
+      "empty html 360 light trivionix / component contract": true,
+      "empty html 360 light obsidian / component contract": true,
+      "empty html 360 light aurora / component contract": true,
+      "empty html 360 dark trivionix / component contract": true,
+      "empty html 360 dark obsidian / component contract": true,
+      "empty html 360 dark aurora / component contract": true,
+      "empty html 768 light trivionix / component contract": true,
+      "empty html 768 light obsidian / component contract": true,
+      "empty html 768 light aurora / component contract": true,
+      "empty html 768 dark trivionix / component contract": true,
+      "empty html 768 dark obsidian / component contract": true,
+      "empty html 768 dark aurora / component contract": true,
+      "empty html 1440 light trivionix / component contract": true,
+      "empty html 1440 light obsidian / component contract": true,
+      "empty html 1440 light aurora / component contract": true,
+      "empty html 1440 dark trivionix / component contract": true,
+      "empty html 1440 dark obsidian / component contract": true,
+      "empty html 1440 dark aurora / component contract": true
+    }
+  }
+}

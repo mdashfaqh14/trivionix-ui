@@ -50,3 +50,4 @@
 - Add list in React and standalone HTML. Keep a departure checklist aligned with leading markers and trailing estimates.
 - Add separator in React and standalone HTML. Divide a pair of labels along either axis with a single hairline.
 - Add typography in React and standalone HTML. Set field notes in a readable measure with headings, lists, quotations and inline code.
+- Add empty in React and standalone HTML. Start a blank field notebook with one clear action and an inline result.
