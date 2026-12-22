@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skeleton</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-skeleton {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-skeleton:focus-visible,
+      .tx-skeleton :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-skeleton button {
+        cursor: pointer;
+      }
+      .tx-skeleton {
+        width: 100%;
+      }
+      .tx-skeleton [aria-busy] {
+        display: grid;
+        align-items: center;
+        min-height: 84px;
+        background: var(--tx-surface);
+        padding: 14px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-skeleton .bones:not([hidden]) {
+        display: grid;
+        gap: 9px;
+        align-items: center;
+      }
+      .tx-skeleton i {
+        height: 10px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-muted);
+        opacity: 0.32;
+        animation: tx-skeleton-pulse calc(3 * var(--tx-dur-slow)) ease-in-out
+          infinite alternate;
+      }
+      .tx-skeleton i:last-child {
+        width: 62%;
+      }
+      .tx-skeleton i:nth-child(2) {
+        width: 88%;
+      }
+      .tx-skeleton[data-shape="profile"] .bones {
+        grid-template-columns: 44px 1fr;
+      }
+      .tx-skeleton[data-shape="profile"] i:first-child {
+        height: 44px;
+        border-radius: 50%;
+        grid-row: span 2;
+      }
+      .tx-skeleton[data-shape="tile"] [aria-busy] {
+        min-height: 166px;
+      }
+      .tx-skeleton[data-shape="tile"] i:first-child {
+        height: 96px;
+      }
+      .tx-skeleton [role="status"] {
+        color: var(--tx-muted);
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .tx-skeleton + [data-preview] {
+        cursor: pointer;
+        color: var(--tx-ink);
+        font: 14px/1.4 var(--tx-font-display);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .tx-skeleton + [data-preview]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      @keyframes tx-skeleton-pulse {
+        to {
+          opacity: 0.15;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-skeleton,
+        .tx-skeleton * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-skeleton,
+      .tx-skeleton[data-motion="off"],
+      [data-motion="off"] .tx-skeleton *,
+      .tx-skeleton[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Text pending</small>
+          <div class="tx-skeleton" data-shape="text">
+            <div aria-busy="true">
+              <div class="bones" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="content" hidden>Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Loading survey…</div>
+          </div>
+          <button data-preview="" type="button">Show result</button>
+        </section>
+        <section data-example="1">
+          <small>Profile pending</small>
+          <div class="tx-skeleton" data-shape="profile">
+            <div aria-busy="true">
+              <div class="bones" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="content" hidden>Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Loading survey…</div>
+          </div>
+          <button data-preview="" type="button">Show result</button>
+        </section>
+        <section data-example="2">
+          <small>Tile pending</small>
+          <div class="tx-skeleton" data-shape="tile">
+            <div aria-busy="true">
+              <div class="bones" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="content" hidden>Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Loading survey…</div>
+          </div>
+          <button data-preview="" type="button">Show result</button>
+        </section>
+        <section data-example="3">
+          <small>Text ready</small>
+          <div class="tx-skeleton" data-shape="text">
+            <div aria-busy="false">
+              <div class="bones" hidden aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="content">Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Survey ready</div>
+          </div>
+          <button data-preview="" type="button">Replay loading</button>
+        </section>
+        <section data-example="4">
+          <small>Profile ready</small>
+          <div class="tx-skeleton" data-shape="profile">
+            <div aria-busy="false">
+              <div class="bones" hidden aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="content">Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Survey ready</div>
+          </div>
+          <button data-preview="" type="button">Replay loading</button>
+        </section>
+        <section data-example="5">
+          <small>Tile ready</small>
+          <div class="tx-skeleton" data-shape="tile">
+            <div aria-busy="false">
+              <div class="bones" hidden aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="content">Bay survey · 12 sites</div>
+            </div>
+            <div role="status">Survey ready</div>
+          </div>
+          <button data-preview="" type="button">Replay loading</button>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-skeleton").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.nextElementSibling;
+        if (!button?.matches("[data-preview]")) return;
+        button.onclick = () => {
+          const busy = root.firstElementChild,
+            loading = busy.getAttribute("aria-busy") !== "true";
+          busy.setAttribute("aria-busy", String(loading));
+          busy.querySelector(".bones").hidden = !loading;
+          busy.querySelector(".content").hidden = loading;
+          root.querySelector("[role=status]").textContent = loading
+            ? "Loading survey…"
+            : "Survey ready";
+          button.textContent = loading ? "Show result" : "Replay loading";
+        };
+      });
+    </script>
+  </body>
+</html>
