@@ -1,0 +1,78 @@
+{
+  "slug": "list",
+  "title": "List",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "data-display",
+    "list",
+    "item content"
+  ],
+  "summary": "Keep a departure checklist aligned with leading markers and trailing estimates.",
+  "whyItWorks": [
+    "Semantic list items each carry a leading slot, a flexible label and a trailing slot.",
+    "Rows use native buttons when actionable. Space and Enter mark a task complete while read-only rows remain plain text.",
+    "A completion line and pressed state carry the meaning without relying on motion."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "item content",
+      "leading and trailing slots",
+      "read-only mode"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "list react 360 light trivionix / component contract": true,
+      "list react 360 light obsidian / component contract": true,
+      "list react 360 light aurora / component contract": true,
+      "list react 360 dark trivionix / component contract": true,
+      "list react 360 dark obsidian / component contract": true,
+      "list react 360 dark aurora / component contract": true,
+      "list react 768 light trivionix / component contract": true,
+      "list react 768 light obsidian / component contract": true,
+      "list react 768 light aurora / component contract": true,
+      "list react 768 dark trivionix / component contract": true,
+      "list react 768 dark obsidian / component contract": true,
+      "list react 768 dark aurora / component contract": true,
+      "list react 1440 light trivionix / component contract": true,
+      "list react 1440 light obsidian / component contract": true,
+      "list react 1440 light aurora / component contract": true,
+      "list react 1440 dark trivionix / component contract": true,
+      "list react 1440 dark obsidian / component contract": true,
+      "list react 1440 dark aurora / component contract": true,
+      "list html 360 light trivionix / component contract": true,
+      "list html 360 light obsidian / component contract": true,
+      "list html 360 light aurora / component contract": true,
+      "list html 360 dark trivionix / component contract": true,
+      "list html 360 dark obsidian / component contract": true,
+      "list html 360 dark aurora / component contract": true,
+      "list html 768 light trivionix / component contract": true,
+      "list html 768 light obsidian / component contract": true,
+      "list html 768 light aurora / component contract": true,
+      "list html 768 dark trivionix / component contract": true,
+      "list html 768 dark obsidian / component contract": true,
+      "list html 768 dark aurora / component contract": true,
+      "list html 1440 light trivionix / component contract": true,
+      "list html 1440 light obsidian / component contract": true,
+      "list html 1440 light aurora / component contract": true,
+      "list html 1440 dark trivionix / component contract": true,
+      "list html 1440 dark obsidian / component contract": true,
+      "list html 1440 dark aurora / component contract": true
+    }
+  }
+}
