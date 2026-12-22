@@ -46,48 +46,80 @@
       .tx-avatar button {
         cursor: pointer;
       }
-      .tx-avatar button {
+      .tx-avatar .stack {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         padding: 4px;
         border-radius: var(--tx-radius);
       }
-      .tx-avatar button > span {
-        display: grid;
-        place-items: center;
+      .tx-avatar .person {
+        display: block;
         position: relative;
         width: 50px;
         aspect-ratio: 1;
-        background: var(--tx-ink);
-        color: var(--tx-canvas);
-        border: 3px solid var(--tx-canvas);
-        border-radius: 50%;
-        font-weight: 650;
-        overflow: hidden;
         transition: transform var(--tx-dur-fast) var(--tx-ease);
       }
-      .tx-avatar button > span + span {
+      .tx-avatar .portrait {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: var(--tx-ink);
+        color: var(--tx-canvas);
+        border-radius: 50%;
+        font-weight: 650;
+        border: 3px solid var(--tx-canvas);
+      }
+      .tx-avatar .portrait[data-initials]::before {
+        content: attr(data-initials);
+      }
+      .tx-avatar img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .tx-avatar .person + .person {
         margin-inline-start: -10px;
       }
-      .tx-avatar button > span:nth-child(even) {
+      .tx-avatar .person:nth-child(even) .portrait {
         background: var(--tx-surface-2);
         color: var(--tx-ink);
       }
-      .tx-avatar button > span:first-child {
+      .tx-avatar .person:first-child .portrait {
         background: var(--tx-accent);
         color: var(--tx-accent-ink);
       }
-      .tx-avatar[data-size="sm"] button > span {
+      .tx-avatar[data-size="sm"] .person {
         width: 38px;
         font-size: 12px;
       }
-      .tx-avatar .photo {
+      .tx-avatar [data-status]:not([data-status="none"])::after {
+        content: "";
         position: absolute;
-        inset: 0;
-        background: center/cover no-repeat;
+        right: 0;
+        bottom: 0;
+        width: 28%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid var(--tx-canvas);
+        background: var(--tx-ink);
       }
-      .tx-avatar button:is(:hover, :focus-visible) > span {
+      .tx-avatar [data-status="away"]::after {
+        background: linear-gradient(
+          90deg,
+          var(--tx-ink) 50%,
+          var(--tx-canvas) 50%
+        ) !important;
+      }
+      .tx-avatar [data-status="offline"]::after {
+        box-shadow: inset 0 0 0 2px var(--tx-ink);
+        background: var(--tx-canvas) !important;
+      }
+      .tx-avatar button:is(:hover, :focus-visible) .person {
         transform: translateY(-2px);
       }
       .tx-avatar ul {
@@ -151,12 +183,25 @@
   </head>
   <body>
     <main>
-      <div class="tx-states">
+      <div class="tx-states" data-compact>
         <section data-example="0">
-          <small>Crew · md</small>
+          <small>Roster · md</small>
           <div class="tx-avatar" data-size="md">
-            <button type="button" title="Show crew" aria-expanded="false">
-              <span>AV</span><span>MF</span><span>TP</span><span>+1</span>
+            <button
+              class="stack"
+              aria-label="Aster Vale, Mira Fern and 2 more"
+              type="button"
+              aria-expanded="false"
+            >
+              <span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="AV"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="MF"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="TP"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="+1"></span
+              ></span>
             </button>
             <ul hidden>
               <li>Aster Vale</li>
@@ -167,21 +212,81 @@
           </div>
         </section>
         <section data-example="1">
-          <small>Single · md</small>
+          <small>Stack · md</small>
           <div class="tx-avatar" data-size="md">
-            <button type="button" title="Show profile" aria-expanded="false">
-              <span>AV</span>
-            </button>
-            <ul hidden>
-              <li>Aster Vale</li>
-            </ul>
+            <span
+              class="stack"
+              aria-label="Aster Vale, Mira Fern and 2 more"
+              role="group"
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="AV"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="MF"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="TP"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="+1"></span></span
+            ></span>
           </div>
         </section>
         <section data-example="2">
-          <small>Crew · sm</small>
+          <small>Single · md</small>
+          <div class="tx-avatar" data-size="md">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="none"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Online · md</small>
+          <div class="tx-avatar" data-size="md">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="online"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="4">
+          <small>Away · md</small>
+          <div class="tx-avatar" data-size="md">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="away"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="5">
+          <small>Offline · md</small>
+          <div class="tx-avatar" data-size="md">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="offline"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="6">
+          <small>Roster · sm</small>
           <div class="tx-avatar" data-size="sm">
-            <button type="button" title="Show crew" aria-expanded="false">
-              <span>AV</span><span>MF</span><span>TP</span><span>+1</span>
+            <button
+              class="stack"
+              aria-label="Aster Vale, Mira Fern and 2 more"
+              type="button"
+              aria-expanded="false"
+            >
+              <span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="AV"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="MF"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="TP"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="+1"></span
+              ></span>
             </button>
             <ul hidden>
               <li>Aster Vale</li>
@@ -191,15 +296,76 @@
             </ul>
           </div>
         </section>
-        <section data-example="3">
+        <section data-example="7">
+          <small>Stack · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <span
+              class="stack"
+              aria-label="Aster Vale, Mira Fern and 2 more"
+              role="group"
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="AV"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="MF"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="TP"></span></span
+              ><span aria-hidden="true" class="person"
+                ><span class="portrait" data-initials="+1"></span></span
+            ></span>
+          </div>
+        </section>
+        <section data-example="8">
           <small>Single · sm</small>
           <div class="tx-avatar" data-size="sm">
-            <button type="button" title="Show profile" aria-expanded="false">
-              <span>AV</span>
-            </button>
-            <ul hidden>
-              <li>Aster Vale</li>
-            </ul>
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="none"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="9">
+          <small>Online · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="online"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="10">
+          <small>Away · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="away"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="11">
+          <small>Offline · sm</small>
+          <div class="tx-avatar" data-size="sm">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="offline"
+                ><span class="portrait">AV</span></span
+              ></span
+            >
+          </div>
+        </section>
+        <section data-example="12">
+          <small>Photo fallback</small>
+          <div class="tx-avatar" data-size="md">
+            <span class="stack" role="img" aria-label="Aster Vale"
+              ><span class="person" data-status="none"
+                ><span class="portrait"
+                  >AV<img
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    src="data:image/png,broken" /></span></span
+            ></span>
           </div>
         </section>
       </div>
@@ -208,16 +374,27 @@
       document.querySelectorAll(".tx-avatar").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        const button = root.querySelector("button"),
+        root.querySelectorAll("img").forEach((image) => {
+          image.onerror = () => (image.hidden = true);
+          if (image.complete && !image.naturalWidth) image.hidden = true;
+        });
+        const person = root.querySelector("[data-status]");
+        if (person && person.dataset.status !== "none")
+          person.parentElement.setAttribute(
+            "aria-description",
+            person.dataset.status,
+          );
+        const trigger = root.querySelector("button"),
           list = root.querySelector("ul");
+        if (!trigger) return;
         list.id = "tx-avatar-" + index;
-        button.setAttribute("aria-controls", list.id);
+        trigger.setAttribute("aria-controls", list.id);
         function show(open) {
-          button.setAttribute("aria-expanded", String(open));
+          trigger.setAttribute("aria-expanded", String(open));
           list.hidden = !open;
         }
-        button.onclick = () => show(list.hidden);
-        button.onkeydown = (e) => {
+        trigger.onclick = () => show(list.hidden);
+        trigger.onkeydown = (e) => {
           if (e.key === "Escape") show(false);
         };
       });

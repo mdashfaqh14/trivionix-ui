@@ -6,19 +6,19 @@
   "tags": [
     "data-display",
     "avatar",
-    "members"
+    "member names and photo URLs"
   ],
-  "summary": "Open a compact crew roster from a single portrait or a stack of overlapping initials.",
+  "summary": "Identify a person or team at a glance and optionally open the full roster.",
   "whyItWorks": [
-    "Each member keeps an initials fallback when an image is unavailable.",
-    "A count replaces overflow portraits. The disclosure lists every full name.",
-    "Space and Enter open the roster and Escape closes it. Reduced motion removes the portrait lift."
+    "A static portrait is announced by name. Larger groups summarize the first two names and remaining count.",
+    "Lazy images sit over initials that stay visible on failure. Solid, divided and hollow dots distinguish presence states.",
+    "Enter and Space reveal the optional roster, Escape dismisses it, and reduced motion removes the lift."
   ],
   "safeToEdit": {
     "edit": [
-      "members",
-      "size",
-      "visible portrait count"
+      "member names and photo URLs",
+      "status and size",
+      "group interaction"
     ],
     "leaveAlone": [
       "Keyboard behavior and accessible names",
