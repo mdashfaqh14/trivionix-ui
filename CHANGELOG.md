@@ -77,3 +77,4 @@
 - Float select, combobox, date picker, hover card, tooltip and dropdown panels without displacing nearby content. Open nested menus sideways when space permits.
 - Test floating panels against a layout sentinel, clipped parent and viewport bounds in the shared component harness.
 - Add popover in React and standalone HTML. Inspect a short note alongside its trigger without shifting the page.
+- Add context-menu in React and standalone HTML. Open item-specific commands at the pointer or from the keyboard.

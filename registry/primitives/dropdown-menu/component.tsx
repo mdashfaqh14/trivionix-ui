@@ -62,13 +62,18 @@ export function DropdownMenu({
       button.setAttribute("aria-expanded", "false");
       if (restore) (button as HTMLElement).focus();
     }
-    function open(button: HTMLButtonElement, last = false) {
+    function open(
+      button: HTMLButtonElement,
+      last = false,
+      point?: { x: number; y: number },
+    ) {
       if (button.disabled || button.getAttribute("aria-disabled") === "true")
         return;
       const menu = button.nextElementSibling as HTMLElement;
       menu.hidden = false;
       floatPanel(button, menu, {
         placement: button === trigger ? "bottom" : "end",
+        point,
         width: 205,
       });
       button.setAttribute("aria-expanded", "true");
@@ -183,6 +188,11 @@ export function DropdownMenu({
     }
     const initial = trigger.nextElementSibling as HTMLElement;
     if (!initial.hidden) floatPanel(trigger, initial, { width: 205 });
+    function requestOpen(event: Event) {
+      if (!initial.hidden) collapse(trigger);
+      open(trigger, false, (event as CustomEvent).detail?.point);
+    }
+    trigger.addEventListener("tx-open-menu", requestOpen);
     root.addEventListener("click", click);
     root.addEventListener("keydown", key);
     root.addEventListener("focusin", focus);
@@ -190,6 +200,7 @@ export function DropdownMenu({
     document.addEventListener("focusin", outside);
     return () => {
       root.querySelectorAll<HTMLElement>("[role=menu]").forEach(stopFloating);
+      trigger.removeEventListener("tx-open-menu", requestOpen);
       root.removeEventListener("click", click);
       root.removeEventListener("keydown", key);
       root.removeEventListener("focusin", focus);

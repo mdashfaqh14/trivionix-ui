@@ -488,7 +488,7 @@
           button.setAttribute("aria-expanded", "false");
           if (restore) button.focus();
         }
-        function open(button, last = false) {
+        function open(button, last = false, point) {
           if (
             button.disabled ||
             button.getAttribute("aria-disabled") === "true"
@@ -498,6 +498,7 @@
           menu.hidden = false;
           floatPanel(button, menu, {
             placement: button === trigger ? "bottom" : "end",
+            point,
             width: 205,
           });
           button.setAttribute("aria-expanded", "true");
@@ -611,6 +612,11 @@
         }
         const initial = trigger.nextElementSibling;
         if (!initial.hidden) floatPanel(trigger, initial, { width: 205 });
+        function requestOpen(event) {
+          if (!initial.hidden) collapse(trigger);
+          open(trigger, false, event.detail?.point);
+        }
+        trigger.addEventListener("tx-open-menu", requestOpen);
         root.addEventListener("click", click);
         root.addEventListener("keydown", key);
         root.addEventListener("focusin", focus);
