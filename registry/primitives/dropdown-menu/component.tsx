@@ -19,6 +19,8 @@ export type DropdownMenuProps = {
   items?: MenuEntry[];
   /** Disable the menu trigger. */
   disabled?: boolean;
+  /** Set to a roving tab index when the trigger belongs to a menubar. */
+  menuBarIndex?: 0 | -1;
   /** Start expanded without moving focus. */
   defaultOpen?: boolean;
   /** Report an action or updated choice. */
@@ -33,6 +35,7 @@ export function DropdownMenu({
   items = [],
   disabled = false,
   defaultOpen = false,
+  menuBarIndex = undefined,
   onSelect = () => {},
   className = "",
   style = {},
@@ -254,11 +257,18 @@ export function DropdownMenu({
         style={style}
         data-motion={reduced ? "off" : undefined}
         ref={host}
+        role={menuBarIndex === undefined ? undefined : "none"}
       >
         <button
           type="button"
           aria-haspopup="menu"
-          disabled={disabled || !items.length}
+          role={menuBarIndex === undefined ? undefined : "menuitem"}
+          tabIndex={menuBarIndex}
+          aria-disabled={
+            (menuBarIndex !== undefined && (disabled || !items.length)) ||
+            undefined
+          }
+          disabled={menuBarIndex === undefined && (disabled || !items.length)}
           aria-expanded={expanded}
         >
           {label}

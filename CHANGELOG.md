@@ -80,3 +80,4 @@
 - Add context-menu in React and standalone HTML. Open item-specific commands at the pointer or from the keyboard.
 - Add dialog in React and standalone HTML. Keep a short task in a native modal and return to its opener.
 - Add drawer in React and standalone HTML. Snap an edge panel to preset sizes or swipe it away.
+- Add menubar in React and standalone HTML. Move across command groups with a single Tab stop.

@@ -1,0 +1,81 @@
+{
+  "slug": "menubar",
+  "title": "Menubar",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "menubar",
+    "group labels"
+  ],
+  "summary": "Move across command groups with a single Tab stop.",
+  "whyItWorks": [
+    "Rove between top-level triggers using arrows, Home, End and typeahead.",
+    "Switch an open menu with the pointer or horizontal keys.",
+    "Delegate choice states, nested navigation and focus return to Dropdown Menu."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "group labels",
+      "commands",
+      "selection callback"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "dropdown-menu"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "menubar react 360 light trivionix / component contract": true,
+      "menubar react 360 light obsidian / component contract": true,
+      "menubar react 360 light aurora / component contract": true,
+      "menubar react 360 dark trivionix / component contract": true,
+      "menubar react 360 dark obsidian / component contract": true,
+      "menubar react 360 dark aurora / component contract": true,
+      "menubar react 768 light trivionix / component contract": true,
+      "menubar react 768 light obsidian / component contract": true,
+      "menubar react 768 light aurora / component contract": true,
+      "menubar react 768 dark trivionix / component contract": true,
+      "menubar react 768 dark obsidian / component contract": true,
+      "menubar react 768 dark aurora / component contract": true,
+      "menubar react 1440 light trivionix / component contract": true,
+      "menubar react 1440 light obsidian / component contract": true,
+      "menubar react 1440 light aurora / component contract": true,
+      "menubar react 1440 dark trivionix / component contract": true,
+      "menubar react 1440 dark obsidian / component contract": true,
+      "menubar react 1440 dark aurora / component contract": true,
+      "menubar html 360 light trivionix / component contract": true,
+      "menubar html 360 light obsidian / component contract": true,
+      "menubar html 360 light aurora / component contract": true,
+      "menubar html 360 dark trivionix / component contract": true,
+      "menubar html 360 dark obsidian / component contract": true,
+      "menubar html 360 dark aurora / component contract": true,
+      "menubar html 768 light trivionix / component contract": true,
+      "menubar html 768 light obsidian / component contract": true,
+      "menubar html 768 light aurora / component contract": true,
+      "menubar html 768 dark trivionix / component contract": true,
+      "menubar html 768 dark obsidian / component contract": true,
+      "menubar html 768 dark aurora / component contract": true,
+      "menubar html 1440 light trivionix / component contract": true,
+      "menubar html 1440 light obsidian / component contract": true,
+      "menubar html 1440 light aurora / component contract": true,
+      "menubar html 1440 dark trivionix / component contract": true,
+      "menubar html 1440 dark obsidian / component contract": true,
+      "menubar html 1440 dark aurora / component contract": true
+    }
+  }
+}
