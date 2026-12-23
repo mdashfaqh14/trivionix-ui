@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Popover</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-popover {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-popover:focus-visible,
+      .tx-popover :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-popover button {
+        cursor: pointer;
+      }
+      .tx-popover button {
+        background: var(--tx-surface-2);
+        padding: 9px 14px;
+        border-radius: var(--tx-radius);
+        overflow-wrap: anywhere;
+      }
+      .tx-popover > button:after {
+        content: "";
+        display: inline-block;
+        margin: 0 1px 3px 12px;
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+        width: 7px;
+        height: 7px;
+        transform: rotate(45deg);
+      }
+      .tx-popover > button[aria-expanded="true"]:after {
+        transform: rotate(225deg);
+        margin-bottom: 0;
+      }
+      .tx-popover button:disabled {
+        cursor: default;
+        color: var(--tx-muted);
+      }
+      .tx-popover [role="dialog"] {
+        padding: 16px;
+        color: var(--tx-ink);
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        box-shadow: 0 4px 20px var(--tx-glow);
+        overflow-wrap: anywhere;
+      }
+      .tx-popover [role="dialog"] > button:last-child {
+        margin: 16px 0 0 auto;
+        display: block;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-popover,
+        .tx-popover * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-popover,
+      .tx-popover[data-motion="off"],
+      [data-motion="off"] .tx-popover *,
+      .tx-popover[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states" data-compact>
+        <section data-example="0">
+          <small>Bottom · start</small>
+          <div class="tx-popover" data-side="bottom" data-align="start">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Trip notes
+            </button>
+            <div role="dialog" hidden>
+              Pack ropes for the crossing.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Bottom · center</small>
+          <div class="tx-popover" data-side="bottom" data-align="center">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Trip notes
+            </button>
+            <div role="dialog" hidden>
+              Pack ropes for the crossing.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Bottom · end</small>
+          <div class="tx-popover" data-side="bottom" data-align="end">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Trip notes
+            </button>
+            <div role="dialog" hidden>
+              Pack ropes for the crossing.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Top · start</small>
+          <div class="tx-popover" data-side="top" data-align="start">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Departure
+            </button>
+            <div role="dialog" hidden>
+              Meet at the gate at 7 am.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="4">
+          <small>Top · center</small>
+          <div class="tx-popover" data-side="top" data-align="center">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Departure
+            </button>
+            <div role="dialog" hidden>
+              Meet at the gate at 7 am.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="5">
+          <small>Top · end</small>
+          <div class="tx-popover" data-side="top" data-align="end">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Departure
+            </button>
+            <div role="dialog" hidden>
+              Meet at the gate at 7 am.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="6">
+          <small>Start · start</small>
+          <div class="tx-popover" data-side="start" data-align="start">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Parking
+            </button>
+            <div role="dialog" hidden>
+              Use the east entrance.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="7">
+          <small>Start · center</small>
+          <div class="tx-popover" data-side="start" data-align="center">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Parking
+            </button>
+            <div role="dialog" hidden>
+              Use the east entrance.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="8">
+          <small>Start · end</small>
+          <div class="tx-popover" data-side="start" data-align="end">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Parking
+            </button>
+            <div role="dialog" hidden>
+              Use the east entrance.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="9">
+          <small>End · start</small>
+          <div class="tx-popover" data-side="end" data-align="start">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Return
+            </button>
+            <div role="dialog" hidden>
+              Follow the white markers.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="10">
+          <small>End · center</small>
+          <div class="tx-popover" data-side="end" data-align="center">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Return
+            </button>
+            <div role="dialog" hidden>
+              Follow the white markers.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="11">
+          <small>End · end</small>
+          <div class="tx-popover" data-side="end" data-align="end">
+            <button type="button" aria-expanded="false" aria-haspopup="dialog">
+              Return
+            </button>
+            <div role="dialog" hidden>
+              Follow the white markers.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="12">
+          <small>Disabled</small>
+          <div class="tx-popover" data-side="bottom" data-align="start">
+            <button
+              type="button"
+              disabled
+              aria-expanded="false"
+              aria-haspopup="dialog"
+            >
+              Supplies
+            </button>
+            <div role="dialog" hidden>
+              Awaiting inventory.<button type="button">Close</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- tx:include floating -->
+    <script>
+      document.querySelectorAll(".tx-popover").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const trigger = root.firstElementChild,
+          panel = root.lastElementChild,
+          close = panel.lastElementChild;
+        panel.id = "tx-popover-" + index;
+        panel.setAttribute("aria-label", trigger.textContent);
+        trigger.setAttribute("aria-controls", panel.id);
+        let dispose;
+        function set(open) {
+          if (open === !panel.hidden) return;
+          trigger.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+          if (open) {
+            dispose = window.txParts.floating.floatPanel(trigger, panel, {
+              placement: root.dataset.side,
+              align: root.dataset.align,
+              width: 230,
+            });
+            panel
+              .querySelector("a[href],button,input,textarea,select")
+              ?.focus();
+          } else dispose?.();
+        }
+        trigger.onclick = () => set(panel.hidden);
+        close.onclick = () => {
+          set(false);
+          trigger.focus();
+        };
+        root.onkeydown = (e) => {
+          if (!panel.hidden && e.key === "Escape") {
+            e.preventDefault();
+            close.click();
+          }
+        };
+        function outside(e) {
+          if (!root.contains(e.target)) set(false);
+        }
+        document.addEventListener("focusin", outside);
+        document.addEventListener("pointerdown", outside);
+      });
+    </script>
+  </body>
+</html>
