@@ -71,3 +71,4 @@
 - Add loading-overlay in React and standalone HTML. Block interaction with a busy section and label the work in progress.
 - Add tabs in React and standalone HTML. Move an active marker between tabs of unequal widths.
 - Add breadcrumb in React and standalone HTML. Keep the first and current page visible on a long path.
+- Add pagination in React and standalone HTML. Move through a long result set with a bounded page window.

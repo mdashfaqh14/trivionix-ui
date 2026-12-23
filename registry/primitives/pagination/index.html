@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pagination</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-pagination {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-pagination:focus-visible,
+      .tx-pagination :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-pagination button {
+        cursor: pointer;
+      }
+      .tx-pagination {
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+      .tx-pagination > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .tx-pagination button {
+        min-width: 30px;
+        min-height: 34px;
+        border-radius: var(--tx-radius);
+        padding: 4px;
+        background: var(--tx-surface);
+      }
+      .tx-pagination button:disabled {
+        color: var(--tx-muted);
+        cursor: default;
+      }
+      .tx-pagination button:first-child,
+      .tx-pagination button:last-child {
+        font-size: 20px;
+      }
+      .tx-pagination button[aria-current] {
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+        font-weight: 650;
+      }
+      .tx-pagination output {
+        display: block;
+        font-size: 13px;
+        color: var(--tx-muted);
+        margin-top: 8px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-pagination,
+        .tx-pagination * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-pagination,
+      .tx-pagination[data-motion="off"],
+      [data-motion="off"] .tx-pagination *,
+      .tx-pagination[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>First</small>
+          <nav
+            class="tx-pagination"
+            aria-label="Survey pages"
+            data-count="12"
+            data-page="1"
+          >
+            <div></div>
+            <output></output>
+          </nav>
+        </section>
+        <section data-example="1">
+          <small>Middle</small>
+          <nav
+            class="tx-pagination"
+            aria-label="Index pages"
+            data-count="24"
+            data-page="13"
+          >
+            <div></div>
+            <output></output>
+          </nav>
+        </section>
+        <section data-example="2">
+          <small>Last</small>
+          <nav
+            class="tx-pagination"
+            aria-label="Index pages"
+            data-count="4"
+            data-page="4"
+          >
+            <div></div>
+            <output></output>
+          </nav>
+        </section>
+        <section data-example="3">
+          <small>Disabled</small>
+          <nav
+            class="tx-pagination"
+            aria-label="Index pages"
+            data-count="8"
+            data-page="3"
+            data-disabled
+          >
+            <div></div>
+            <output></output>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-pagination").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const total = Math.max(1, Math.floor(Number(root.dataset.count))),
+          disabled = root.hasAttribute("data-disabled"),
+          buttons = root.firstElementChild;
+        let current = Math.max(1, Math.min(total, Number(root.dataset.page)));
+        function render() {
+          const focus = buttons.contains(document.activeElement)
+            ? document.activeElement.getAttribute("aria-label")
+            : null;
+          buttons.replaceChildren();
+          function button(text, name, n, edge = false) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("aria-label", name);
+            b.textContent = text;
+            b.disabled = disabled || n < 1 || n > total;
+            if (!edge && n === current) b.setAttribute("aria-current", "page");
+            b.onclick = () => {
+              if (n === current) return;
+              current = n;
+              root.dataset.page = String(n);
+              render();
+              root.dispatchEvent(
+                new CustomEvent("tx-page-change", { detail: n, bubbles: true }),
+              );
+            };
+            buttons.append(b);
+          }
+          button("‹", "Previous", current - 1, true);
+          const pages = [
+            ...new Set(
+              [1, current - 1, current, current + 1, total].filter(
+                (n) => n >= 1 && n <= total,
+              ),
+            ),
+          ];
+          pages.forEach((n, i) => {
+            if (n - pages[i - 1] > 1) {
+              const gap = document.createElement("span");
+              gap.setAttribute("aria-hidden", "true");
+              gap.textContent = "…";
+              buttons.append(gap);
+            }
+            button(n, "Page " + n, n);
+          });
+          button("›", "Next", current + 1, true);
+          root.lastElementChild.textContent = "Page " + current + " / " + total;
+          if (focus)
+            (
+              Array.from(
+                buttons.querySelectorAll("button:not(:disabled)"),
+              ).find((b) => b.getAttribute("aria-label") === focus) ||
+              buttons.querySelector("[aria-current]")
+            )?.focus();
+        }
+        render();
+      });
+    </script>
+  </body>
+</html>
