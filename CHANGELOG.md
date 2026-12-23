@@ -69,3 +69,4 @@
 - Add status-dot in React and standalone HTML. Read availability by shape and text alongside colour.
 - Add meter in React and standalone HTML. Compare a measured value with a marked threshold.
 - Add loading-overlay in React and standalone HTML. Block interaction with a busy section and label the work in progress.
+- Add tabs in React and standalone HTML. Move an active marker between tabs of unequal widths.
