@@ -1,0 +1,82 @@
+{
+  "slug": "loading-overlay",
+  "title": "Loading Overlay",
+  "type": "primitive",
+  "category": "primitives",
+  "composes": [
+    "spinner"
+  ],
+  "tags": [
+    "feedback",
+    "loading",
+    "overlay",
+    "child content"
+  ],
+  "summary": "Block interaction with a busy section and label the work in progress.",
+  "whyItWorks": [
+    "Confine the overlay to its own region.",
+    "Use inert to exclude covered controls from keyboard and pointer interaction.",
+    "Reuse the spinner and keep the announcement outside the busy content."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "child content",
+      "loading message",
+      "busy state"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "loading-overlay react 360 light trivionix / component contract": true,
+      "loading-overlay react 360 light obsidian / component contract": true,
+      "loading-overlay react 360 light aurora / component contract": true,
+      "loading-overlay react 360 dark trivionix / component contract": true,
+      "loading-overlay react 360 dark obsidian / component contract": true,
+      "loading-overlay react 360 dark aurora / component contract": true,
+      "loading-overlay react 768 light trivionix / component contract": true,
+      "loading-overlay react 768 light obsidian / component contract": true,
+      "loading-overlay react 768 light aurora / component contract": true,
+      "loading-overlay react 768 dark trivionix / component contract": true,
+      "loading-overlay react 768 dark obsidian / component contract": true,
+      "loading-overlay react 768 dark aurora / component contract": true,
+      "loading-overlay react 1440 light trivionix / component contract": true,
+      "loading-overlay react 1440 light obsidian / component contract": true,
+      "loading-overlay react 1440 light aurora / component contract": true,
+      "loading-overlay react 1440 dark trivionix / component contract": true,
+      "loading-overlay react 1440 dark obsidian / component contract": true,
+      "loading-overlay react 1440 dark aurora / component contract": true,
+      "loading-overlay html 360 light trivionix / component contract": true,
+      "loading-overlay html 360 light obsidian / component contract": true,
+      "loading-overlay html 360 light aurora / component contract": true,
+      "loading-overlay html 360 dark trivionix / component contract": true,
+      "loading-overlay html 360 dark obsidian / component contract": true,
+      "loading-overlay html 360 dark aurora / component contract": true,
+      "loading-overlay html 768 light trivionix / component contract": true,
+      "loading-overlay html 768 light obsidian / component contract": true,
+      "loading-overlay html 768 light aurora / component contract": true,
+      "loading-overlay html 768 dark trivionix / component contract": true,
+      "loading-overlay html 768 dark obsidian / component contract": true,
+      "loading-overlay html 768 dark aurora / component contract": true,
+      "loading-overlay html 1440 light trivionix / component contract": true,
+      "loading-overlay html 1440 light obsidian / component contract": true,
+      "loading-overlay html 1440 light aurora / component contract": true,
+      "loading-overlay html 1440 dark trivionix / component contract": true,
+      "loading-overlay html 1440 dark obsidian / component contract": true,
+      "loading-overlay html 1440 dark aurora / component contract": true
+    }
+  }
+}
