@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("date-picker", {
+  overlay: true,
   async interact(root) {
     await expect(root.locator("[data-example]")).toHaveCount(4);
     const primary = root.locator('[data-example="0"]');

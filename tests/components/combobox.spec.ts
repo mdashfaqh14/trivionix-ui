@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("combobox", {
+  overlay: true,
   async interact(root) {
     await expect(root.locator("[data-example]")).toHaveCount(4);
     root = root.locator('[data-example="0"]');
