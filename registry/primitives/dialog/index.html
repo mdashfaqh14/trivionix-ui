@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dialog</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+    <style data-part>
+      .tx-dialog {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-dialog:focus-visible,
+      .tx-dialog :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-dialog button {
+        cursor: pointer;
+      }
+      .tx-dialog > button,
+      .tx-dialog dialog > header > button {
+        padding: 9px 14px;
+        background: var(--tx-surface-2);
+        border-radius: var(--tx-radius);
+      }
+      .tx-dialog > button:disabled {
+        cursor: default;
+        color: var(--tx-muted);
+      }
+      .tx-dialog dialog {
+        margin: auto;
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 20px;
+        width: 24rem;
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        box-shadow: 0 8px 30px var(--tx-glow);
+        overflow-wrap: anywhere;
+      }
+      .tx-dialog dialog::backdrop {
+        background: color-mix(in srgb, var(--tx-ink) 35%, transparent);
+      }
+      .tx-dialog dialog > header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .tx-dialog header strong {
+        font-size: 19px;
+      }
+      .tx-dialog dialog label {
+        display: grid;
+        gap: 8px;
+      }
+      .tx-dialog dialog input {
+        min-width: 0;
+        padding: 8px;
+        border: 1px solid var(--tx-muted);
+        border-radius: var(--tx-radius);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-dialog,
+        .tx-dialog * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-dialog,
+      .tx-dialog[data-motion="off"],
+      [data-motion="off"] .tx-dialog *,
+      .tx-dialog[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+    <style>
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Form</small>
+          <div class="tx-dialog">
+            <button type="button" aria-haspopup="dialog">Edit route</button>
+            <dialog>
+              <header>
+                <strong>Route details</strong
+                ><button type="button">Close</button>
+              </header>
+              <div>
+                <label>Route name<input value="East ridge" /></label>
+              </div>
+            </dialog>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Information</small>
+          <div class="tx-dialog">
+            <button type="button" aria-haspopup="dialog">Read notes</button>
+            <dialog>
+              <header>
+                <strong>Conditions</strong><button type="button">Close</button>
+              </header>
+              <div>Leave the upper trail before dusk.</div>
+            </dialog>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Disabled</small>
+          <div class="tx-dialog">
+            <button type="button" aria-haspopup="dialog" disabled>
+              View report
+            </button>
+            <dialog>
+              <header>
+                <strong>Survey report</strong
+                ><button type="button">Close</button>
+              </header>
+              <div>No report available.</div>
+            </dialog>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script data-part>
+      document.querySelectorAll(".tx-dialog").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        function lockPage() {
+          const root = document.documentElement,
+            body = document.body;
+          const previous = [root.style.overflow, body.style.overflow];
+          root.style.overflow = body.style.overflow = "hidden";
+          return () => {
+            [root.style.overflow, body.style.overflow] = previous;
+          };
+        }
+        const trigger = root.firstElementChild,
+          dialog = root.querySelector("dialog"),
+          close = dialog.querySelector("button"),
+          id = "tx-dialog-" + index;
+        dialog.id = id;
+        trigger.setAttribute("aria-controls", id);
+        dialog.setAttribute(
+          "aria-labelledby",
+          (dialog.querySelector("strong").id = id + "-title"),
+        );
+        let unlock;
+        trigger.onclick = () => {
+          if (dialog.open) return;
+          dialog.showModal();
+          unlock = lockPage();
+        };
+        close.onclick = () => dialog.close();
+        dialog.onclose = () => {
+          unlock?.();
+          unlock = null;
+          trigger.focus({ preventScroll: true });
+        };
+        dialog.onkeydown = (event) => {
+          if (event.key !== "Tab") return;
+          const targets = Array.from(
+            dialog.querySelectorAll(
+              "a[href],button,input,select,textarea,[tabindex]",
+            ),
+          ).filter(
+            (el) =>
+              el.tabIndex >= 0 &&
+              !el.matches(":disabled") &&
+              el.getClientRects().length &&
+              !el.closest("[inert]"),
+          );
+          const first = targets[0],
+            last = targets.at(-1);
+          if (!first || !last) return;
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
