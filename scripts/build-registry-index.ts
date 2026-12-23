@@ -1,8 +1,10 @@
 import { globSync, readFileSync, writeFileSync } from "node:fs";
-import { parse } from "node:path";
+import { parse, relative } from "node:path";
+import { compositions } from "./composition";
 import { catalog, write } from "./catalog";
 const homepage = process.env.REGISTRY_ORIGIN ?? "http://localhost:3000";
 const url = (name: string) => new URL("/r/" + name + ".json", homepage).href;
+const styles = globSync("registry/lib/*.css").map((path) => parse(path).name);
 const libs = globSync("registry/lib/*.{ts,tsx,css}")
   .sort()
   .map((path) => {
@@ -11,24 +13,21 @@ const libs = globSync("registry/lib/*.{ts,tsx,css}")
       name,
       type: "registry:lib",
       files: [{ path, type: "registry:lib", target: "registry/lib/" + base }],
-      registryDependencies:
-        name === "tx-theme-provider" ? [url("tx-tokens")] : [],
+      registryDependencies: base.endsWith(".tsx") ? styles.map(url) : [],
     };
   });
 const entries = catalog();
+const { direct, nested } = compositions(entries);
 const items = entries.map(({ slug, file, meta }) => {
   const source = readFileSync(file, "utf8");
   const required = libs.filter(
     ({ name }) =>
-      name === "tx-tokens" || source.includes("registry/lib/" + name),
+      styles.includes(name) || source.includes("registry/lib/" + name),
   );
-  // Keep relative imports between composed primitives intact after installation.
-  const nested = ["calendar", "date-picker", "table", "data-table"].includes(
-    slug,
-  );
-  const dependencies = required.map(({ name }) => url(name));
-  if (slug === "date-picker") dependencies.push(url("calendar"));
-  if (slug === "data-table") dependencies.push(url("table"));
+  const dependencies = [
+    ...required.map(({ name }) => url(name)),
+    ...direct(slug).map(url),
+  ];
   return {
     name: slug,
     type: "registry:component",
@@ -40,8 +39,10 @@ const items = entries.map(({ slug, file, meta }) => {
       {
         path: file,
         type: "registry:component",
+        // Preserve the relative directory layout across categories.
         target:
-          "components/trivionix/" + slug + (nested ? "/component.tsx" : ".tsx"),
+          "components/trivionix/" +
+          (nested.has(slug) ? relative("registry", file) : slug + ".tsx"),
       },
     ],
   };

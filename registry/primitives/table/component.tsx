@@ -9,6 +9,10 @@ export type TableProps = {
   columns?: ReactNode[];
   /** Row data, beginning with the row heading. */
   rows?: ReactNode[][];
+  /** Optional alignment for each column. */
+  align?: CSSProperties["textAlign"][];
+  /** Indices that support sorting. */
+  sortable?: number[];
   /** Current sort header and order when composed with a data table. */
   sort?: { column: number; direction: "ascending" | "descending" } | null;
   /** Alternate row backgrounds. */
@@ -35,6 +39,8 @@ export function Table({
     ["Ledge", "6", "5.1"],
   ],
   sort = null,
+  align = [],
+  sortable = [],
   zebra = true,
   defaultCompact = false,
   onDensityChange = () => {},
@@ -89,7 +95,14 @@ export function Table({
                   <th
                     scope="col"
                     key={i}
-                    aria-sort={i === sort?.column ? sort.direction : undefined}
+                    style={{ textAlign: align[i] }}
+                    aria-sort={
+                      i === sort?.column
+                        ? sort.direction
+                        : sortable.includes(i)
+                          ? "none"
+                          : undefined
+                    }
                   >
                     {column}
                   </th>
@@ -99,9 +112,13 @@ export function Table({
             <tbody>
               {rows.map(([heading, ...cells], i) => (
                 <tr key={i}>
-                  <th scope="row">{heading}</th>
+                  <th scope="row" style={{ textAlign: align[0] }}>
+                    {heading}
+                  </th>
                   {cells.map((value, j) => (
-                    <td key={j}>{value}</td>
+                    <td key={j} style={{ textAlign: align[j + 1] }}>
+                      {value}
+                    </td>
                   ))}
                 </tr>
               ))}

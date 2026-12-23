@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Banner Sticky</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-banner-sticky {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-banner-sticky:focus-visible,
+      .tx-banner-sticky :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-banner-sticky button {
+        cursor: pointer;
+      }
+      .tx-banner-sticky {
+        position: sticky;
+        z-index: 1;
+        padding: 12px;
+        background: var(--tx-ink);
+        color: var(--tx-canvas);
+        border-radius: var(--tx-radius);
+        overflow-wrap: anywhere;
+      }
+      .tx-banner-sticky:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .tx-banner-sticky[data-position="top"] {
+        top: 0;
+      }
+      .tx-banner-sticky[data-position="bottom"] {
+        bottom: 0;
+      }
+      .tx-banner-sticky button {
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .tx-banner-sticky button:focus-visible {
+        outline-color: var(--tx-canvas);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-banner-sticky,
+        .tx-banner-sticky * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-banner-sticky,
+      .tx-banner-sticky[data-motion="off"],
+      [data-motion="off"] .tx-banner-sticky *,
+      .tx-banner-sticky[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .notice-demo {
+        width: 100%;
+        height: 205px;
+        overflow: auto;
+        padding: 6px;
+      }
+      .notice-demo p {
+        font: 15px/1.4 var(--tx-font-display);
+        margin: 0;
+        padding: 20px 8px;
+      }
+      .tx-states button[data-demo] {
+        font: 500 14px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+        background: var(--tx-surface-2);
+        padding: 7px 12px;
+        border-radius: var(--tx-radius);
+        cursor: pointer;
+      }
+      .tx-states [data-demo]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Top · optional</small>
+          <div
+            class="notice-demo"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable notes"
+          >
+            <aside class="tx-banner-sticky" data-position="top">
+              <div role="status">Trail closed until noon.</div>
+              <button type="button">Dismiss</button>
+            </aside>
+            <button type="button" data-demo hidden>Restore</button>
+            <p>Route notes</p>
+            <p>Check trail conditions.</p>
+            <p>Carry water to the pass.</p>
+            <p>Follow the lower track.</p>
+            <p>Return before dark.</p>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Top · persistent</small>
+          <div
+            class="notice-demo"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable notes"
+          >
+            <aside class="tx-banner-sticky" data-position="top">
+              <div role="status">Trail closed until noon.</div>
+            </aside>
+            <p>Route notes</p>
+            <p>Check trail conditions.</p>
+            <p>Carry water to the pass.</p>
+            <p>Follow the lower track.</p>
+            <p>Return before dark.</p>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Bottom · optional</small>
+          <div
+            class="notice-demo"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable notes"
+          >
+            <p>Route notes</p>
+            <p>Check trail conditions.</p>
+            <p>Carry water to the pass.</p>
+            <p>Follow the lower track.</p>
+            <p>Return before dark.</p>
+            <aside class="tx-banner-sticky" data-position="bottom">
+              <div role="status">Sync paused while offline.</div>
+              <button type="button">Dismiss</button>
+            </aside>
+            <button type="button" data-demo hidden>Restore</button>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Bottom · persistent</small>
+          <div
+            class="notice-demo"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable notes"
+          >
+            <p>Route notes</p>
+            <p>Check trail conditions.</p>
+            <p>Carry water to the pass.</p>
+            <p>Follow the lower track.</p>
+            <p>Return before dark.</p>
+            <aside class="tx-banner-sticky" data-position="bottom">
+              <div role="status">Sync paused while offline.</div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-banner-sticky").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const b = root.querySelector("button");
+        if (!b) return;
+        const restore = root.parentElement.querySelector("[data-demo]");
+        b.onclick = () => {
+          root.hidden = true;
+          root.dispatchEvent(new CustomEvent("tx-dismiss", { bubbles: true }));
+          if (restore) {
+            restore.hidden = false;
+            restore.focus();
+          }
+        };
+        if (restore)
+          restore.onclick = () => {
+            restore.hidden = true;
+            root.hidden = false;
+            b.focus();
+          };
+      });
+    </script>
+  </body>
+</html>

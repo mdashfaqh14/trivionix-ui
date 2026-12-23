@@ -1,0 +1,79 @@
+{
+  "slug": "inline-validation",
+  "title": "Inline Validation",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "feedback",
+    "inline",
+    "validation",
+    "validator"
+  ],
+  "summary": "Explain a field requirement and validate the entry in place.",
+  "whyItWorks": [
+    "Keep help and errors in one stable line below the input.",
+    "Connect the line through aria-describedby and expose errors on the field.",
+    "Allow different validation rules without owning a form."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "validator",
+      "messages",
+      "field label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "inline-validation react 360 light trivionix / component contract": true,
+      "inline-validation react 360 light obsidian / component contract": true,
+      "inline-validation react 360 light aurora / component contract": true,
+      "inline-validation react 360 dark trivionix / component contract": true,
+      "inline-validation react 360 dark obsidian / component contract": true,
+      "inline-validation react 360 dark aurora / component contract": true,
+      "inline-validation react 768 light trivionix / component contract": true,
+      "inline-validation react 768 light obsidian / component contract": true,
+      "inline-validation react 768 light aurora / component contract": true,
+      "inline-validation react 768 dark trivionix / component contract": true,
+      "inline-validation react 768 dark obsidian / component contract": true,
+      "inline-validation react 768 dark aurora / component contract": true,
+      "inline-validation react 1440 light trivionix / component contract": true,
+      "inline-validation react 1440 light obsidian / component contract": true,
+      "inline-validation react 1440 light aurora / component contract": true,
+      "inline-validation react 1440 dark trivionix / component contract": true,
+      "inline-validation react 1440 dark obsidian / component contract": true,
+      "inline-validation react 1440 dark aurora / component contract": true,
+      "inline-validation html 360 light trivionix / component contract": true,
+      "inline-validation html 360 light obsidian / component contract": true,
+      "inline-validation html 360 light aurora / component contract": true,
+      "inline-validation html 360 dark trivionix / component contract": true,
+      "inline-validation html 360 dark obsidian / component contract": true,
+      "inline-validation html 360 dark aurora / component contract": true,
+      "inline-validation html 768 light trivionix / component contract": true,
+      "inline-validation html 768 light obsidian / component contract": true,
+      "inline-validation html 768 light aurora / component contract": true,
+      "inline-validation html 768 dark trivionix / component contract": true,
+      "inline-validation html 768 dark obsidian / component contract": true,
+      "inline-validation html 768 dark aurora / component contract": true,
+      "inline-validation html 1440 light trivionix / component contract": true,
+      "inline-validation html 1440 light obsidian / component contract": true,
+      "inline-validation html 1440 light aurora / component contract": true,
+      "inline-validation html 1440 dark trivionix / component contract": true,
+      "inline-validation html 1440 dark obsidian / component contract": true,
+      "inline-validation html 1440 dark aurora / component contract": true
+    }
+  }
+}

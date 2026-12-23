@@ -1,0 +1,79 @@
+{
+  "slug": "status-dot",
+  "title": "Status Dot",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "feedback",
+    "status",
+    "dot",
+    "availability text"
+  ],
+  "summary": "Read availability by shape and text alongside colour.",
+  "whyItWorks": [
+    "Give each status a distinct silhouette.",
+    "Keep the label visible beside the symbol.",
+    "Announce changes through a polite status region."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "availability text",
+      "status",
+      "size"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "status-dot react 360 light trivionix / component contract": true,
+      "status-dot react 360 light obsidian / component contract": true,
+      "status-dot react 360 light aurora / component contract": true,
+      "status-dot react 360 dark trivionix / component contract": true,
+      "status-dot react 360 dark obsidian / component contract": true,
+      "status-dot react 360 dark aurora / component contract": true,
+      "status-dot react 768 light trivionix / component contract": true,
+      "status-dot react 768 light obsidian / component contract": true,
+      "status-dot react 768 light aurora / component contract": true,
+      "status-dot react 768 dark trivionix / component contract": true,
+      "status-dot react 768 dark obsidian / component contract": true,
+      "status-dot react 768 dark aurora / component contract": true,
+      "status-dot react 1440 light trivionix / component contract": true,
+      "status-dot react 1440 light obsidian / component contract": true,
+      "status-dot react 1440 light aurora / component contract": true,
+      "status-dot react 1440 dark trivionix / component contract": true,
+      "status-dot react 1440 dark obsidian / component contract": true,
+      "status-dot react 1440 dark aurora / component contract": true,
+      "status-dot html 360 light trivionix / component contract": true,
+      "status-dot html 360 light obsidian / component contract": true,
+      "status-dot html 360 light aurora / component contract": true,
+      "status-dot html 360 dark trivionix / component contract": true,
+      "status-dot html 360 dark obsidian / component contract": true,
+      "status-dot html 360 dark aurora / component contract": true,
+      "status-dot html 768 light trivionix / component contract": true,
+      "status-dot html 768 light obsidian / component contract": true,
+      "status-dot html 768 light aurora / component contract": true,
+      "status-dot html 768 dark trivionix / component contract": true,
+      "status-dot html 768 dark obsidian / component contract": true,
+      "status-dot html 768 dark aurora / component contract": true,
+      "status-dot html 1440 light trivionix / component contract": true,
+      "status-dot html 1440 light obsidian / component contract": true,
+      "status-dot html 1440 light aurora / component contract": true,
+      "status-dot html 1440 dark trivionix / component contract": true,
+      "status-dot html 1440 dark obsidian / component contract": true,
+      "status-dot html 1440 dark aurora / component contract": true
+    }
+  }
+}

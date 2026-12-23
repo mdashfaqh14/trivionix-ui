@@ -1,0 +1,79 @@
+{
+  "slug": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "dropdown",
+    "menu",
+    "commands"
+  ],
+  "summary": "Open grouped commands with nested choices and keyboard navigation.",
+  "whyItWorks": [
+    "Keep disabled items discoverable without allowing activation.",
+    "Move through visible siblings and enter submenus with the arrow keys.",
+    "Keep checkbox and radio changes in context while ordinary actions close the menu."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "commands",
+      "choice groups",
+      "button label"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "dropdown-menu react 360 light trivionix / component contract": true,
+      "dropdown-menu react 360 light obsidian / component contract": true,
+      "dropdown-menu react 360 light aurora / component contract": true,
+      "dropdown-menu react 360 dark trivionix / component contract": true,
+      "dropdown-menu react 360 dark obsidian / component contract": true,
+      "dropdown-menu react 360 dark aurora / component contract": true,
+      "dropdown-menu react 768 light trivionix / component contract": true,
+      "dropdown-menu react 768 light obsidian / component contract": true,
+      "dropdown-menu react 768 light aurora / component contract": true,
+      "dropdown-menu react 768 dark trivionix / component contract": true,
+      "dropdown-menu react 768 dark obsidian / component contract": true,
+      "dropdown-menu react 768 dark aurora / component contract": true,
+      "dropdown-menu react 1440 light trivionix / component contract": true,
+      "dropdown-menu react 1440 light obsidian / component contract": true,
+      "dropdown-menu react 1440 light aurora / component contract": true,
+      "dropdown-menu react 1440 dark trivionix / component contract": true,
+      "dropdown-menu react 1440 dark obsidian / component contract": true,
+      "dropdown-menu react 1440 dark aurora / component contract": true,
+      "dropdown-menu html 360 light trivionix / component contract": true,
+      "dropdown-menu html 360 light obsidian / component contract": true,
+      "dropdown-menu html 360 light aurora / component contract": true,
+      "dropdown-menu html 360 dark trivionix / component contract": true,
+      "dropdown-menu html 360 dark obsidian / component contract": true,
+      "dropdown-menu html 360 dark aurora / component contract": true,
+      "dropdown-menu html 768 light trivionix / component contract": true,
+      "dropdown-menu html 768 light obsidian / component contract": true,
+      "dropdown-menu html 768 light aurora / component contract": true,
+      "dropdown-menu html 768 dark trivionix / component contract": true,
+      "dropdown-menu html 768 dark obsidian / component contract": true,
+      "dropdown-menu html 768 dark aurora / component contract": true,
+      "dropdown-menu html 1440 light trivionix / component contract": true,
+      "dropdown-menu html 1440 light obsidian / component contract": true,
+      "dropdown-menu html 1440 light aurora / component contract": true,
+      "dropdown-menu html 1440 dark trivionix / component contract": true,
+      "dropdown-menu html 1440 dark obsidian / component contract": true,
+      "dropdown-menu html 1440 dark aurora / component contract": true
+    }
+  }
+}

@@ -62,3 +62,14 @@
 - Add toast in React and standalone HTML. Stack archive notices with undo and swipe dismissal.
 - Add progress in React and standalone HTML. Track a route export with a line, ring or segmented scale.
 - Add skeleton in React and standalone HTML. Reserve a place for survey results while data loads.
+- Generalize Data Table with typed fields, configurable filtering and controlled or local selection across pages.
+- Derive reusable HTML parts, relative import checks and registry dependencies from component metadata.\n- Add spinner in React and standalone HTML. Pair a concise loading label with a ring, dots or rising bars.
+- Add banner-sticky in React and standalone HTML. Keep a notice visible at either edge of a scrolling section.
+- Add inline-validation in React and standalone HTML. Explain a field requirement and validate the entry in place.
+- Add status-dot in React and standalone HTML. Read availability by shape and text alongside colour.
+- Add meter in React and standalone HTML. Compare a measured value with a marked threshold.
+- Add loading-overlay in React and standalone HTML. Block interaction with a busy section and label the work in progress.
+- Add tabs in React and standalone HTML. Move an active marker between tabs of unequal widths.
+- Add breadcrumb in React and standalone HTML. Keep the first and current page visible on a long path.
+- Add pagination in React and standalone HTML. Move through a long result set with a bounded page window.
+- Add dropdown-menu in React and standalone HTML. Open grouped commands with nested choices and keyboard navigation.

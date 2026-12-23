@@ -1,0 +1,78 @@
+{
+  "slug": "tabs",
+  "title": "Tabs",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "tabs",
+    "tab items"
+  ],
+  "summary": "Move an active marker between tabs of unequal widths.",
+  "whyItWorks": [
+    "Measure each button and move a fixed-width marker with transforms.",
+    "Keep only the selected tab in the tab sequence.",
+    "Skip disabled tabs and connect every panel to its label."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "tab items",
+      "initial tab",
+      "marker shape"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "tabs react 360 light trivionix / component contract": true,
+      "tabs react 360 light obsidian / component contract": true,
+      "tabs react 360 light aurora / component contract": true,
+      "tabs react 360 dark trivionix / component contract": true,
+      "tabs react 360 dark obsidian / component contract": true,
+      "tabs react 360 dark aurora / component contract": true,
+      "tabs react 768 light trivionix / component contract": true,
+      "tabs react 768 light obsidian / component contract": true,
+      "tabs react 768 light aurora / component contract": true,
+      "tabs react 768 dark trivionix / component contract": true,
+      "tabs react 768 dark obsidian / component contract": true,
+      "tabs react 768 dark aurora / component contract": true,
+      "tabs react 1440 light trivionix / component contract": true,
+      "tabs react 1440 light obsidian / component contract": true,
+      "tabs react 1440 light aurora / component contract": true,
+      "tabs react 1440 dark trivionix / component contract": true,
+      "tabs react 1440 dark obsidian / component contract": true,
+      "tabs react 1440 dark aurora / component contract": true,
+      "tabs html 360 light trivionix / component contract": true,
+      "tabs html 360 light obsidian / component contract": true,
+      "tabs html 360 light aurora / component contract": true,
+      "tabs html 360 dark trivionix / component contract": true,
+      "tabs html 360 dark obsidian / component contract": true,
+      "tabs html 360 dark aurora / component contract": true,
+      "tabs html 768 light trivionix / component contract": true,
+      "tabs html 768 light obsidian / component contract": true,
+      "tabs html 768 light aurora / component contract": true,
+      "tabs html 768 dark trivionix / component contract": true,
+      "tabs html 768 dark obsidian / component contract": true,
+      "tabs html 768 dark aurora / component contract": true,
+      "tabs html 1440 light trivionix / component contract": true,
+      "tabs html 1440 light obsidian / component contract": true,
+      "tabs html 1440 light aurora / component contract": true,
+      "tabs html 1440 dark trivionix / component contract": true,
+      "tabs html 1440 dark obsidian / component contract": true,
+      "tabs html 1440 dark aurora / component contract": true
+    }
+  }
+}

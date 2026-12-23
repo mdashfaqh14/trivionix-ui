@@ -1,0 +1,78 @@
+{
+  "slug": "spinner",
+  "title": "Spinner",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "feedback",
+    "spinner",
+    "status label"
+  ],
+  "summary": "Pair a concise loading label with a ring, dots or rising bars.",
+  "whyItWorks": [
+    "Expose the label once in a polite status region.",
+    "Keep the three shapes recognizable when frozen.",
+    "Reserve a square so the message stays in place."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "status label",
+      "style",
+      "size"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "spinner react 360 light trivionix / component contract": true,
+      "spinner react 360 light obsidian / component contract": true,
+      "spinner react 360 light aurora / component contract": true,
+      "spinner react 360 dark trivionix / component contract": true,
+      "spinner react 360 dark obsidian / component contract": true,
+      "spinner react 360 dark aurora / component contract": true,
+      "spinner react 768 light trivionix / component contract": true,
+      "spinner react 768 light obsidian / component contract": true,
+      "spinner react 768 light aurora / component contract": true,
+      "spinner react 768 dark trivionix / component contract": true,
+      "spinner react 768 dark obsidian / component contract": true,
+      "spinner react 768 dark aurora / component contract": true,
+      "spinner react 1440 light trivionix / component contract": true,
+      "spinner react 1440 light obsidian / component contract": true,
+      "spinner react 1440 light aurora / component contract": true,
+      "spinner react 1440 dark trivionix / component contract": true,
+      "spinner react 1440 dark obsidian / component contract": true,
+      "spinner react 1440 dark aurora / component contract": true,
+      "spinner html 360 light trivionix / component contract": true,
+      "spinner html 360 light obsidian / component contract": true,
+      "spinner html 360 light aurora / component contract": true,
+      "spinner html 360 dark trivionix / component contract": true,
+      "spinner html 360 dark obsidian / component contract": true,
+      "spinner html 360 dark aurora / component contract": true,
+      "spinner html 768 light trivionix / component contract": true,
+      "spinner html 768 light obsidian / component contract": true,
+      "spinner html 768 light aurora / component contract": true,
+      "spinner html 768 dark trivionix / component contract": true,
+      "spinner html 768 dark obsidian / component contract": true,
+      "spinner html 768 dark aurora / component contract": true,
+      "spinner html 1440 light trivionix / component contract": true,
+      "spinner html 1440 light obsidian / component contract": true,
+      "spinner html 1440 light aurora / component contract": true,
+      "spinner html 1440 dark trivionix / component contract": true,
+      "spinner html 1440 dark obsidian / component contract": true,
+      "spinner html 1440 dark aurora / component contract": true
+    }
+  }
+}

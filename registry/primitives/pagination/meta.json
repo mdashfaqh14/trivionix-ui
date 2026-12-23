@@ -1,0 +1,78 @@
+{
+  "slug": "pagination",
+  "title": "Pagination",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "pagination",
+    "page count"
+  ],
+  "summary": "Move through a long result set with a bounded page window.",
+  "whyItWorks": [
+    "Keep first and last pages within reach.",
+    "Replace long gaps with a noninteractive ellipsis.",
+    "Expose the current page and announce changes."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "page count",
+      "page labels",
+      "starting page"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "pagination react 360 light trivionix / component contract": true,
+      "pagination react 360 light obsidian / component contract": true,
+      "pagination react 360 light aurora / component contract": true,
+      "pagination react 360 dark trivionix / component contract": true,
+      "pagination react 360 dark obsidian / component contract": true,
+      "pagination react 360 dark aurora / component contract": true,
+      "pagination react 768 light trivionix / component contract": true,
+      "pagination react 768 light obsidian / component contract": true,
+      "pagination react 768 light aurora / component contract": true,
+      "pagination react 768 dark trivionix / component contract": true,
+      "pagination react 768 dark obsidian / component contract": true,
+      "pagination react 768 dark aurora / component contract": true,
+      "pagination react 1440 light trivionix / component contract": true,
+      "pagination react 1440 light obsidian / component contract": true,
+      "pagination react 1440 light aurora / component contract": true,
+      "pagination react 1440 dark trivionix / component contract": true,
+      "pagination react 1440 dark obsidian / component contract": true,
+      "pagination react 1440 dark aurora / component contract": true,
+      "pagination html 360 light trivionix / component contract": true,
+      "pagination html 360 light obsidian / component contract": true,
+      "pagination html 360 light aurora / component contract": true,
+      "pagination html 360 dark trivionix / component contract": true,
+      "pagination html 360 dark obsidian / component contract": true,
+      "pagination html 360 dark aurora / component contract": true,
+      "pagination html 768 light trivionix / component contract": true,
+      "pagination html 768 light obsidian / component contract": true,
+      "pagination html 768 light aurora / component contract": true,
+      "pagination html 768 dark trivionix / component contract": true,
+      "pagination html 768 dark obsidian / component contract": true,
+      "pagination html 768 dark aurora / component contract": true,
+      "pagination html 1440 light trivionix / component contract": true,
+      "pagination html 1440 light obsidian / component contract": true,
+      "pagination html 1440 light aurora / component contract": true,
+      "pagination html 1440 dark trivionix / component contract": true,
+      "pagination html 1440 dark obsidian / component contract": true,
+      "pagination html 1440 dark aurora / component contract": true
+    }
+  }
+}

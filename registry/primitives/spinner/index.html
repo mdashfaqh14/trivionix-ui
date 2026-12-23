@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spinner</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+    <style data-part>
+      .tx-spinner {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-spinner:focus-visible,
+      .tx-spinner :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-spinner button {
+        cursor: pointer;
+      }
+      .tx-spinner {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .tx-spinner [aria-hidden] {
+        width: 26px;
+        height: 26px;
+        color: var(--tx-accent);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .tx-spinner[data-size="sm"] [aria-hidden] {
+        width: 18px;
+        height: 18px;
+      }
+      .tx-spinner[data-variant="ring"] [aria-hidden] {
+        border: 3px solid;
+        border-inline-end-color: transparent;
+        border-radius: 50%;
+        animation: tx-spin calc(var(--tx-dur) * 3) linear infinite;
+      }
+      .tx-spinner:not([data-variant="ring"]) i {
+        width: 24%;
+        background: currentColor;
+        border-radius: var(--tx-radius);
+        animation: tx-spin-pulse calc(var(--tx-dur) * 2) var(--tx-ease)
+          alternate infinite;
+      }
+      .tx-spinner[data-variant="dots"] i {
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+      .tx-spinner[data-variant="bars"] i {
+        height: 78%;
+      }
+      .tx-spinner[data-variant="bars"] i:nth-child(2) {
+        height: 100%;
+      }
+      .tx-spinner:not([data-variant="ring"]) i:nth-child(2) {
+        animation-delay: var(--tx-dur-fast);
+      }
+      .tx-spinner:not([data-variant="ring"]) i:last-child {
+        animation-delay: var(--tx-dur-slow);
+      }
+      @keyframes tx-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @keyframes tx-spin-pulse {
+        to {
+          opacity: 0.5;
+          transform: scaleY(0.45);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-spinner,
+        .tx-spinner * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-spinner,
+      .tx-spinner[data-motion="off"],
+      [data-motion="off"] .tx-spinner *,
+      .tx-spinner[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+    <style>
+      .tx-states button[data-demo] {
+        font: 500 14px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+        background: var(--tx-surface-2);
+        padding: 7px 12px;
+        border-radius: var(--tx-radius);
+        cursor: pointer;
+      }
+      .tx-states [data-demo]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states" data-compact>
+        <section data-example="0">
+          <small>Ring · sm</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="ring"
+            data-size="sm"
+            ><span>Saving draft</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+        <section data-example="1">
+          <small>Ring · md</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="ring"
+            data-size="md"
+            ><span>Saving draft</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+        <section data-example="2">
+          <small>Dots · sm</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="dots"
+            data-size="sm"
+            ><span>Reading map</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+        <section data-example="3">
+          <small>Dots · md</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="dots"
+            data-size="md"
+            ><span>Reading map</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+        <section data-example="4">
+          <small>Bars · sm</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="bars"
+            data-size="sm"
+            ><span>Indexing routes</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+        <section data-example="5">
+          <small>Bars · md</small
+          ><span
+            class="tx-spinner"
+            role="status"
+            data-variant="bars"
+            data-size="md"
+            ><span>Indexing routes</span></span
+          ><button type="button" data-demo>Finish</button>
+        </section>
+      </div>
+    </main>
+    <script data-part>
+      document.querySelectorAll(".tx-spinner").forEach((root) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const indicator = document.createElement("span");
+        indicator.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 3; i++)
+          indicator.append(document.createElement("i"));
+        root.prepend(indicator);
+      });
+    </script>
+    <script>
+      document.querySelectorAll(".tx-spinner").forEach((root, index) => {
+        const button = root.nextElementSibling;
+        if (!button?.matches("[data-demo]")) return;
+        const icon = root.firstElementChild,
+          label = root.lastElementChild,
+          start = label.textContent;
+        button.onclick = () => {
+          const finish = button.textContent === "Finish";
+          icon.style.display = finish ? "none" : "";
+          label.textContent = finish ? "Complete" : start;
+          button.textContent = finish ? "Restart" : "Finish";
+        };
+      });
+    </script>
+  </body>
+</html>

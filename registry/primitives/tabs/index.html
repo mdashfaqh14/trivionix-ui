@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tabs</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-tabs {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-tabs:focus-visible,
+      .tx-tabs :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-tabs button {
+        cursor: pointer;
+      }
+      .tx-tabs {
+        width: 100%;
+      }
+      .tx-tabs [role="tablist"] {
+        position: relative;
+        display: flex;
+        gap: 3px;
+        overflow-x: auto;
+        padding: 4px;
+        isolation: isolate;
+      }
+      .tx-tabs button {
+        font: inherit;
+        padding: 9px 12px;
+        white-space: nowrap;
+        flex: none;
+      }
+      .tx-tabs button:disabled {
+        cursor: default;
+        text-decoration: line-through;
+        color: var(--tx-muted);
+      }
+      .tx-tabs button:focus-visible {
+        outline-offset: 1px;
+      }
+      .tx-tabs [role="tabpanel"] {
+        padding: 16px 5px 5px;
+        overflow-wrap: anywhere;
+      }
+      .tx-tabs i {
+        position: absolute;
+        z-index: -1;
+        bottom: 4px;
+        left: 0;
+        width: 100px;
+        transform-origin: left;
+        transform: scaleX(0);
+        height: 3px;
+        background: var(--tx-accent);
+      }
+      .tx-tabs i[data-ready] {
+        transition: transform var(--tx-dur) var(--tx-ease);
+      }
+      .tx-tabs:not([data-variant="underline"]) i {
+        top: 4px;
+        height: auto;
+        border-radius: 999px;
+      }
+      .tx-tabs:not([data-variant="underline"]) [aria-selected="true"] {
+        color: var(--tx-accent-ink);
+      }
+      .tx-tabs[data-variant="segmented"] [role="tablist"] {
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+      }
+      .tx-tabs[data-variant="segmented"] button {
+        flex: 1;
+      }
+      .tx-tabs[data-variant="segmented"] i {
+        border-radius: var(--tx-radius);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-tabs,
+        .tx-tabs * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-tabs,
+      .tx-tabs[data-motion="off"],
+      [data-motion="off"] .tx-tabs *,
+      .tx-tabs[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Underline</small>
+          <div class="tx-tabs" data-variant="underline">
+            <div role="tablist" aria-label="Trip details">
+              <i aria-hidden="true"></i
+              ><button type="button" role="tab">Route</button
+              ><button type="button" role="tab">Time</button
+              ><button type="button" role="tab">Map</button>
+            </div>
+            <div role="tabpanel" tabindex="0">Follow the river.</div>
+            <div role="tabpanel" tabindex="0">Allow two hours.</div>
+            <div role="tabpanel" tabindex="0">Check the crossing.</div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Pill · disabled middle</small>
+          <div class="tx-tabs" data-variant="pill">
+            <div role="tablist" aria-label="Notebook">
+              <i aria-hidden="true"></i
+              ><button type="button" role="tab">Notes</button
+              ><button type="button" role="tab" disabled>Draft</button
+              ><button type="button" role="tab">Files</button>
+            </div>
+            <div role="tabpanel" tabindex="0">Bring dry bags.</div>
+            <div role="tabpanel" tabindex="0">Awaiting review.</div>
+            <div role="tabpanel" tabindex="0">Two maps saved.</div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Segmented</small>
+          <div class="tx-tabs" data-variant="segmented">
+            <div role="tablist" aria-label="Period">
+              <i aria-hidden="true"></i
+              ><button type="button" role="tab">Day</button
+              ><button type="button" role="tab">Week</button
+              ><button type="button" role="tab">Year</button>
+            </div>
+            <div role="tabpanel" tabindex="0">Leave at dawn.</div>
+            <div role="tabpanel" tabindex="0">Three outings.</div>
+            <div role="tabpanel" tabindex="0">Eighteen visits.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-tabs").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const list = root.firstElementChild,
+          marker = list.querySelector("i"),
+          tabs = Array.from(list.querySelectorAll("button")),
+          enabled = tabs.filter((t) => !t.disabled),
+          panels = root.querySelectorAll("[role=tabpanel]"),
+          base = "tx-tabs-" + index;
+        function measure() {
+          const tab = list.querySelector("[aria-selected=true]");
+          if (!tab) return;
+          marker.style.transform =
+            "translateX(" +
+            tab.offsetLeft +
+            "px) scaleX(" +
+            tab.offsetWidth / 100 +
+            ")";
+          marker.dataset.ready = "";
+        }
+        function select(tab) {
+          tabs.forEach((b, i) => {
+            const on = tab === b;
+            b.tabIndex = on ? 0 : -1;
+            b.setAttribute("aria-selected", on);
+            panels[i].hidden = !on;
+          });
+          measure();
+        }
+        tabs.forEach((tab, i) => {
+          tab.id = base + "-tab-" + i;
+          panels[i].id = base + "-panel-" + i;
+          tab.setAttribute("aria-controls", panels[i].id);
+          panels[i].setAttribute("aria-labelledby", tab.id);
+          tab.onclick = () => select(tab);
+          tab.onkeydown = (e) => {
+            const pos = enabled.indexOf(tab),
+              next = {
+                ArrowRight: (pos + 1) % enabled.length,
+                ArrowLeft: (pos + enabled.length - 1) % enabled.length,
+                Home: 0,
+                End: enabled.length - 1,
+              }[e.key];
+            if (next === undefined) return;
+            e.preventDefault();
+            select(enabled[next]);
+            enabled[next].focus();
+          };
+        });
+        select(
+          enabled.find((t) => t.dataset.value === root.dataset.value) ||
+            enabled[0],
+        );
+        const observer = new ResizeObserver(measure);
+        observer.observe(list);
+        tabs.forEach((t) => observer.observe(t));
+      });
+    </script>
+  </body>
+</html>

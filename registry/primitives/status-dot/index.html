@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Status Dot</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-status-dot {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-status-dot:focus-visible,
+      .tx-status-dot :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-status-dot button {
+        cursor: pointer;
+      }
+      .tx-status-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        overflow-wrap: anywhere;
+      }
+      .tx-status-dot i {
+        flex: none;
+        display: grid;
+        place-items: center;
+        background: var(--tx-accent);
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+      .tx-status-dot[data-size="sm"] i {
+        width: 10px;
+        height: 10px;
+      }
+      .tx-status-dot[data-status="offline"] i {
+        background: none;
+        border: 2px solid var(--tx-muted);
+      }
+      .tx-status-dot[data-status="busy"] i {
+        border-radius: 3px;
+      }
+      .tx-status-dot[data-status="busy"] i:before {
+        content: "";
+        width: 60%;
+        height: 2px;
+        background: var(--tx-accent-ink);
+      }
+      .tx-status-dot[data-status="away"] i {
+        background: none;
+        border: 2px solid var(--tx-ink);
+        border-right-color: transparent;
+        transform: rotate(-35deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-status-dot,
+        .tx-status-dot * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-status-dot,
+      .tx-status-dot[data-motion="off"],
+      [data-motion="off"] .tx-status-dot *,
+      .tx-status-dot[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states button[data-demo] {
+        font: 500 14px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+        background: var(--tx-surface-2);
+        padding: 7px 12px;
+        border-radius: var(--tx-radius);
+        cursor: pointer;
+      }
+      .tx-states [data-demo]:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states" data-compact>
+        <section data-example="0">
+          <small>Online · sm</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="online"
+            data-size="sm"
+            ><i aria-hidden="true"></i><span>Connected</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="1">
+          <small>Online · md</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="online"
+            data-size="md"
+            ><i aria-hidden="true"></i><span>Connected</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="2">
+          <small>Away · sm</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="away"
+            data-size="sm"
+            ><i aria-hidden="true"></i><span>Idle</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="3">
+          <small>Away · md</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="away"
+            data-size="md"
+            ><i aria-hidden="true"></i><span>Idle</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="4">
+          <small>Offline · sm</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="offline"
+            data-size="sm"
+            ><i aria-hidden="true"></i><span>Disconnected</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="5">
+          <small>Offline · md</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="offline"
+            data-size="md"
+            ><i aria-hidden="true"></i><span>Disconnected</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="6">
+          <small>Busy · sm</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="busy"
+            data-size="sm"
+            ><i aria-hidden="true"></i><span>Transmitting</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+        <section data-example="7">
+          <small>Busy · md</small
+          ><span
+            class="tx-status-dot"
+            role="status"
+            data-status="busy"
+            data-size="md"
+            ><i aria-hidden="true"></i><span>Transmitting</span></span
+          ><button type="button" data-demo>Change status</button>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-status-dot").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.nextElementSibling;
+        if (!button?.matches("[data-demo]")) return;
+        const state = root.dataset.status,
+          label = root.lastElementChild.textContent;
+        button.onclick = () => {
+          const initial = root.dataset.status === state;
+          root.dataset.status = initial
+            ? state === "online"
+              ? "offline"
+              : "online"
+            : state;
+          root.lastElementChild.textContent = initial
+            ? state === "online"
+              ? "Disconnected"
+              : "Connected"
+            : label;
+        };
+      });
+    </script>
+  </body>
+</html>

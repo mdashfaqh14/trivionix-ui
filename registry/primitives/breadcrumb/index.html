@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Breadcrumb</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-breadcrumb {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-breadcrumb:focus-visible,
+      .tx-breadcrumb :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-breadcrumb button {
+        cursor: pointer;
+      }
+      .tx-breadcrumb {
+        width: 100%;
+      }
+      .tx-breadcrumb ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .tx-breadcrumb li:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .tx-breadcrumb li + li:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-top: 1px solid var(--tx-muted);
+        border-right: 1px solid var(--tx-muted);
+        transform: rotate(45deg);
+        flex: none;
+      }
+      .tx-breadcrumb a {
+        color: var(--tx-muted);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .tx-breadcrumb [aria-current] {
+        font-weight: 650;
+      }
+      .tx-breadcrumb button {
+        background: var(--tx-surface-2);
+        border-radius: var(--tx-radius);
+        padding: 3px 9px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-breadcrumb,
+        .tx-breadcrumb * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-breadcrumb,
+      .tx-breadcrumb[data-motion="off"],
+      [data-motion="off"] .tx-breadcrumb *,
+      .tx-breadcrumb[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Long path</small>
+          <nav class="tx-breadcrumb" aria-label="Breadcrumb" data-limit="3">
+            <ol>
+              <li><a href="#fieldwork">Fieldwork</a></li>
+              <li>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="Show ancestors"
+                >
+                  …
+                </button>
+              </li>
+              <li hidden><a href="#routes">Routes</a></li>
+              <li hidden><a href="#north-coast">North coast</a></li>
+              <li><a href="#bay">Bay</a></li>
+              <li><span aria-current="page">Survey</span></li>
+            </ol>
+          </nav>
+        </section>
+        <section data-example="1">
+          <small>Short path</small>
+          <nav class="tx-breadcrumb" aria-label="Breadcrumb" data-limit="3">
+            <ol>
+              <li><a href="#books">Books</a></li>
+              <li><span aria-current="page">Essays</span></li>
+            </ol>
+          </nav>
+        </section>
+        <section data-example="2">
+          <small>Custom limit</small>
+          <nav class="tx-breadcrumb" aria-label="Breadcrumb" data-limit="2">
+            <ol>
+              <li><a href="#library">Library</a></li>
+              <li>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="Show ancestors"
+                >
+                  …
+                </button>
+              </li>
+              <li hidden><a href="#water">Water</a></li>
+              <li hidden><a href="#rivers">Rivers</a></li>
+              <li><span aria-current="page">Crossings</span></li>
+            </ol>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-breadcrumb").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const button = root.querySelector("button");
+        if (!button) return;
+        const hidden = root.querySelectorAll("li[hidden]");
+        function set(expanded) {
+          button.setAttribute("aria-expanded", String(expanded));
+          button.setAttribute(
+            "aria-label",
+            expanded ? "Hide ancestors" : "Show ancestors",
+          );
+          hidden.forEach((li) => (li.hidden = !expanded));
+        }
+        button.onclick = () =>
+          set(button.getAttribute("aria-expanded") !== "true");
+        root.onkeydown = (e) => {
+          if (
+            e.key === "Escape" &&
+            button.getAttribute("aria-expanded") === "true"
+          ) {
+            e.preventDefault();
+            set(false);
+            button.focus();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
