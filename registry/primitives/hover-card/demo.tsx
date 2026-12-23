@@ -6,7 +6,12 @@ export default function Demo() {
     <States
       examples={[
         ["Closed", <HoverCard key="Closed" />],
-        ["Open", <HoverCard key="Open" defaultOpen />],
+        [
+          "Open",
+          <div key="Open" style={{ paddingBottom: 176 }}>
+            <HoverCard defaultOpen />
+          </div>,
+        ],
       ]}
     />
   );

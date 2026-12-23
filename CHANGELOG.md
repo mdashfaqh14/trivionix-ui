@@ -74,3 +74,4 @@
 - Add pagination in React and standalone HTML. Move through a long result set with a bounded page window.
 - Add dropdown-menu in React and standalone HTML. Open grouped commands with nested choices and keyboard navigation.
 - Add a dependency-free floating helper and compile shared TypeScript helpers for standalone HTML through composes.
+- Float select, combobox, date picker, hover card, tooltip and dropdown panels without displacing nearby content. Open nested menus sideways when space permits.

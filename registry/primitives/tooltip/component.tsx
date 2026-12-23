@@ -1,4 +1,6 @@
 "use client";
+import { floatPanel } from "@/registry/lib/floating";
+import { useLayoutEffect, useRef } from "react";
 import { type CSSProperties, useState, useId } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
 
@@ -24,6 +26,20 @@ export function Tooltip({
   const reduced = useReducedMotion();
   const id = useId(),
     [open, set] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const anchor = trigger.current,
+      overlay = panel.current;
+    if (!open || !anchor || !overlay) return;
+    const dispose = floatPanel(anchor, overlay, {
+      width: 256,
+      align: "center",
+      placement: side,
+      gap: 0,
+    });
+    return dispose;
+  }, [open, side]);
   return (
     <>
       <style>{`.tx-tooltip{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
@@ -37,7 +53,7 @@ export function Tooltip({
 .tx-tooltip[data-side=top] span{bottom:52px}
 .tx-tooltip[data-side=bottom] span{top:52px}
 @keyframes tx-hint-enter{from{opacity:0;transform:translateY(2px)}}
- @media(prefers-reduced-motion:reduce){.tx-tooltip,.tx-tooltip *{transition:none!important;animation:none!important}}
+.tx-tooltip span{border:0} @media(prefers-reduced-motion:reduce){.tx-tooltip,.tx-tooltip *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-tooltip,.tx-tooltip[data-motion=off],[data-motion=off] .tx-tooltip *,.tx-tooltip[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-tooltip " + className}
@@ -52,6 +68,7 @@ export function Tooltip({
         }}
       >
         <button
+          ref={trigger}
           type="button"
           aria-describedby={id}
           onMouseEnter={() => set(true)}
@@ -61,7 +78,7 @@ export function Tooltip({
         >
           {label}
         </button>
-        <span role="tooltip" id={id} hidden={!open}>
+        <span ref={panel} role="tooltip" id={id} hidden={!open}>
           {hint}
         </span>
       </div>

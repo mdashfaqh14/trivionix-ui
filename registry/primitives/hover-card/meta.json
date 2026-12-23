@@ -75,5 +75,8 @@
       "hover-card html 1440 dark obsidian / component contract": true,
       "hover-card html 1440 dark aurora / component contract": true
     }
-  }
+  },
+  "composes": [
+    "floating"
+  ]
 }

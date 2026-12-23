@@ -1,4 +1,6 @@
 "use client";
+import { floatPanel } from "@/registry/lib/floating";
+import { useLayoutEffect } from "react";
 import { type CSSProperties, useState, useRef, useId, useEffect } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
 import Calendar, { useCalendarLocale } from "../calendar/component";
@@ -77,6 +79,15 @@ export function DatePicker({
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const anchor = trigger.current,
+      overlay = panel.current;
+    if (!open || !anchor || !overlay) return;
+    const dispose = floatPanel(anchor, overlay, { width: 320 });
+    overlay.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+    return dispose;
+  }, [open]);
   return (
     <>
       <style>{`.tx-date-picker{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
@@ -88,7 +99,7 @@ export function DatePicker({
 .tx-date-picker>button:disabled{cursor:not-allowed;color:var(--tx-muted)}
 .tx-date-picker>button[aria-expanded=true]{border-color:var(--tx-accent)}
 .tx-date-picker>[role=dialog]{margin-top:8px;border-radius:var(--tx-radius);box-shadow:0 6px 18px var(--tx-glow)}
- @media(prefers-reduced-motion:reduce){.tx-date-picker,.tx-date-picker *{transition:none!important;animation:none!important}}
+.tx-date-picker>[role=dialog]{padding:0;border:none;color:var(--tx-ink);background:var(--tx-surface)} @media(prefers-reduced-motion:reduce){.tx-date-picker,.tx-date-picker *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-date-picker,.tx-date-picker[data-motion=off],[data-motion=off] .tx-date-picker *,.tx-date-picker[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-date-picker " + className}
@@ -121,7 +132,13 @@ export function DatePicker({
                 .join(" – ")
             : label}
         </button>
-        <div hidden={!open} role="dialog" aria-label="Choose dates" id={id}>
+        <div
+          ref={panel}
+          hidden={!open}
+          role="dialog"
+          aria-label="Choose dates"
+          id={id}
+        >
           {open && (
             <Calendar
               locale={language}
@@ -129,7 +146,6 @@ export function DatePicker({
               min={min}
               max={max}
               isDateDisabled={isDateDisabled}
-              autoFocus
               range={range}
               defaultValue={dates}
               start={start}

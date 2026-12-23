@@ -1,4 +1,6 @@
 "use client";
+import { floatPanel } from "@/registry/lib/floating";
+import { useLayoutEffect } from "react";
 import {
   type CSSProperties,
   useState,
@@ -90,6 +92,15 @@ export function Select({
     );
     if (i >= 0) highlight(i);
   }
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const anchor = trigger.current,
+      overlay = panel.current;
+    if (!open || !anchor || !overlay) return;
+    const dispose = floatPanel(anchor, overlay, { width: "trigger" });
+    return dispose;
+  }, [open]);
   return (
     <>
       <style>{`.tx-select{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
@@ -105,7 +116,7 @@ export function Select({
 .tx-select li:hover,.tx-select li[data-active=true]{background:var(--tx-surface-2)}
 .tx-select li[data-active=true]{border-color:var(--tx-accent)}
 .tx-select li[aria-selected=true]::after{content:"✓";float:right}
- @media(prefers-reduced-motion:reduce){.tx-select,.tx-select *{transition:none!important;animation:none!important}}
+.tx-select ul{background:var(--tx-surface);border:1px solid var(--tx-line);color:var(--tx-ink);border-radius:var(--tx-radius);box-shadow:0 6px 18px var(--tx-glow)} @media(prefers-reduced-motion:reduce){.tx-select,.tx-select *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-select,.tx-select[data-motion=off],[data-motion=off] .tx-select *,.tx-select[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-select " + className}
@@ -115,6 +126,7 @@ export function Select({
         <label htmlFor={id}>{label}</label>
         <input type="hidden" name={name} value={value} />
         <button
+          ref={trigger}
           id={id}
           disabled={!options.length}
           type="button"
@@ -134,7 +146,13 @@ export function Select({
           {value}
           <span aria-hidden="true">⌄</span>
         </button>
-        <ul role="listbox" id={list} aria-label={label} hidden={!open}>
+        <ul
+          ref={panel}
+          role="listbox"
+          id={list}
+          aria-label={label}
+          hidden={!open}
+        >
           {options.map((item, i) => (
             <li
               role="option"

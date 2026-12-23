@@ -125,6 +125,14 @@
         content: "✓";
         float: right;
       }
+      .tx-combobox [data-tx-floating] {
+        padding: 4px 8px;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        color: var(--tx-ink);
+        border-radius: var(--tx-radius);
+        box-shadow: 0 6px 18px var(--tx-glow);
+      }
       @media (prefers-reduced-motion: reduce) {
         .tx-combobox,
         .tx-combobox * {
@@ -190,13 +198,15 @@
                 aria-expanded="false"
               />
             </div>
-            <div role="status"></div>
-            <ul
-              role="listbox"
-              aria-label="Field crews"
-              aria-multiselectable="true"
-              hidden
-            ></ul>
+            <div>
+              <div role="status"></div>
+              <ul
+                role="listbox"
+                aria-label="Field crews"
+                aria-multiselectable="true"
+                hidden
+              ></ul>
+            </div>
           </div>
         </section>
         <section data-example="1">
@@ -213,13 +223,15 @@
                 aria-expanded="false"
               />
             </div>
-            <div role="status"></div>
-            <ul
-              role="listbox"
-              aria-label="Field crews"
-              aria-multiselectable="false"
-              hidden
-            ></ul>
+            <div>
+              <div role="status"></div>
+              <ul
+                role="listbox"
+                aria-label="Field crews"
+                aria-multiselectable="false"
+                hidden
+              ></ul>
+            </div>
           </div>
         </section>
         <section data-example="2">
@@ -239,13 +251,15 @@
                 aria-expanded="false"
               />
             </div>
-            <div role="status">Searching…</div>
-            <ul
-              role="listbox"
-              aria-label="Field crews"
-              aria-multiselectable="true"
-              hidden
-            ></ul>
+            <div>
+              <div role="status">Searching…</div>
+              <ul
+                role="listbox"
+                aria-label="Field crews"
+                aria-multiselectable="true"
+                hidden
+              ></ul>
+            </div>
           </div>
         </section>
         <section data-example="3">
@@ -264,21 +278,25 @@
                 aria-expanded="false"
               />
             </div>
-            <div role="status">Directory unavailable</div>
-            <ul
-              role="listbox"
-              aria-label="Field crews"
-              aria-multiselectable="true"
-              hidden
-            ></ul>
+            <div>
+              <div role="status">Directory unavailable</div>
+              <ul
+                role="listbox"
+                aria-label="Field crews"
+                aria-multiselectable="true"
+                hidden
+              ></ul>
+            </div>
           </div>
         </section>
       </div>
     </main>
+    <!-- tx:include floating -->
     <script>
       document.querySelectorAll(".tx-combobox").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
+        const { floatPanel, stopFloating } = window.txParts.floating;
         const field = root.querySelector("input"),
           list = root.querySelector("ul"),
           status = root.querySelector("[role=status]");
@@ -309,6 +327,7 @@
         }
         function close() {
           revision++;
+          stopFloating(list.parentElement);
           list.hidden = true;
           field.setAttribute("aria-expanded", "false");
           field.removeAttribute("aria-activedescendant");
@@ -345,9 +364,14 @@
         }
         async function search() {
           const current = ++revision;
+          const reveal = list.hidden;
           list.hidden = false;
           field.setAttribute("aria-expanded", "true");
           status.textContent = "Searching…";
+          if (reveal)
+            floatPanel(field.parentElement, list.parentElement, {
+              width: "trigger",
+            });
           list.replaceChildren();
           items = [];
           highlight(0);
