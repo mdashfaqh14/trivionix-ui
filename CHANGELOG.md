@@ -72,3 +72,4 @@
 - Add tabs in React and standalone HTML. Move an active marker between tabs of unequal widths.
 - Add breadcrumb in React and standalone HTML. Keep the first and current page visible on a long path.
 - Add pagination in React and standalone HTML. Move through a long result set with a bounded page window.
+- Add dropdown-menu in React and standalone HTML. Open grouped commands with nested choices and keyboard navigation.
