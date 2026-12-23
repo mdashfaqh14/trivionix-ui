@@ -1,0 +1,78 @@
+{
+  "slug": "breadcrumb",
+  "title": "Breadcrumb",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "breadcrumb",
+    "route labels"
+  ],
+  "summary": "Keep the first and current page visible on a long path.",
+  "whyItWorks": [
+    "Expand hidden ancestors directly in the reading order.",
+    "Leave short paths as ordinary links.",
+    "Collapse with Escape and restore focus to the disclosure."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "route labels",
+      "destinations",
+      "visible item limit"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "breadcrumb react 360 light trivionix / component contract": true,
+      "breadcrumb react 360 light obsidian / component contract": true,
+      "breadcrumb react 360 light aurora / component contract": true,
+      "breadcrumb react 360 dark trivionix / component contract": true,
+      "breadcrumb react 360 dark obsidian / component contract": true,
+      "breadcrumb react 360 dark aurora / component contract": true,
+      "breadcrumb react 768 light trivionix / component contract": true,
+      "breadcrumb react 768 light obsidian / component contract": true,
+      "breadcrumb react 768 light aurora / component contract": true,
+      "breadcrumb react 768 dark trivionix / component contract": true,
+      "breadcrumb react 768 dark obsidian / component contract": true,
+      "breadcrumb react 768 dark aurora / component contract": true,
+      "breadcrumb react 1440 light trivionix / component contract": true,
+      "breadcrumb react 1440 light obsidian / component contract": true,
+      "breadcrumb react 1440 light aurora / component contract": true,
+      "breadcrumb react 1440 dark trivionix / component contract": true,
+      "breadcrumb react 1440 dark obsidian / component contract": true,
+      "breadcrumb react 1440 dark aurora / component contract": true,
+      "breadcrumb html 360 light trivionix / component contract": true,
+      "breadcrumb html 360 light obsidian / component contract": true,
+      "breadcrumb html 360 light aurora / component contract": true,
+      "breadcrumb html 360 dark trivionix / component contract": true,
+      "breadcrumb html 360 dark obsidian / component contract": true,
+      "breadcrumb html 360 dark aurora / component contract": true,
+      "breadcrumb html 768 light trivionix / component contract": true,
+      "breadcrumb html 768 light obsidian / component contract": true,
+      "breadcrumb html 768 light aurora / component contract": true,
+      "breadcrumb html 768 dark trivionix / component contract": true,
+      "breadcrumb html 768 dark obsidian / component contract": true,
+      "breadcrumb html 768 dark aurora / component contract": true,
+      "breadcrumb html 1440 light trivionix / component contract": true,
+      "breadcrumb html 1440 light obsidian / component contract": true,
+      "breadcrumb html 1440 light aurora / component contract": true,
+      "breadcrumb html 1440 dark trivionix / component contract": true,
+      "breadcrumb html 1440 dark obsidian / component contract": true,
+      "breadcrumb html 1440 dark aurora / component contract": true
+    }
+  }
+}
