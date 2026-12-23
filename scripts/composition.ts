@@ -1,17 +1,30 @@
-import { readFileSync } from "node:fs";
-import { relative } from "node:path";
+import ts from "typescript";
+import { globSync, readFileSync } from "node:fs";
+import { parse, relative } from "node:path";
 import { catalog } from "./catalog";
 
 type Entry = ReturnType<typeof catalog>[number];
 export function compositions(entries: Entry[]) {
   const byName = new Map(entries.map((entry) => [entry.slug, entry]));
+  // Standalone helper modules opt in to an import-free vanilla build.
+  const helpers = new Map<string, string>();
+  for (const file of globSync("registry/lib/*.ts")) {
+    const source = readFileSync(file, "utf8");
+    if (!source.startsWith("// @tx-vanilla")) continue;
+    const { name } = parse(file);
+    if (byName.has(name)) throw Error("Duplicate component and helper " + name);
+    helpers.set(name, source);
+  }
   const dependencies = new Map<string, string[]>();
   const nested = new Set<string>();
   for (const { slug, meta, dir, file } of entries) {
     const children: unknown = meta.composes ?? [];
     if (
       !Array.isArray(children) ||
-      children.some((name) => typeof name !== "string" || !byName.has(name)) ||
+      children.some(
+        (name) =>
+          typeof name !== "string" || !(byName.has(name) || helpers.has(name)),
+      ) ||
       new Set(children).size !== children.length
     )
       throw Error(slug + ": invalid composes");
@@ -22,7 +35,12 @@ export function compositions(entries: Entry[]) {
       ),
       (m) => m[1],
     );
-    const paths = children.map(
+    const parts = children.filter((name) => !helpers.has(name));
+    for (const name of children.filter((name) => helpers.has(name))) {
+      if (!readFileSync(file, "utf8").includes("@/registry/lib/" + name))
+        throw Error(slug + ": missing helper import " + name);
+    }
+    const paths = parts.map(
       (name) => relative(dir, byName.get(name)!.dir) + "/component",
     );
     if (
@@ -35,7 +53,7 @@ export function compositions(entries: Entry[]) {
           paths.join(", ") +
           ")",
       );
-    for (const name of children) {
+    for (const name of parts) {
       nested.add(name);
       nested.add(slug);
     }
@@ -70,6 +88,25 @@ export function compositions(entries: Entry[]) {
         for (const part of ordered(name)) {
           if (included.has(part)) continue;
           included.add(part);
+          const helper = helpers.get(part);
+          if (helper) {
+            const { outputText } = ts.transpileModule(helper, {
+              compilerOptions: {
+                target: ts.ScriptTarget.ES2022,
+                module: ts.ModuleKind.CommonJS,
+              },
+            });
+            if (/\brequire\s*\(/.test(outputText))
+              throw Error("HTML helper must be import-free: " + part);
+            blocks.push(
+              "<script data-part>window.txParts ??= {}; window.txParts[" +
+                JSON.stringify(part) +
+                "] = (function(exports){" +
+                outputText +
+                ";return exports})({});</script>",
+            );
+            continue;
+          }
           const source = readFileSync(
             byName.get(part)!.dir + "/index.html",
             "utf8",

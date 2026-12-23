@@ -26,7 +26,9 @@ const items = entries.map(({ slug, file, meta }) => {
   );
   const dependencies = [
     ...required.map(({ name }) => url(name)),
-    ...direct(slug).map(url),
+    ...direct(slug)
+      .filter((name) => !required.some((lib) => lib.name === name))
+      .map(url),
   ];
   return {
     name: slug,

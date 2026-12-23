@@ -16,6 +16,7 @@ for (const { slug } of entries) {
     () => {
       const parent = installed(slug);
       const file = parent.files[0];
+      let hasMarkup = false;
       for (const name of children) {
         const child = installed(name).files[0];
         expect(
@@ -23,6 +24,16 @@ for (const { slug } of entries) {
             (href: string) => new URL(href).pathname,
           ),
         ).toContain("/r/" + name + ".json");
+        if (child.type === "registry:lib") {
+          expect(file.content).toContain('from "@/registry/lib/' + name + '"');
+          expect(child.target).toBe("registry/lib/" + name + ".ts");
+          for (const suffix of ["template", "html"])
+            expect(
+              readFileSync("public/html/" + slug + "." + suffix, "utf8"),
+            ).toContain('window.txParts["' + name + '"]');
+          continue;
+        }
+        hasMarkup = true;
         const path = relative(dirname(file.target), child.target).replace(
           /\.tsx$/,
           "",
@@ -33,7 +44,7 @@ for (const { slug } of entries) {
       for (const type of ["template", "html"]) {
         const html = readFileSync("public/html/" + slug + "." + type, "utf8");
         expect(html).not.toContain("tx:include");
-        expect(html).toContain("<style data-part>");
+        if (hasMarkup) expect(html).toContain("<style data-part>");
         expect(html).toContain("<script data-part>");
       }
       expect(() => parts.inline(slug, "")).toThrow(/missing include/);
