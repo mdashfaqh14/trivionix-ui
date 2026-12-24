@@ -1,0 +1,79 @@
+{
+  "slug": "scroll-area",
+  "title": "Scroll Area",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "layout",
+    "scroll",
+    "area",
+    "content"
+  ],
+  "summary": "Scroll a named region with a thin, themed scrollbar and edge fades.",
+  "whyItWorks": [
+    "Follow native wheel and keyboard scrolling.",
+    "Fade only the edges that hide more content.",
+    "Measure the content and viewport when either resizes."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "content",
+      "orientation",
+      "maximum height"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "scroll-area react 360 light trivionix / component contract": true,
+      "scroll-area react 360 light obsidian / component contract": true,
+      "scroll-area react 360 light aurora / component contract": true,
+      "scroll-area react 360 dark trivionix / component contract": true,
+      "scroll-area react 360 dark obsidian / component contract": true,
+      "scroll-area react 360 dark aurora / component contract": true,
+      "scroll-area react 768 light trivionix / component contract": true,
+      "scroll-area react 768 light obsidian / component contract": true,
+      "scroll-area react 768 light aurora / component contract": true,
+      "scroll-area react 768 dark trivionix / component contract": true,
+      "scroll-area react 768 dark obsidian / component contract": true,
+      "scroll-area react 768 dark aurora / component contract": true,
+      "scroll-area react 1440 light trivionix / component contract": true,
+      "scroll-area react 1440 light obsidian / component contract": true,
+      "scroll-area react 1440 light aurora / component contract": true,
+      "scroll-area react 1440 dark trivionix / component contract": true,
+      "scroll-area react 1440 dark obsidian / component contract": true,
+      "scroll-area react 1440 dark aurora / component contract": true,
+      "scroll-area html 360 light trivionix / component contract": true,
+      "scroll-area html 360 light obsidian / component contract": true,
+      "scroll-area html 360 light aurora / component contract": true,
+      "scroll-area html 360 dark trivionix / component contract": true,
+      "scroll-area html 360 dark obsidian / component contract": true,
+      "scroll-area html 360 dark aurora / component contract": true,
+      "scroll-area html 768 light trivionix / component contract": true,
+      "scroll-area html 768 light obsidian / component contract": true,
+      "scroll-area html 768 light aurora / component contract": true,
+      "scroll-area html 768 dark trivionix / component contract": true,
+      "scroll-area html 768 dark obsidian / component contract": true,
+      "scroll-area html 768 dark aurora / component contract": true,
+      "scroll-area html 1440 light trivionix / component contract": true,
+      "scroll-area html 1440 light obsidian / component contract": true,
+      "scroll-area html 1440 light aurora / component contract": true,
+      "scroll-area html 1440 dark trivionix / component contract": true,
+      "scroll-area html 1440 dark obsidian / component contract": true,
+      "scroll-area html 1440 dark aurora / component contract": true
+    }
+  }
+}
