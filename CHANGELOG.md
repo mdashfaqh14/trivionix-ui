@@ -83,3 +83,4 @@
 - Add menubar in React and standalone HTML. Move across command groups with a single Tab stop.
 - Share a reference-counted scroll lock across dialogs and drawers and keep the scrollbar gutter stable during nested modals.
 - Add navigation-menu in React and standalone HTML. Browse link groups in a wide disclosure panel.
+- Add sidebar in React and standalone HTML. Keep destinations available as an icon rail or an edge sheet.

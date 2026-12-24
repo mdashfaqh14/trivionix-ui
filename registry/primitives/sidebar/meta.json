@@ -1,0 +1,81 @@
+{
+  "slug": "sidebar",
+  "title": "Sidebar",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "sidebar",
+    "icons and destinations"
+  ],
+  "summary": "Keep destinations available as an icon rail or an edge sheet.",
+  "whyItWorks": [
+    "Preserve accessible link names when the rail contracts.",
+    "Reuse the modal drawer on small screens and release it on a desktop resize.",
+    "Inset the content pane to distinguish it from navigation."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "icons and destinations",
+      "layout",
+      "content pane"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "drawer"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "sidebar react 360 light trivionix / component contract": true,
+      "sidebar react 360 light obsidian / component contract": true,
+      "sidebar react 360 light aurora / component contract": true,
+      "sidebar react 360 dark trivionix / component contract": true,
+      "sidebar react 360 dark obsidian / component contract": true,
+      "sidebar react 360 dark aurora / component contract": true,
+      "sidebar react 768 light trivionix / component contract": true,
+      "sidebar react 768 light obsidian / component contract": true,
+      "sidebar react 768 light aurora / component contract": true,
+      "sidebar react 768 dark trivionix / component contract": true,
+      "sidebar react 768 dark obsidian / component contract": true,
+      "sidebar react 768 dark aurora / component contract": true,
+      "sidebar react 1440 light trivionix / component contract": true,
+      "sidebar react 1440 light obsidian / component contract": true,
+      "sidebar react 1440 light aurora / component contract": true,
+      "sidebar react 1440 dark trivionix / component contract": true,
+      "sidebar react 1440 dark obsidian / component contract": true,
+      "sidebar react 1440 dark aurora / component contract": true,
+      "sidebar html 360 light trivionix / component contract": true,
+      "sidebar html 360 light obsidian / component contract": true,
+      "sidebar html 360 light aurora / component contract": true,
+      "sidebar html 360 dark trivionix / component contract": true,
+      "sidebar html 360 dark obsidian / component contract": true,
+      "sidebar html 360 dark aurora / component contract": true,
+      "sidebar html 768 light trivionix / component contract": true,
+      "sidebar html 768 light obsidian / component contract": true,
+      "sidebar html 768 light aurora / component contract": true,
+      "sidebar html 768 dark trivionix / component contract": true,
+      "sidebar html 768 dark obsidian / component contract": true,
+      "sidebar html 768 dark aurora / component contract": true,
+      "sidebar html 1440 light trivionix / component contract": true,
+      "sidebar html 1440 light obsidian / component contract": true,
+      "sidebar html 1440 light aurora / component contract": true,
+      "sidebar html 1440 dark trivionix / component contract": true,
+      "sidebar html 1440 dark obsidian / component contract": true,
+      "sidebar html 1440 dark aurora / component contract": true
+    }
+  }
+}
