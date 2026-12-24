@@ -91,3 +91,4 @@
 - Add accordion in React and standalone HTML. Expand one section or keep several answers open together.
 - Draw decorative SVG completion and warning marks beside Stepper status text.
 - Add card in React and standalone HTML. Frame related content with an optional full-card link.
+- Add resizable in React and standalone HTML. Divide two panels with a draggable, keyboard-operated separator.
