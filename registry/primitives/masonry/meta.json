@@ -1,0 +1,78 @@
+{
+  "slug": "masonry",
+  "title": "Masonry",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "layout",
+    "masonry",
+    "tile content"
+  ],
+  "summary": "Arrange uneven tiles without rearranging the source list.",
+  "whyItWorks": [
+    "Preserve source order for readers and keyboard users.",
+    "Avoid splitting tiles between columns.",
+    "Enhance the layout with grid lanes where supported."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "tile content",
+      "column count",
+      "gap"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "masonry react 360 light trivionix / component contract": true,
+      "masonry react 360 light obsidian / component contract": true,
+      "masonry react 360 light aurora / component contract": true,
+      "masonry react 360 dark trivionix / component contract": true,
+      "masonry react 360 dark obsidian / component contract": true,
+      "masonry react 360 dark aurora / component contract": true,
+      "masonry react 768 light trivionix / component contract": true,
+      "masonry react 768 light obsidian / component contract": true,
+      "masonry react 768 light aurora / component contract": true,
+      "masonry react 768 dark trivionix / component contract": true,
+      "masonry react 768 dark obsidian / component contract": true,
+      "masonry react 768 dark aurora / component contract": true,
+      "masonry react 1440 light trivionix / component contract": true,
+      "masonry react 1440 light obsidian / component contract": true,
+      "masonry react 1440 light aurora / component contract": true,
+      "masonry react 1440 dark trivionix / component contract": true,
+      "masonry react 1440 dark obsidian / component contract": true,
+      "masonry react 1440 dark aurora / component contract": true,
+      "masonry html 360 light trivionix / component contract": true,
+      "masonry html 360 light obsidian / component contract": true,
+      "masonry html 360 light aurora / component contract": true,
+      "masonry html 360 dark trivionix / component contract": true,
+      "masonry html 360 dark obsidian / component contract": true,
+      "masonry html 360 dark aurora / component contract": true,
+      "masonry html 768 light trivionix / component contract": true,
+      "masonry html 768 light obsidian / component contract": true,
+      "masonry html 768 light aurora / component contract": true,
+      "masonry html 768 dark trivionix / component contract": true,
+      "masonry html 768 dark obsidian / component contract": true,
+      "masonry html 768 dark aurora / component contract": true,
+      "masonry html 1440 light trivionix / component contract": true,
+      "masonry html 1440 light obsidian / component contract": true,
+      "masonry html 1440 light aurora / component contract": true,
+      "masonry html 1440 dark trivionix / component contract": true,
+      "masonry html 1440 dark obsidian / component contract": true,
+      "masonry html 1440 dark aurora / component contract": true
+    }
+  }
+}
