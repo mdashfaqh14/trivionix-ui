@@ -25,7 +25,17 @@ export default function Demo() {
             key="Information"
             trigger="Read notes"
             title="Conditions"
-            content={"Leave the upper trail before dusk."}
+            content={
+              <>
+                Leave the upper trail before dusk.
+                <Dialog
+                  trigger="Read advisory"
+                  title="Trail advisory"
+                  closeLabel="Back"
+                  content="Carry a light for the return trip."
+                />
+              </>
+            }
           />,
         ],
         [

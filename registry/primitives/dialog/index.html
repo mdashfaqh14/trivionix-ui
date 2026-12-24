@@ -173,7 +173,21 @@
               <header>
                 <strong>Conditions</strong><button type="button">Close</button>
               </header>
-              <div>Leave the upper trail before dusk.</div>
+              <div>
+                Leave the upper trail before dusk.
+                <div class="tx-dialog">
+                  <button type="button" aria-haspopup="dialog">
+                    Read advisory
+                  </button>
+                  <dialog>
+                    <header>
+                      <strong>Trail advisory</strong
+                      ><button type="button">Back</button>
+                    </header>
+                    <div>Carry a light for the return trip.</div>
+                  </dialog>
+                </div>
+              </div>
             </dialog>
           </div>
         </section>
@@ -194,19 +208,11 @@
         </section>
       </div>
     </main>
+    <!-- tx:include scroll-lock -->
     <script data-part>
       document.querySelectorAll(".tx-dialog").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
-        function lockPage() {
-          const root = document.documentElement,
-            body = document.body;
-          const previous = [root.style.overflow, body.style.overflow];
-          root.style.overflow = body.style.overflow = "hidden";
-          return () => {
-            [root.style.overflow, body.style.overflow] = previous;
-          };
-        }
         const trigger = root.firstElementChild,
           dialog = root.querySelector("dialog"),
           close = dialog.querySelector("button"),
@@ -220,17 +226,22 @@
         let unlock;
         trigger.onclick = () => {
           if (dialog.open) return;
+          unlock?.();
           dialog.showModal();
-          unlock = lockPage();
+          unlock = window.txParts["scroll-lock"].lockScroll(
+            dialog.ownerDocument,
+          );
         };
         close.onclick = () => dialog.close();
         dialog.onclose = () => {
+          if (dialog.open) return;
           unlock?.();
           unlock = null;
           trigger.focus({ preventScroll: true });
         };
         dialog.onkeydown = (event) => {
-          if (event.key !== "Tab") return;
+          if (event.key !== "Tab" || event.target.closest("dialog") !== dialog)
+            return;
           const targets = Array.from(
             dialog.querySelectorAll(
               "a[href],button,input,select,textarea,[tabindex]",
