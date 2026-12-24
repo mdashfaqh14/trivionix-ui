@@ -86,3 +86,4 @@
 - Add sidebar in React and standalone HTML. Keep destinations available as an icon rail or an edge sheet.
 - Add stepper in React and standalone HTML. Follow a sequence and revisit a completed stage.
 - Add bottom-navigation in React and standalone HTML. Switch between top-level views on a compact bottom bar.
+- Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
