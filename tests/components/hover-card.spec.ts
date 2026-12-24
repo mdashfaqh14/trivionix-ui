@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("hover-card", {
+  overlay: true,
   async interact(root) {
     await expect(root.locator("[data-example]")).toHaveCount(2);
     const primary = root.locator('[data-example="0"]');

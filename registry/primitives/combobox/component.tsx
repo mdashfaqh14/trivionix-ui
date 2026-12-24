@@ -1,4 +1,6 @@
 "use client";
+import { floatPanel } from "@/registry/lib/floating";
+import { useLayoutEffect } from "react";
 import {
   type CSSProperties,
   useState,
@@ -117,6 +119,14 @@ export function Combobox({
         );
     }
   }
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const anchor = field.current?.parentElement,
+      overlay = panel.current;
+    if (!open || !anchor || !overlay) return;
+    const dispose = floatPanel(anchor, overlay, { width: "trigger" });
+    return dispose;
+  }, [open]);
   return (
     <>
       <style>{`.tx-combobox{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
@@ -137,7 +147,7 @@ export function Combobox({
 .tx-combobox li:hover,.tx-combobox li[data-active=true]{background:var(--tx-surface-2)}
 .tx-combobox li[data-active=true]{border-color:var(--tx-accent)}
 .tx-combobox li[aria-selected=true]::after{content:"✓";float:right}
- @media(prefers-reduced-motion:reduce){.tx-combobox,.tx-combobox *{transition:none!important;animation:none!important}}
+.tx-combobox [data-tx-floating]{padding:4px 8px;background:var(--tx-surface);border:1px solid var(--tx-line);color:var(--tx-ink);border-radius:var(--tx-radius);box-shadow:0 6px 18px var(--tx-glow)} @media(prefers-reduced-motion:reduce){.tx-combobox,.tx-combobox *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-combobox,.tx-combobox[data-motion=off],[data-motion=off] .tx-combobox *,.tx-combobox[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-combobox " + className}
@@ -190,36 +200,38 @@ export function Combobox({
             onKeyDown={availability === "ready" ? navigate : undefined}
           />
         </div>
-        <div role="status">
-          {availability === "loading"
-            ? "Searching…"
-            : availability === "error"
-              ? "Directory unavailable"
-              : open
-                ? status
-                : ""}
+        <div ref={panel}>
+          <div role="status">
+            {availability === "loading"
+              ? "Searching…"
+              : availability === "error"
+                ? "Directory unavailable"
+                : open
+                  ? status
+                  : ""}
+          </div>
+          <ul
+            role="listbox"
+            id={list}
+            aria-label={label}
+            aria-multiselectable={multiple}
+            hidden={!open}
+          >
+            {items.map((item, i) => (
+              <li
+                key={item}
+                role="option"
+                aria-selected={selected.includes(item)}
+                data-active={active === i}
+                id={list + "-" + i}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => toggle(item)}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul
-          role="listbox"
-          id={list}
-          aria-label={label}
-          aria-multiselectable={multiple}
-          hidden={!open}
-        >
-          {items.map((item, i) => (
-            <li
-              key={item}
-              role="option"
-              aria-selected={selected.includes(item)}
-              data-active={active === i}
-              id={list + "-" + i}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => toggle(item)}
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </>
   );

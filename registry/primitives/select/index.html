@@ -102,6 +102,13 @@
         content: "✓";
         float: right;
       }
+      .tx-select ul {
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        color: var(--tx-ink);
+        border-radius: var(--tx-radius);
+        box-shadow: 0 6px 18px var(--tx-glow);
+      }
       @media (prefers-reduced-motion: reduce) {
         .tx-select,
         .tx-select * {
@@ -191,10 +198,12 @@
         </section>
       </div>
     </main>
+    <!-- tx:include floating -->
     <script>
       document.querySelectorAll(".tx-select").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
+        const { floatPanel, stopFloating } = window.txParts.floating;
         const button = root.querySelector("button"),
           list = root.querySelector("ul"),
           field = root.querySelector("input"),
@@ -208,13 +217,17 @@
           time = 0;
         function close() {
           prefix = "";
+          stopFloating(list);
           list.hidden = true;
           button.setAttribute("aria-expanded", "false");
           button.removeAttribute("aria-activedescendant");
         }
         function highlight(i) {
           active = i;
-          list.hidden = false;
+          if (list.hidden) {
+            list.hidden = false;
+            floatPanel(button, list, { width: "trigger" });
+          }
           button.setAttribute("aria-expanded", "true");
           button.setAttribute("aria-activedescendant", items[i].id);
           items.forEach((item, j) => (item.dataset.active = String(i === j)));

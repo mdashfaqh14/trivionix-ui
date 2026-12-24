@@ -74,5 +74,8 @@
       "tooltip html 1440 dark obsidian / component contract": true,
       "tooltip html 1440 dark aurora / component contract": true
     }
-  }
+  },
+  "composes": [
+    "floating"
+  ]
 }

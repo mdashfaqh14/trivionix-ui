@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Context Menu</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-context-menu {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-context-menu:focus-visible,
+      .tx-context-menu :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-context-menu button {
+        cursor: pointer;
+      }
+      .tx-context-menu {
+        width: 100%;
+      }
+      .tx-context-menu .tx-dropdown-menu {
+        max-width: none;
+      }
+      .tx-context-menu .tx-dropdown-menu > button {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 18px;
+        text-align: left;
+        cursor: context-menu;
+        background: var(--tx-surface);
+        border: 1px dashed var(--tx-muted);
+      }
+      .tx-context-menu .tx-dropdown-menu > button:disabled {
+        cursor: default;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-context-menu,
+        .tx-context-menu * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-context-menu,
+      .tx-context-menu[data-motion="off"],
+      [data-motion="off"] .tx-context-menu *,
+      .tx-context-menu[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Document</small>
+          <div class="tx-context-menu">
+            <div class="tx-dropdown-menu">
+              <button type="button" aria-expanded="false" aria-haspopup="menu">
+                Ridge survey
+              </button>
+              <div role="menu" aria-label="Ridge survey" hidden>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="rename"
+                    role="menuitem"
+                  >
+                    Rename
+                  </button>
+                </div>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="copy"
+                    role="menuitem"
+                  >
+                    Copy link
+                  </button>
+                </div>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="archive"
+                    role="menuitem"
+                  >
+                    Archive
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Folder</small>
+          <div class="tx-context-menu">
+            <div class="tx-dropdown-menu">
+              <button type="button" aria-expanded="false" aria-haspopup="menu">
+                Summer notes
+              </button>
+              <div role="menu" aria-label="Summer notes" hidden>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="pin"
+                    role="menuitemcheckbox"
+                    aria-checked="false"
+                  >
+                    Pin to list
+                  </button>
+                </div>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="move"
+                    role="menuitem"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                  >
+                    Move to
+                  </button>
+                  <div role="menu" aria-label="Move to" hidden>
+                    <div role="none">
+                      <button
+                        type="button"
+                        tabindex="-1"
+                        data-id="north"
+                        role="menuitem"
+                      >
+                        North folder
+                      </button>
+                    </div>
+                    <div role="none">
+                      <button
+                        type="button"
+                        tabindex="-1"
+                        data-id="south"
+                        role="menuitem"
+                      >
+                        South folder
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Disabled</small>
+          <div class="tx-context-menu">
+            <div class="tx-dropdown-menu">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                disabled
+              >
+                Archived files
+              </button>
+              <div role="menu" aria-label="Archived files" hidden>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="rename"
+                    role="menuitem"
+                  >
+                    Rename
+                  </button>
+                </div>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="copy"
+                    role="menuitem"
+                  >
+                    Copy link
+                  </button>
+                </div>
+                <div role="none">
+                  <button
+                    type="button"
+                    tabindex="-1"
+                    data-id="archive"
+                    role="menuitem"
+                  >
+                    Archive
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- tx:include dropdown-menu -->
+    <script>
+      document.querySelectorAll(".tx-context-menu").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const trigger = root.querySelector("button");
+        function open(point) {
+          trigger.dispatchEvent(
+            new CustomEvent("tx-open-menu", { detail: { point } }),
+          );
+        }
+        root.oncontextmenu = (e) => {
+          if (trigger.disabled) return;
+          e.preventDefault();
+          open({ x: e.clientX, y: e.clientY });
+        };
+        root.onkeydown = (e) => {
+          if (trigger.disabled) return;
+          if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+            e.preventDefault();
+            open();
+          }
+        };
+      });
+    </script>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 "use client";
-import { type CSSProperties, useEffect, useRef, type ReactNode } from "react";
+import { floatPanel, stopFloating } from "@/registry/lib/floating";
+import { useLayoutEffect } from "react";
+import { type CSSProperties, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
 export type MenuEntry = {
   id: string;
@@ -17,6 +19,8 @@ export type DropdownMenuProps = {
   items?: MenuEntry[];
   /** Disable the menu trigger. */
   disabled?: boolean;
+  /** Set to a roving tab index when the trigger belongs to a menubar. */
+  menuBarIndex?: 0 | -1;
   /** Start expanded without moving focus. */
   defaultOpen?: boolean;
   /** Report an action or updated choice. */
@@ -31,6 +35,7 @@ export function DropdownMenu({
   items = [],
   disabled = false,
   defaultOpen = false,
+  menuBarIndex = undefined,
   onSelect = () => {},
   className = "",
   style = {},
@@ -38,7 +43,7 @@ export function DropdownMenu({
   const reduced = useReducedMotion();
   const host = useRef<HTMLDivElement>(null),
     expanded = defaultOpen && !disabled && items.length > 0;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!host.current) return;
     const root = host.current;
     const trigger = root.querySelector("button")!;
@@ -52,17 +57,28 @@ export function DropdownMenu({
       const menu = button.nextElementSibling as HTMLElement;
       menu.querySelectorAll("[aria-expanded=true]").forEach((b) => {
         b.setAttribute("aria-expanded", "false");
+        stopFloating(b.nextElementSibling as HTMLElement);
         (b.nextElementSibling as HTMLElement).hidden = true;
       });
+      stopFloating(menu);
       menu.hidden = true;
       button.setAttribute("aria-expanded", "false");
       if (restore) (button as HTMLElement).focus();
     }
-    function open(button: HTMLButtonElement, last = false) {
+    function open(
+      button: HTMLButtonElement,
+      last = false,
+      point?: { x: number; y: number },
+    ) {
       if (button.disabled || button.getAttribute("aria-disabled") === "true")
         return;
       const menu = button.nextElementSibling as HTMLElement;
       menu.hidden = false;
+      floatPanel(button, menu, {
+        placement: button === trigger ? "bottom" : "end",
+        point,
+        width: 205,
+      });
       button.setAttribute("aria-expanded", "true");
       children(menu)
         .at(last ? -1 : 0)
@@ -173,12 +189,21 @@ export function DropdownMenu({
     function outside(e: Event) {
       if (!root.contains(e.target as Node)) collapse(trigger);
     }
+    const initial = trigger.nextElementSibling as HTMLElement;
+    if (!initial.hidden) floatPanel(trigger, initial, { width: 205 });
+    function requestOpen(event: Event) {
+      if (!initial.hidden) collapse(trigger);
+      open(trigger, false, (event as CustomEvent).detail?.point);
+    }
+    trigger.addEventListener("tx-open-menu", requestOpen);
     root.addEventListener("click", click);
     root.addEventListener("keydown", key);
     root.addEventListener("focusin", focus);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     return () => {
+      root.querySelectorAll<HTMLElement>("[role=menu]").forEach(stopFloating);
+      trigger.removeEventListener("tx-open-menu", requestOpen);
       root.removeEventListener("click", click);
       root.removeEventListener("keydown", key);
       root.removeEventListener("focusin", focus);
@@ -225,18 +250,25 @@ export function DropdownMenu({
  .tx-dropdown-menu:focus-visible,.tx-dropdown-menu :focus-visible{outline:2px solid var(--tx-ink);outline-offset:3px}
  .tx-dropdown-menu button{cursor:pointer}
  .tx-dropdown-menu{width:100%;max-width:18rem}.tx-dropdown-menu button{padding:9px 12px;overflow-wrap:anywhere}.tx-dropdown-menu>button{background:var(--tx-surface-2);border-radius:var(--tx-radius);font-weight:600}.tx-dropdown-menu>button:after{content:"";display:inline-block;margin:0 2px 3px 12px;width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}.tx-dropdown-menu [role=menu]{margin-top:6px;padding:6px;border:1px solid var(--tx-line);border-radius:var(--tx-radius);background:var(--tx-surface)}.tx-dropdown-menu [role=menu] [role=menu]{margin:2px 0 5px 14px;border-left:2px solid var(--tx-accent);background:var(--tx-canvas)}.tx-dropdown-menu [role=menu] button{display:flex;text-align:left;align-items:center;gap:8px;border-radius:var(--tx-radius);width:100%}.tx-dropdown-menu [role=menu] button:hover,.tx-dropdown-menu [role=menu] button:focus{background:var(--tx-surface-2)}.tx-dropdown-menu [role=menu] [aria-haspopup]:after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg)}.tx-dropdown-menu [role=menu] [aria-expanded=true]:after{transform:rotate(135deg)}.tx-dropdown-menu [aria-checked]:before{content:"";width:14px;height:14px;flex:none;border:1px solid var(--tx-muted)}.tx-dropdown-menu [role=menuitemradio]:before{border-radius:50%}.tx-dropdown-menu [aria-checked=true]:before{background:var(--tx-accent);box-shadow:inset 0 0 0 3px var(--tx-surface);border-color:var(--tx-ink)}.tx-dropdown-menu button:disabled,.tx-dropdown-menu [aria-disabled=true]{cursor:default;color:var(--tx-muted)}
- @media(prefers-reduced-motion:reduce){.tx-dropdown-menu,.tx-dropdown-menu *{transition:none!important;animation:none!important}}
+.tx-dropdown-menu [role=menu]{color:var(--tx-ink);box-shadow:0 6px 18px var(--tx-glow)} @media(prefers-reduced-motion:reduce){.tx-dropdown-menu,.tx-dropdown-menu *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-dropdown-menu,.tx-dropdown-menu[data-motion=off],[data-motion=off] .tx-dropdown-menu *,.tx-dropdown-menu[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-dropdown-menu " + className}
         style={style}
         data-motion={reduced ? "off" : undefined}
         ref={host}
+        role={menuBarIndex === undefined ? undefined : "none"}
       >
         <button
           type="button"
           aria-haspopup="menu"
-          disabled={disabled || !items.length}
+          role={menuBarIndex === undefined ? undefined : "menuitem"}
+          tabIndex={menuBarIndex}
+          aria-disabled={
+            (menuBarIndex !== undefined && (disabled || !items.length)) ||
+            undefined
+          }
+          disabled={menuBarIndex === undefined && (disabled || !items.length)}
           aria-expanded={expanded}
         >
           {label}

@@ -1,0 +1,81 @@
+{
+  "slug": "popover",
+  "title": "Popover",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "overlay",
+    "popover",
+    "trigger text"
+  ],
+  "summary": "Inspect a short note alongside its trigger without shifting the page.",
+  "whyItWorks": [
+    "Place the panel on either edge or above and below.",
+    "Keep the first action within keyboard reach.",
+    "Dismiss on Escape or outside interaction without stealing outside focus."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "trigger text",
+      "panel content",
+      "placement and alignment"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "floating"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "popover react 360 light trivionix / component contract": true,
+      "popover react 360 light obsidian / component contract": true,
+      "popover react 360 light aurora / component contract": true,
+      "popover react 360 dark trivionix / component contract": true,
+      "popover react 360 dark obsidian / component contract": true,
+      "popover react 360 dark aurora / component contract": true,
+      "popover react 768 light trivionix / component contract": true,
+      "popover react 768 light obsidian / component contract": true,
+      "popover react 768 light aurora / component contract": true,
+      "popover react 768 dark trivionix / component contract": true,
+      "popover react 768 dark obsidian / component contract": true,
+      "popover react 768 dark aurora / component contract": true,
+      "popover react 1440 light trivionix / component contract": true,
+      "popover react 1440 light obsidian / component contract": true,
+      "popover react 1440 light aurora / component contract": true,
+      "popover react 1440 dark trivionix / component contract": true,
+      "popover react 1440 dark obsidian / component contract": true,
+      "popover react 1440 dark aurora / component contract": true,
+      "popover html 360 light trivionix / component contract": true,
+      "popover html 360 light obsidian / component contract": true,
+      "popover html 360 light aurora / component contract": true,
+      "popover html 360 dark trivionix / component contract": true,
+      "popover html 360 dark obsidian / component contract": true,
+      "popover html 360 dark aurora / component contract": true,
+      "popover html 768 light trivionix / component contract": true,
+      "popover html 768 light obsidian / component contract": true,
+      "popover html 768 light aurora / component contract": true,
+      "popover html 768 dark trivionix / component contract": true,
+      "popover html 768 dark obsidian / component contract": true,
+      "popover html 768 dark aurora / component contract": true,
+      "popover html 1440 light trivionix / component contract": true,
+      "popover html 1440 light obsidian / component contract": true,
+      "popover html 1440 light aurora / component contract": true,
+      "popover html 1440 dark trivionix / component contract": true,
+      "popover html 1440 dark obsidian / component contract": true,
+      "popover html 1440 dark aurora / component contract": true
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { expect } from "@playwright/test";
 import { runComponentSuite } from "../harness";
 runComponentSuite("dropdown-menu", {
+  overlay: true,
   async interact(root) {
     await expect(root.locator("[data-example]")).toHaveCount(3);
     const primary = root.locator('[data-example="0"]');
@@ -25,6 +26,11 @@ runComponentSuite("dropdown-menu", {
       primary.getByRole("menuitemradio", { name: "Roomy" }),
     ).toBeChecked();
     await primary.getByRole("menuitem", { name: "Export" }).click();
+    const submenu = primary.getByRole("menu", { name: "Export" });
+    await expect(submenu).toHaveAttribute(
+      "data-placement",
+      root.page().viewportSize()!.width === 360 ? /top|bottom/ : /left|right/,
+    );
     await primary.getByRole("menuitem", { name: "Report" }).click();
     await expect(trigger).toBeFocused();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");

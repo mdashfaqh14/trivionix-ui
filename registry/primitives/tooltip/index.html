@@ -91,6 +91,9 @@
           transform: translateY(2px);
         }
       }
+      .tx-tooltip span {
+        border: 0;
+      }
       @media (prefers-reduced-motion: reduce) {
         .tx-tooltip,
         .tx-tooltip * {
@@ -158,10 +161,12 @@
         </section>
       </div>
     </main>
+    <!-- tx:include floating -->
     <script>
       document.querySelectorAll(".tx-tooltip").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
+        const { floatPanel, stopFloating } = window.txParts.floating;
         const trigger = root.querySelector("button"),
           tip = root.querySelector("span");
         tip.id = "tx-tooltip-" + index;
@@ -169,13 +174,27 @@
         trigger.onmouseenter =
           trigger.onfocus =
           trigger.onclick =
-            () => (tip.hidden = false);
-        trigger.onblur = () => (tip.hidden = true);
+            () => {
+              if (tip.hidden) {
+                tip.hidden = false;
+                floatPanel(trigger, tip, {
+                  width: 256,
+                  align: "center",
+                  placement: root.dataset.side,
+                  gap: 0,
+                });
+              }
+            };
+        function close() {
+          stopFloating(tip);
+          tip.hidden = true;
+        }
+        trigger.onblur = close;
         root.onmouseleave = () => {
-          if (!root.matches(":focus-within")) tip.hidden = true;
+          if (!root.matches(":focus-within")) close();
         };
         root.onkeydown = (e) => {
-          if (e.key === "Escape") tip.hidden = true;
+          if (e.key === "Escape") close();
         };
       });
     </script>

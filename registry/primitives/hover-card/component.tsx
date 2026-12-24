@@ -1,4 +1,6 @@
 "use client";
+import { floatPanel } from "@/registry/lib/floating";
+import { useLayoutEffect } from "react";
 import { type CSSProperties, useRef, useId, useState } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
 
@@ -32,6 +34,18 @@ export function HoverCard({
     trigger = useRef<HTMLButtonElement>(null),
     [open, show] = useState(defaultOpen),
     [following, set] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const anchor = trigger.current,
+      overlay = panel.current;
+    if (!open || !anchor || !overlay) return;
+    const dispose = floatPanel(anchor, overlay, {
+      width: 280,
+      align: "center",
+      gap: 0,
+    });
+    return dispose;
+  }, [open]);
   return (
     <>
       <style>{`.tx-hover-card{min-width:0;max-width:100%;font:500 15px/1.4 var(--tx-font-display);color:var(--tx-ink)}
@@ -44,7 +58,7 @@ export function HoverCard({
 .tx-hover-card [aria-pressed]{padding:9px 12px;border:1px solid var(--tx-muted);border-radius:calc(var(--tx-radius)*.7)}
 .tx-hover-card [aria-pressed=true]{background:var(--tx-ink);color:var(--tx-surface)}
 @keyframes tx-profile-in{from{opacity:0;transform:translateY(-3px)}}
- @media(prefers-reduced-motion:reduce){.tx-hover-card,.tx-hover-card *{transition:none!important;animation:none!important}}
+.tx-hover-card [role=region]{color:var(--tx-ink)} @media(prefers-reduced-motion:reduce){.tx-hover-card,.tx-hover-card *{transition:none!important;animation:none!important}}
  [data-motion=off] .tx-hover-card,.tx-hover-card[data-motion=off],[data-motion=off] .tx-hover-card *,.tx-hover-card[data-motion=off] *{transition:none!important;animation:none!important}`}</style>
       <div
         className={"tx-hover-card " + className}
@@ -84,7 +98,13 @@ export function HoverCard({
         >
           {name}
         </button>
-        <div role="region" id={id} aria-label="Crew details" hidden={!open}>
+        <div
+          ref={panel}
+          role="region"
+          id={id}
+          aria-label="Crew details"
+          hidden={!open}
+        >
           <strong>{role}</strong>
           <p>{summary}</p>
           <button

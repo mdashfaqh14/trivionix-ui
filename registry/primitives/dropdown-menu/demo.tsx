@@ -35,34 +35,41 @@ export default function Demo() {
         ],
         [
           "Open",
-          <DropdownMenu
-            key="Open"
-            label="View options"
-            items={[
-              {
-                id: "map",
-                label: "Map labels",
-                type: "checkbox",
-                checked: true,
-              },
-              {
-                id: "sort",
-                label: "Order by",
-                children: [
-                  {
-                    id: "name",
-                    label: "Name",
-                    type: "radio",
-                    group: "order",
-                    checked: true,
-                  },
-                  { id: "time", label: "Time", type: "radio", group: "order" },
-                ],
-              },
-              { id: "reset", label: "Reset" },
-            ]}
-            defaultOpen
-          />,
+          <div key="open" style={{ paddingBottom: 161, width: "100%" }}>
+            <DropdownMenu
+              key="Open"
+              label="View options"
+              items={[
+                {
+                  id: "map",
+                  label: "Map labels",
+                  type: "checkbox",
+                  checked: true,
+                },
+                {
+                  id: "sort",
+                  label: "Order by",
+                  children: [
+                    {
+                      id: "name",
+                      label: "Name",
+                      type: "radio",
+                      group: "order",
+                      checked: true,
+                    },
+                    {
+                      id: "time",
+                      label: "Time",
+                      type: "radio",
+                      group: "order",
+                    },
+                  ],
+                },
+                { id: "reset", label: "Reset" },
+              ]}
+              defaultOpen
+            />
+          </div>,
         ],
         [
           "Disabled",

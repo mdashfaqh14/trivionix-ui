@@ -73,3 +73,11 @@
 - Add breadcrumb in React and standalone HTML. Keep the first and current page visible on a long path.
 - Add pagination in React and standalone HTML. Move through a long result set with a bounded page window.
 - Add dropdown-menu in React and standalone HTML. Open grouped commands with nested choices and keyboard navigation.
+- Add a dependency-free floating helper and compile shared TypeScript helpers for standalone HTML through composes.
+- Float select, combobox, date picker, hover card, tooltip and dropdown panels without displacing nearby content. Open nested menus sideways when space permits.
+- Test floating panels against a layout sentinel, clipped parent and viewport bounds in the shared component harness.
+- Add popover in React and standalone HTML. Inspect a short note alongside its trigger without shifting the page.
+- Add context-menu in React and standalone HTML. Open item-specific commands at the pointer or from the keyboard.
+- Add dialog in React and standalone HTML. Keep a short task in a native modal and return to its opener.
+- Add drawer in React and standalone HTML. Snap an edge panel to preset sizes or swipe it away.
+- Add menubar in React and standalone HTML. Move across command groups with a single Tab stop.

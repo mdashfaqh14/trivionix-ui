@@ -4,7 +4,8 @@
   "type": "primitive",
   "category": "primitives",
   "composes": [
-    "calendar"
+    "calendar",
+    "floating"
   ],
   "tags": [
     "input",

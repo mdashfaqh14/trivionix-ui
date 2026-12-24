@@ -75,6 +75,12 @@
         border-radius: var(--tx-radius);
         box-shadow: 0 6px 18px var(--tx-glow);
       }
+      .tx-date-picker > [role="dialog"] {
+        padding: 0;
+        border: none;
+        color: var(--tx-ink);
+        background: var(--tx-surface);
+      }
       @media (prefers-reduced-motion: reduce) {
         .tx-date-picker,
         .tx-date-picker * {
@@ -183,11 +189,13 @@
         </section>
       </div>
     </main>
+    <!-- tx:include floating -->
     <!-- tx:include calendar -->
     <script>
       document.querySelectorAll(".tx-date-picker").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
+        const { floatPanel, stopFloating } = window.txParts.floating;
         const trigger = root.querySelector("button"),
           panel = root.querySelector("[role=dialog]"),
           calendar = panel.querySelector(".tx-calendar");
@@ -204,11 +212,13 @@
             .join(" – ");
         if (committed) trigger.textContent = display(committed.split(","));
         function close() {
+          stopFloating(panel);
           panel.hidden = true;
           trigger.setAttribute("aria-expanded", "false");
           trigger.focus();
         }
         function dismiss() {
+          stopFloating(panel);
           panel.hidden = true;
           trigger.setAttribute("aria-expanded", "false");
         }
@@ -221,6 +231,7 @@
           trigger.setAttribute("aria-expanded", "true");
           calendar.dataset.selected = committed;
           calendar.mountCalendar(root);
+          floatPanel(trigger, panel, { width: 320 });
           calendar.querySelector('[tabindex="0"]')?.focus();
         };
         root.addEventListener("tx-date", (e) => {

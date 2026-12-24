@@ -9,7 +9,59 @@ import {
 import AxeBuilder from "@axe-core/playwright";
 let noted = false;
 type Action = (root: Locator, page: Page) => Promise<void>;
-type ComponentSpec = { ready?: Action; interact: Action; keyboard: Action };
+type ComponentSpec = {
+  overlay?: boolean;
+  openOverlay?: Action;
+  ready?: Action;
+  interact: Action;
+  keyboard: Action;
+};
+async function assertOverlay(root: Locator, page: Page, open?: Action) {
+  const example = root.locator('[data-example="0"]');
+  const sentinel = await example.evaluateHandle((section) => {
+    // Paint containment also clips fixed descendants outside the top layer.
+    Object.assign(section.style, { overflow: "hidden", contain: "paint" });
+    const after = document.createElement("span");
+    after.style.cssText = "display:block;width:1px;height:1px";
+    section.append(after);
+    return after;
+  });
+  const position = () =>
+    sentinel.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return [box.x + scrollX, box.y + scrollY];
+    });
+  const before = await position();
+  if (open) await open(example, page);
+  else await example.locator('[role="combobox"],button').first().click();
+  const panel = example
+    .locator("[data-tx-floating]:visible,dialog[open]:visible")
+    .first();
+  await expect(panel).toBeVisible();
+  await expect
+    .poll(() =>
+      panel.evaluate((el) => {
+        const { top, bottom, left, right, width, height } =
+          el.getBoundingClientRect();
+        const margin = el.matches("dialog") ? 0 : 8;
+        const hit = document.elementFromPoint(
+          left + width / 2,
+          top + height / 2,
+        );
+        return {
+          visible: width > 0 && height > 0 && el.contains(hit),
+          inside:
+            left >= margin - 0.5 &&
+            top >= margin - 0.5 &&
+            right <= innerWidth - margin + 0.5 &&
+            bottom <= innerHeight - margin + 0.5,
+        };
+      }),
+    )
+    .toEqual({ visible: true, inside: true });
+  expect(await position()).toEqual(before);
+  await sentinel.dispose();
+}
 async function noOverflow(page: Page) {
   for (const frame of page.frames()) {
     expect(
@@ -108,6 +160,10 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
               }
               await page.reload();
               await spec.keyboard(roots[0], page);
+              if (spec.overlay && (width === 360 || width === 1440)) {
+                await page.reload();
+                await assertOverlay(roots[0], page, spec.openOverlay);
+              }
               await page.emulateMedia({ reducedMotion: "reduce" });
               await monitorMotion(page);
               await page.reload();

@@ -32,6 +32,8 @@
       svg {
         display: block;
       }
+    </style>
+    <style data-part>
       .tx-dropdown-menu {
         min-width: 0;
         max-width: 100%;
@@ -125,6 +127,10 @@
         cursor: default;
         color: var(--tx-muted);
       }
+      .tx-dropdown-menu [role="menu"] {
+        color: var(--tx-ink);
+        box-shadow: 0 6px 18px var(--tx-glow);
+      }
       @media (prefers-reduced-motion: reduce) {
         .tx-dropdown-menu,
         .tx-dropdown-menu * {
@@ -139,6 +145,8 @@
         transition: none !important;
         animation: none !important;
       }
+    </style>
+    <style>
       .tx-states {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -276,7 +284,7 @@
             </div>
           </div>
         </section>
-        <section data-example="1">
+        <section data-example="1" style="padding-bottom: 175px">
           <small>Open</small>
           <div class="tx-dropdown-menu">
             <button type="button" aria-haspopup="menu" aria-expanded="true">
@@ -452,10 +460,12 @@
         </section>
       </div>
     </main>
-    <script>
+    <!-- tx:include floating -->
+    <script data-part>
       document.querySelectorAll(".tx-dropdown-menu").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";
+        const { floatPanel, stopFloating } = window.txParts.floating;
         const onSelect = (id, checked) =>
           root.dispatchEvent(
             new CustomEvent("tx-select", {
@@ -470,13 +480,15 @@
           const menu = button.nextElementSibling;
           menu.querySelectorAll("[aria-expanded=true]").forEach((b) => {
             b.setAttribute("aria-expanded", "false");
+            stopFloating(b.nextElementSibling);
             b.nextElementSibling.hidden = true;
           });
+          stopFloating(menu);
           menu.hidden = true;
           button.setAttribute("aria-expanded", "false");
           if (restore) button.focus();
         }
-        function open(button, last = false) {
+        function open(button, last = false, point) {
           if (
             button.disabled ||
             button.getAttribute("aria-disabled") === "true"
@@ -484,6 +496,11 @@
             return;
           const menu = button.nextElementSibling;
           menu.hidden = false;
+          floatPanel(button, menu, {
+            placement: button === trigger ? "bottom" : "end",
+            point,
+            width: 205,
+          });
           button.setAttribute("aria-expanded", "true");
           children(menu)
             .at(last ? -1 : 0)
@@ -593,6 +610,13 @@
         function outside(e) {
           if (!root.contains(e.target)) collapse(trigger);
         }
+        const initial = trigger.nextElementSibling;
+        if (!initial.hidden) floatPanel(trigger, initial, { width: 205 });
+        function requestOpen(event) {
+          if (!initial.hidden) collapse(trigger);
+          open(trigger, false, event.detail?.point);
+        }
+        trigger.addEventListener("tx-open-menu", requestOpen);
         root.addEventListener("click", click);
         root.addEventListener("keydown", key);
         root.addEventListener("focusin", focus);
