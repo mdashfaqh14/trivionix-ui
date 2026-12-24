@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carousel</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-carousel {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-carousel:focus-visible,
+      .tx-carousel :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-carousel button {
+        cursor: pointer;
+      }
+      .tx-carousel {
+        width: 100%;
+      }
+      .tx-carousel > [data-track] {
+        position: relative;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface);
+      }
+      .tx-carousel [role="tabpanel"] {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+        overflow-wrap: anywhere;
+        text-align: center;
+        padding: 14px;
+      }
+      .tx-carousel [role="tabpanel"] svg {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .tx-carousel [data-controls],
+      .tx-carousel [role="tablist"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .tx-carousel [data-controls] {
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tx-carousel button {
+        display: grid;
+        place-items: center;
+        min-width: 32px;
+        min-height: 32px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface-2);
+      }
+      .tx-carousel button[role="tab"] {
+        background: none;
+        min-width: 24px;
+      }
+      .tx-carousel [role="tab"]:before {
+        content: "";
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        background: var(--tx-muted);
+      }
+      .tx-carousel [aria-selected="true"]:before {
+        width: 14px;
+        height: 14px;
+        background: var(--tx-accent);
+      }
+      .tx-carousel [data-play] {
+        font-size: 13px;
+        width: 58px;
+      }
+      .tx-carousel [data-play]:disabled {
+        color: var(--tx-muted);
+        cursor: default;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-carousel,
+        .tx-carousel * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-carousel,
+      .tx-carousel[data-motion="off"],
+      [data-motion="off"] .tx-carousel *,
+      .tx-carousel[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Manual</small>
+          <section
+            class="tx-carousel"
+            aria-label="Habitats"
+            aria-roledescription="carousel"
+            data-auto="false"
+            data-interval="8000"
+          >
+            <div data-track role="group" aria-label="Slides" tabindex="0">
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="65"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q40 0 140 58T250 41" />
+                    <path d="M0 63Q40 5 140 58T250 46" />
+                    <path d="M0 66Q40 10 140 58T250 51" />
+                    <path d="M0 69Q40 15 140 58T250 56" />
+                    <path d="M0 72Q40 20 140 58T250 61" /></svg
+                  ><strong>Grassland</strong>
+                </div>
+              </div>
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="123"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q78 0 140 58T250 41" />
+                    <path d="M0 63Q78 5 140 58T250 46" />
+                    <path d="M0 66Q78 10 140 58T250 51" />
+                    <path d="M0 69Q78 15 140 58T250 56" />
+                    <path d="M0 72Q78 20 140 58T250 61" /></svg
+                  ><strong>Wetland</strong>
+                </div>
+              </div>
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="181"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q116 0 140 58T250 41" />
+                    <path d="M0 63Q116 5 140 58T250 46" />
+                    <path d="M0 66Q116 10 140 58T250 51" />
+                    <path d="M0 69Q116 15 140 58T250 56" />
+                    <path d="M0 72Q116 20 140 58T250 61" /></svg
+                  ><strong>Woodland</strong>
+                </div>
+              </div>
+            </div>
+            <div data-controls>
+              <button type="button" aria-label="Previous slide">←</button>
+              <div role="tablist" aria-label="Slides">
+                <button type="button" role="tab" aria-label="Grassland"></button
+                ><button type="button" role="tab" aria-label="Wetland"></button
+                ><button
+                  type="button"
+                  role="tab"
+                  aria-label="Woodland"
+                ></button>
+              </div>
+              <button type="button" aria-label="Next slide">→</button>
+            </div>
+          </section>
+        </section>
+        <section data-example="1">
+          <small>Automatic rotation</small>
+          <section
+            class="tx-carousel"
+            aria-label="Notebook"
+            aria-roledescription="carousel"
+            data-auto="true"
+            data-interval="8000"
+          >
+            <div data-track role="group" aria-label="Slides" tabindex="0">
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="65"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q40 0 140 58T250 41" />
+                    <path d="M0 63Q40 5 140 58T250 46" />
+                    <path d="M0 66Q40 10 140 58T250 51" />
+                    <path d="M0 69Q40 15 140 58T250 56" />
+                    <path d="M0 72Q40 20 140 58T250 61" /></svg
+                  ><strong>Barn owl</strong>
+                </div>
+              </div>
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="123"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q78 0 140 58T250 41" />
+                    <path d="M0 63Q78 5 140 58T250 46" />
+                    <path d="M0 66Q78 10 140 58T250 51" />
+                    <path d="M0 69Q78 15 140 58T250 56" />
+                    <path d="M0 72Q78 20 140 58T250 61" /></svg
+                  ><strong>Blue heron</strong>
+                </div>
+              </div>
+              <div role="tabpanel">
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 250 80"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <circle
+                      cx="181"
+                      cy="38"
+                      r="21"
+                      stroke="none"
+                      fill="var(--tx-accent)"
+                    />
+                    <path d="M0 60Q116 0 140 58T250 41" />
+                    <path d="M0 63Q116 5 140 58T250 46" />
+                    <path d="M0 66Q116 10 140 58T250 51" />
+                    <path d="M0 69Q116 15 140 58T250 56" />
+                    <path d="M0 72Q116 20 140 58T250 61" /></svg
+                  ><strong>Sand martin</strong>
+                </div>
+              </div>
+            </div>
+            <div data-controls>
+              <button type="button" aria-label="Previous slide">←</button>
+              <div role="tablist" aria-label="Slides">
+                <button type="button" role="tab" aria-label="Barn owl"></button
+                ><button
+                  type="button"
+                  role="tab"
+                  aria-label="Blue heron"
+                ></button
+                ><button
+                  type="button"
+                  role="tab"
+                  aria-label="Sand martin"
+                ></button>
+              </div>
+              <button type="button" aria-label="Next slide">→</button
+              ><button type="button" data-play>Pause</button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-carousel").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const track = root.querySelector("[data-track]");
+        const panels = Array.from(track.children);
+        const tabs = Array.from(root.querySelectorAll("[role=tab]"));
+        const play = root.querySelector("[data-play]");
+        const media = matchMedia("(prefers-reduced-motion: reduce)");
+        let timer = 0,
+          paused = false,
+          active = -1;
+        function select(index) {
+          if (index === active || !tabs[index]) return;
+          active = index;
+          tabs.forEach((tab, i) => {
+            tab.setAttribute("aria-selected", String(i === active));
+            tab.tabIndex = i === active ? 0 : -1;
+            panels[i].inert = i !== active;
+            panels[i].setAttribute("aria-hidden", String(i !== active));
+          });
+        }
+        function go(index) {
+          const next = (index + tabs.length) % tabs.length;
+          select(next);
+          track.scrollTo({
+            left: panels[next].offsetLeft,
+            behavior: "instant",
+          });
+        }
+        function scroll() {
+          select(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+        }
+        function key(e) {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const next = {
+            ArrowLeft: active - 1,
+            ArrowRight: active + 1,
+            Home: 0,
+            End: tabs.length - 1,
+          }[e.key];
+          if (next === undefined) return;
+          if (
+            !e.target.closest("button,[role=tabpanel],[data-track]") ||
+            e.target.closest("input,textarea,select,[contenteditable]")
+          )
+            return;
+          e.preventDefault();
+          go(next);
+          if (e.target.matches("[role=tab]"))
+            tabs[active].focus({ preventScroll: true });
+        }
+        function click(e) {
+          const target = e.target.closest("button");
+          if (!target || !target.closest("[data-controls]")) return;
+          const i = tabs.indexOf(target);
+          if (i >= 0) go(i);
+          else if (target === play) {
+            paused = !paused;
+            sync();
+          } else
+            go(
+              active +
+                (target === target.parentElement?.firstElementChild ? -1 : 1),
+            );
+        }
+        function sync() {
+          window.clearInterval(timer);
+          if (!play) return;
+          const reduced =
+            media.matches || document.documentElement.dataset.motion === "off";
+          play.disabled = reduced;
+          play.textContent = paused || reduced ? "Play" : "Pause";
+          if (
+            paused ||
+            reduced ||
+            document.hidden ||
+            root.matches(":hover,:focus-within")
+          )
+            return;
+          timer = window.setInterval(
+            () => {
+              if (!root.matches(":hover,:focus-within")) go(active + 1);
+            },
+            Math.max(1000, Number(root.dataset.interval) || 8000),
+          );
+        }
+        const observer = new MutationObserver(sync);
+        observer.observe(document.documentElement, {
+          attributeFilter: ["data-motion"],
+        });
+        media.addEventListener("change", sync);
+        document.addEventListener("visibilitychange", sync);
+        root.addEventListener("click", click);
+        root.addEventListener("keydown", key);
+        track.addEventListener("scroll", scroll);
+        const events = ["mouseenter", "mouseleave", "focusin", "focusout"];
+        events.forEach((name) => root.addEventListener(name, sync));
+        tabs.forEach((tab, i) => {
+          const id = "tx-carousel-" + index + "-" + i;
+          tab.id = id + "-tab";
+          panels[i].id = id;
+          tab.setAttribute("aria-controls", id);
+          panels[i].setAttribute("aria-labelledby", tab.id);
+        });
+        scroll();
+        sync();
+      });
+    </script>
+  </body>
+</html>

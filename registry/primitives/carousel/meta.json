@@ -1,0 +1,78 @@
+{
+  "slug": "carousel",
+  "title": "Carousel",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "layout",
+    "carousel",
+    "slides"
+  ],
+  "summary": "Browse a snap-aligned row of slides with tabbed navigation.",
+  "whyItWorks": [
+    "Keep the selected dot in sync with native scrolling.",
+    "Use a single tab stop and arrow keys to explore slides.",
+    "Pause optional rotation on focus or hover and disable it under reduced motion."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "slides",
+      "autoplay",
+      "interval"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "carousel react 360 light trivionix / component contract": true,
+      "carousel react 360 light obsidian / component contract": true,
+      "carousel react 360 light aurora / component contract": true,
+      "carousel react 360 dark trivionix / component contract": true,
+      "carousel react 360 dark obsidian / component contract": true,
+      "carousel react 360 dark aurora / component contract": true,
+      "carousel react 768 light trivionix / component contract": true,
+      "carousel react 768 light obsidian / component contract": true,
+      "carousel react 768 light aurora / component contract": true,
+      "carousel react 768 dark trivionix / component contract": true,
+      "carousel react 768 dark obsidian / component contract": true,
+      "carousel react 768 dark aurora / component contract": true,
+      "carousel react 1440 light trivionix / component contract": true,
+      "carousel react 1440 light obsidian / component contract": true,
+      "carousel react 1440 light aurora / component contract": true,
+      "carousel react 1440 dark trivionix / component contract": true,
+      "carousel react 1440 dark obsidian / component contract": true,
+      "carousel react 1440 dark aurora / component contract": true,
+      "carousel html 360 light trivionix / component contract": true,
+      "carousel html 360 light obsidian / component contract": true,
+      "carousel html 360 light aurora / component contract": true,
+      "carousel html 360 dark trivionix / component contract": true,
+      "carousel html 360 dark obsidian / component contract": true,
+      "carousel html 360 dark aurora / component contract": true,
+      "carousel html 768 light trivionix / component contract": true,
+      "carousel html 768 light obsidian / component contract": true,
+      "carousel html 768 light aurora / component contract": true,
+      "carousel html 768 dark trivionix / component contract": true,
+      "carousel html 768 dark obsidian / component contract": true,
+      "carousel html 768 dark aurora / component contract": true,
+      "carousel html 1440 light trivionix / component contract": true,
+      "carousel html 1440 light obsidian / component contract": true,
+      "carousel html 1440 light aurora / component contract": true,
+      "carousel html 1440 dark trivionix / component contract": true,
+      "carousel html 1440 dark obsidian / component contract": true,
+      "carousel html 1440 dark aurora / component contract": true
+    }
+  }
+}
