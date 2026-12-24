@@ -93,3 +93,4 @@
 - Add card in React and standalone HTML. Frame related content with an optional full-card link.
 - Add resizable in React and standalone HTML. Divide two panels with a draggable, keyboard-operated separator.
 - Add scroll-area in React and standalone HTML. Scroll a named region with a thin, themed scrollbar and edge fades.
+- Add aspect-ratio in React and standalone HTML. Reserve a predictable frame for flexible media.

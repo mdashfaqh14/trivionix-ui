@@ -1,0 +1,78 @@
+{
+  "slug": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "layout",
+    "aspect",
+    "ratio"
+  ],
+  "summary": "Reserve a predictable frame for flexible media.",
+  "whyItWorks": [
+    "Use the browser’s native aspect ratio calculation.",
+    "Keep long content from stretching the frame.",
+    "Preserve keyboard access to linked artwork."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "ratio",
+      "media",
+      "corner radius"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "aspect-ratio react 360 light trivionix / component contract": true,
+      "aspect-ratio react 360 light obsidian / component contract": true,
+      "aspect-ratio react 360 light aurora / component contract": true,
+      "aspect-ratio react 360 dark trivionix / component contract": true,
+      "aspect-ratio react 360 dark obsidian / component contract": true,
+      "aspect-ratio react 360 dark aurora / component contract": true,
+      "aspect-ratio react 768 light trivionix / component contract": true,
+      "aspect-ratio react 768 light obsidian / component contract": true,
+      "aspect-ratio react 768 light aurora / component contract": true,
+      "aspect-ratio react 768 dark trivionix / component contract": true,
+      "aspect-ratio react 768 dark obsidian / component contract": true,
+      "aspect-ratio react 768 dark aurora / component contract": true,
+      "aspect-ratio react 1440 light trivionix / component contract": true,
+      "aspect-ratio react 1440 light obsidian / component contract": true,
+      "aspect-ratio react 1440 light aurora / component contract": true,
+      "aspect-ratio react 1440 dark trivionix / component contract": true,
+      "aspect-ratio react 1440 dark obsidian / component contract": true,
+      "aspect-ratio react 1440 dark aurora / component contract": true,
+      "aspect-ratio html 360 light trivionix / component contract": true,
+      "aspect-ratio html 360 light obsidian / component contract": true,
+      "aspect-ratio html 360 light aurora / component contract": true,
+      "aspect-ratio html 360 dark trivionix / component contract": true,
+      "aspect-ratio html 360 dark obsidian / component contract": true,
+      "aspect-ratio html 360 dark aurora / component contract": true,
+      "aspect-ratio html 768 light trivionix / component contract": true,
+      "aspect-ratio html 768 light obsidian / component contract": true,
+      "aspect-ratio html 768 light aurora / component contract": true,
+      "aspect-ratio html 768 dark trivionix / component contract": true,
+      "aspect-ratio html 768 dark obsidian / component contract": true,
+      "aspect-ratio html 768 dark aurora / component contract": true,
+      "aspect-ratio html 1440 light trivionix / component contract": true,
+      "aspect-ratio html 1440 light obsidian / component contract": true,
+      "aspect-ratio html 1440 light aurora / component contract": true,
+      "aspect-ratio html 1440 dark trivionix / component contract": true,
+      "aspect-ratio html 1440 dark obsidian / component contract": true,
+      "aspect-ratio html 1440 dark aurora / component contract": true
+    }
+  }
+}
