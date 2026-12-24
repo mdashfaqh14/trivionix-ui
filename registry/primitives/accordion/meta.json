@@ -1,0 +1,78 @@
+{
+  "slug": "accordion",
+  "title": "Accordion",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "layout",
+    "accordion",
+    "heading text"
+  ],
+  "summary": "Expand one section or keep several answers open together.",
+  "whyItWorks": [
+    "Expose each heading with an expanded state and panel relationship.",
+    "Keep disabled sections out of keyboard navigation.",
+    "Use Collapsible to show a single standalone section."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "heading text",
+      "content",
+      "single or multiple mode"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "accordion react 360 light trivionix / component contract": true,
+      "accordion react 360 light obsidian / component contract": true,
+      "accordion react 360 light aurora / component contract": true,
+      "accordion react 360 dark trivionix / component contract": true,
+      "accordion react 360 dark obsidian / component contract": true,
+      "accordion react 360 dark aurora / component contract": true,
+      "accordion react 768 light trivionix / component contract": true,
+      "accordion react 768 light obsidian / component contract": true,
+      "accordion react 768 light aurora / component contract": true,
+      "accordion react 768 dark trivionix / component contract": true,
+      "accordion react 768 dark obsidian / component contract": true,
+      "accordion react 768 dark aurora / component contract": true,
+      "accordion react 1440 light trivionix / component contract": true,
+      "accordion react 1440 light obsidian / component contract": true,
+      "accordion react 1440 light aurora / component contract": true,
+      "accordion react 1440 dark trivionix / component contract": true,
+      "accordion react 1440 dark obsidian / component contract": true,
+      "accordion react 1440 dark aurora / component contract": true,
+      "accordion html 360 light trivionix / component contract": true,
+      "accordion html 360 light obsidian / component contract": true,
+      "accordion html 360 light aurora / component contract": true,
+      "accordion html 360 dark trivionix / component contract": true,
+      "accordion html 360 dark obsidian / component contract": true,
+      "accordion html 360 dark aurora / component contract": true,
+      "accordion html 768 light trivionix / component contract": true,
+      "accordion html 768 light obsidian / component contract": true,
+      "accordion html 768 light aurora / component contract": true,
+      "accordion html 768 dark trivionix / component contract": true,
+      "accordion html 768 dark obsidian / component contract": true,
+      "accordion html 768 dark aurora / component contract": true,
+      "accordion html 1440 light trivionix / component contract": true,
+      "accordion html 1440 light obsidian / component contract": true,
+      "accordion html 1440 light aurora / component contract": true,
+      "accordion html 1440 dark trivionix / component contract": true,
+      "accordion html 1440 dark obsidian / component contract": true,
+      "accordion html 1440 dark aurora / component contract": true
+    }
+  }
+}

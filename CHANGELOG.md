@@ -88,3 +88,4 @@
 - Add bottom-navigation in React and standalone HTML. Switch between top-level views on a compact bottom bar.
 - Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
 - Add link in React and standalone HTML. Identify page links and signal a change of browsing context.
+- Add accordion in React and standalone HTML. Expand one section or keep several answers open together.
