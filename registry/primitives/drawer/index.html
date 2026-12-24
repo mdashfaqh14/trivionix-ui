@@ -32,6 +32,8 @@
       svg {
         display: block;
       }
+    </style>
+    <style data-part>
       .tx-drawer {
         min-width: 0;
         max-width: 100%;
@@ -115,6 +117,8 @@
         transition: none !important;
         animation: none !important;
       }
+    </style>
+    <style>
       .tx-states {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -277,7 +281,7 @@
       </div>
     </main>
     <!-- tx:include dialog -->
-    <script>
+    <script data-part>
       document.querySelectorAll(".tx-drawer").forEach((root, index) => {
         if (root.hasAttribute("data-tx-ready")) return;
         root.dataset.txReady = "";

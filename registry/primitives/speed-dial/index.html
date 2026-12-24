@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Speed Dial</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-speed-dial {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-speed-dial:focus-visible,
+      .tx-speed-dial :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-speed-dial button {
+        cursor: pointer;
+      }
+      .tx-speed-dial {
+        display: inline-flex;
+      }
+      .tx-speed-dial > button {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        background: var(--tx-accent);
+        color: var(--tx-accent-ink);
+        border-radius: 50%;
+        font-size: 28px;
+      }
+      .tx-speed-dial > button[aria-expanded="true"] span {
+        transform: rotate(45deg);
+      }
+      .tx-speed-dial [role="group"] {
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        padding: 6px;
+        background: var(--tx-surface);
+        color: var(--tx-ink);
+      }
+      .tx-speed-dial [role="group"] button {
+        width: 100%;
+        display: block;
+        text-align: start;
+        padding: 9px 12px;
+        overflow-wrap: anywhere;
+        border-radius: var(--tx-radius);
+      }
+      .tx-speed-dial [role="group"] button:is(:hover, :focus-visible) {
+        background: var(--tx-surface-2);
+      }
+      .tx-speed-dial button:disabled {
+        cursor: default;
+        background: var(--tx-surface-2);
+        color: var(--tx-muted);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-speed-dial,
+        .tx-speed-dial * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-speed-dial,
+      .tx-speed-dial[data-motion="off"],
+      [data-motion="off"] .tx-speed-dial *,
+      .tx-speed-dial[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Top</small>
+          <div class="tx-speed-dial" data-side="top">
+            <button type="button" aria-label="Create" aria-expanded="false">
+              <span aria-hidden="true">+</span>
+            </button>
+            <div role="group" aria-label="Create" hidden>
+              <button type="button" data-id="sketch">Sketch</button
+              ><button type="button" data-id="photo">Photo</button
+              ><button type="button" data-id="note">Note</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Top · disabled</small>
+          <div class="tx-speed-dial" data-side="top">
+            <button
+              type="button"
+              aria-label="Create"
+              aria-expanded="false"
+              disabled
+            >
+              <span aria-hidden="true">+</span>
+            </button>
+            <div role="group" aria-label="Create" hidden>
+              <button type="button" data-id="sketch">Sketch</button
+              ><button type="button" data-id="photo">Photo</button
+              ><button type="button" data-id="note">Note</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="2">
+          <small>Bottom</small>
+          <div class="tx-speed-dial" data-side="bottom">
+            <button type="button" aria-label="Share" aria-expanded="false">
+              <span aria-hidden="true">+</span>
+            </button>
+            <div role="group" aria-label="Share" hidden>
+              <button type="button" data-id="email">Email</button
+              ><button type="button" data-id="print" disabled>Print</button>
+            </div>
+          </div>
+        </section>
+        <section data-example="3">
+          <small>Bottom · disabled</small>
+          <div class="tx-speed-dial" data-side="bottom">
+            <button
+              type="button"
+              aria-label="Share"
+              aria-expanded="false"
+              disabled
+            >
+              <span aria-hidden="true">+</span>
+            </button>
+            <div role="group" aria-label="Share" hidden>
+              <button type="button" data-id="email">Email</button
+              ><button type="button" data-id="print" disabled>Print</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- tx:include floating -->
+    <script>
+      document.querySelectorAll(".tx-speed-dial").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const { floatPanel } = window.txParts.floating;
+        const placement = root.dataset.side;
+        const triggerId = "tx-dial-" + index;
+        root.querySelector("[role=group]").id = triggerId;
+        root.querySelector("button").setAttribute("aria-controls", triggerId);
+        const trigger = root.querySelector("button");
+        const panel = trigger.nextElementSibling;
+        const buttons = Array.from(
+          panel.querySelectorAll("button:not(:disabled)"),
+        );
+        let dispose;
+        function close(restore = false) {
+          dispose?.();
+          dispose = undefined;
+          panel.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+          if (restore) trigger.focus();
+        }
+        function open() {
+          if (!panel.hidden || trigger.disabled) return;
+          panel.hidden = false;
+          trigger.setAttribute("aria-expanded", "true");
+          dispose = floatPanel(trigger, panel, {
+            placement,
+            align: "end",
+            width: 164,
+          });
+        }
+        function toggle() {
+          if (panel.hidden) open();
+          else close();
+        }
+        function key(e) {
+          if (e.key === "Escape" && !panel.hidden) {
+            e.preventDefault();
+            close(true);
+            return;
+          }
+          if (!buttons.length) return;
+          const i = buttons.indexOf(e.target);
+          const target = {
+            ArrowDown: (i + 1) % buttons.length,
+            ArrowUp: i <= 0 ? buttons.length - 1 : i - 1,
+            Home: 0,
+            End: buttons.length - 1,
+          }[e.key];
+          if (target !== undefined) {
+            e.preventDefault();
+            open();
+            buttons[target].focus();
+          }
+        }
+        function outside(e) {
+          if (!root.contains(e.target)) close();
+        }
+        function pick(e) {
+          if (e.target.closest("button")) {
+            close(true);
+            root.dispatchEvent(
+              new CustomEvent("action", {
+                detail: e.target.closest("button").dataset.id,
+                bubbles: true,
+              }),
+            );
+          }
+        }
+        trigger.addEventListener("click", toggle);
+        panel.addEventListener("click", pick);
+        root.addEventListener("keydown", key);
+        document.addEventListener("pointerdown", outside);
+        document.addEventListener("focusin", outside);
+      });
+    </script>
+  </body>
+</html>

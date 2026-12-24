@@ -7,15 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { useReducedMotion } from "@/registry/lib/use-reduced-motion";
-function lockPage() {
-  const root = document.documentElement,
-    body = document.body;
-  const previous = [root.style.overflow, body.style.overflow];
-  root.style.overflow = body.style.overflow = "hidden";
-  return () => {
-    [root.style.overflow, body.style.overflow] = previous;
-  };
-}
+import { lockScroll } from "@/registry/lib/scroll-lock";
 export type DialogProps = {
   /** Text on the opener. */
   trigger?: string;
@@ -77,8 +69,9 @@ export function Dialog({
           onClick={() => {
             const dialog = panel.current;
             if (!dialog || dialog.open) return;
+            unlock.current?.();
             dialog.showModal();
-            unlock.current = lockPage();
+            unlock.current = lockScroll(dialog.ownerDocument);
             onOpenChange(true);
           }}
         >
@@ -88,7 +81,12 @@ export function Dialog({
           id={id}
           ref={panel}
           aria-labelledby={id + "-title"}
-          onClose={() => {
+          onClose={(event) => {
+            if (
+              event.target !== event.currentTarget ||
+              event.currentTarget.open
+            )
+              return;
             unlock.current?.();
             unlock.current = null;
             button.current?.focus({ preventScroll: true });
@@ -96,7 +94,11 @@ export function Dialog({
           }}
           onKeyDown={(event) => {
             const dialog = event.currentTarget;
-            if (event.key !== "Tab") return;
+            if (
+              event.key !== "Tab" ||
+              (event.target as Element).closest("dialog") !== dialog
+            )
+              return;
             const targets = Array.from(
               dialog.querySelectorAll<HTMLElement>(
                 "a[href],button,input,select,textarea,[tabindex]",

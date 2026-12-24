@@ -3,6 +3,9 @@
   "title": "Dialog",
   "type": "primitive",
   "category": "primitives",
+  "composes": [
+    "scroll-lock"
+  ],
   "tags": [
     "overlay",
     "dialog",

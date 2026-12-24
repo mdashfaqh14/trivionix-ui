@@ -81,3 +81,11 @@
 - Add dialog in React and standalone HTML. Keep a short task in a native modal and return to its opener.
 - Add drawer in React and standalone HTML. Snap an edge panel to preset sizes or swipe it away.
 - Add menubar in React and standalone HTML. Move across command groups with a single Tab stop.
+- Share a reference-counted scroll lock across dialogs and drawers and keep the scrollbar gutter stable during nested modals.
+- Add navigation-menu in React and standalone HTML. Browse link groups in a wide disclosure panel.
+- Add sidebar in React and standalone HTML. Keep destinations available as an icon rail or an edge sheet.
+- Add stepper in React and standalone HTML. Follow a sequence and revisit a completed stage.
+- Add bottom-navigation in React and standalone HTML. Switch between top-level views on a compact bottom bar.
+- Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
+- Add link in React and standalone HTML. Identify page links and signal a change of browsing context.
+- Add accordion in React and standalone HTML. Expand one section or keep several answers open together.
