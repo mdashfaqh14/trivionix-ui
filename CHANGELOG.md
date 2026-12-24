@@ -85,3 +85,4 @@
 - Add navigation-menu in React and standalone HTML. Browse link groups in a wide disclosure panel.
 - Add sidebar in React and standalone HTML. Keep destinations available as an icon rail or an edge sheet.
 - Add stepper in React and standalone HTML. Follow a sequence and revisit a completed stage.
+- Add bottom-navigation in React and standalone HTML. Switch between top-level views on a compact bottom bar.

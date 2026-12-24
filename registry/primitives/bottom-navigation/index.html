@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bottom Navigation</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-bottom-navigation {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-bottom-navigation:focus-visible,
+      .tx-bottom-navigation :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-bottom-navigation button {
+        cursor: pointer;
+      }
+      .tx-bottom-navigation {
+        position: sticky;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        gap: 4px;
+        background: var(--tx-surface);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        border-radius: var(--tx-radius);
+        border: 1px solid var(--tx-line);
+      }
+      .tx-bottom-navigation :is(a, button) {
+        min-width: 0;
+        flex: 1;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 4px;
+        min-height: 58px;
+        overflow-wrap: anywhere;
+        border-radius: var(--tx-radius);
+        font-size: 13px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .tx-bottom-navigation svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linejoin: round;
+      }
+      .tx-bottom-navigation [aria-current] {
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+      }
+      .tx-bottom-navigation[data-variant="compact"]
+        :not([aria-current])
+        > span {
+        display: none;
+      }
+      .tx-bottom-navigation button:disabled {
+        cursor: default;
+        color: var(--tx-muted);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-bottom-navigation,
+        .tx-bottom-navigation * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-bottom-navigation,
+      .tx-bottom-navigation[data-motion="off"],
+      [data-motion="off"] .tx-bottom-navigation *,
+      .tx-bottom-navigation[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Labeled</small>
+          <nav
+            class="tx-bottom-navigation"
+            data-variant="labeled"
+            aria-label="Destinations"
+          >
+            <button type="button" aria-label="Home" aria-current="page">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 11 12 3 21 11V21H3ZM9 21V14H15V21" /></svg
+              ><span>Home</span></button
+            ><button type="button" aria-label="Saved">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 3H18V21L12 16 6 21Z" /></svg
+              ><span>Saved</span></button
+            ><button type="button" aria-label="Inbox">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 5H21V19H3ZM3 6 12 13 21 6" /></svg
+              ><span>Inbox</span>
+            </button>
+          </nav>
+        </section>
+        <section data-example="1">
+          <small>Labeled · disabled</small>
+          <nav
+            class="tx-bottom-navigation"
+            data-variant="labeled"
+            aria-label="Destinations"
+          >
+            <button type="button" aria-label="Home" aria-current="page">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 11 12 3 21 11V21H3ZM9 21V14H15V21" /></svg
+              ><span>Home</span></button
+            ><button type="button" aria-label="Saved">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 3H18V21L12 16 6 21Z" /></svg
+              ><span>Saved</span></button
+            ><button type="button" aria-label="Inbox" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 5H21V19H3ZM3 6 12 13 21 6" /></svg
+              ><span>Inbox</span>
+            </button>
+          </nav>
+        </section>
+        <section data-example="2">
+          <small>Compact</small>
+          <nav
+            class="tx-bottom-navigation"
+            data-variant="compact"
+            aria-label="Destinations"
+          >
+            <button type="button" aria-label="Base" aria-current="page">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 11 12 3 21 11V21H3ZM9 21V14H15V21" /></svg
+              ><span>Base</span></button
+            ><button type="button" aria-label="Pins">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 3H18V21L12 16 6 21Z" /></svg
+              ><span>Pins</span></button
+            ><button type="button" aria-label="Mail">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 5H21V19H3ZM3 6 12 13 21 6" /></svg
+              ><span>Mail</span>
+            </button>
+          </nav>
+        </section>
+        <section data-example="3">
+          <small>Compact · disabled</small>
+          <nav
+            class="tx-bottom-navigation"
+            data-variant="compact"
+            aria-label="Destinations"
+          >
+            <button type="button" aria-label="Base" aria-current="page">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 11 12 3 21 11V21H3ZM9 21V14H15V21" /></svg
+              ><span>Base</span></button
+            ><button type="button" aria-label="Pins">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 3H18V21L12 16 6 21Z" /></svg
+              ><span>Pins</span></button
+            ><button type="button" aria-label="Mail" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 5H21V19H3ZM3 6 12 13 21 6" /></svg
+              ><span>Mail</span>
+            </button>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <script>
+      document
+        .querySelectorAll(".tx-bottom-navigation")
+        .forEach((root, index) => {
+          if (root.hasAttribute("data-tx-ready")) return;
+          root.dataset.txReady = "";
+          root.querySelectorAll("button,a").forEach(
+            (item) =>
+              (item.onclick = () => {
+                root
+                  .querySelector("[aria-current]")
+                  ?.removeAttribute("aria-current");
+                item.setAttribute("aria-current", "page");
+              }),
+          );
+        });
+    </script>
+  </body>
+</html>
