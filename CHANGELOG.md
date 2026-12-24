@@ -84,3 +84,4 @@
 - Share a reference-counted scroll lock across dialogs and drawers and keep the scrollbar gutter stable during nested modals.
 - Add navigation-menu in React and standalone HTML. Browse link groups in a wide disclosure panel.
 - Add sidebar in React and standalone HTML. Keep destinations available as an icon rail or an edge sheet.
+- Add stepper in React and standalone HTML. Follow a sequence and revisit a completed stage.
