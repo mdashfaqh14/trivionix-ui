@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Backdrop</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+    <style data-part>
+      .tx-backdrop {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-backdrop:focus-visible,
+      .tx-backdrop :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-backdrop button {
+        cursor: pointer;
+      }
+      .tx-backdrop {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: color-mix(
+          in srgb,
+          var(--backdrop-shade, var(--tx-ink))
+            calc(var(--backdrop-intensity, 0.44) * 100%),
+          transparent
+        );
+      }
+      [data-theme="dark"] .tx-backdrop {
+        --backdrop-shade: var(--tx-canvas);
+      }
+      .tx-backdrop[data-variant="blur"] {
+        backdrop-filter: blur(var(--backdrop-blur, 6px));
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-backdrop,
+        .tx-backdrop * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-backdrop,
+      .tx-backdrop[data-motion="off"],
+      [data-motion="off"] .tx-backdrop *,
+      .tx-backdrop[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+    <style>
+      .tx-layer-demo {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 174px;
+        overflow: hidden;
+        border-radius: var(--tx-radius);
+        background: repeating-linear-gradient(
+          45deg,
+          var(--tx-surface) 0 24px,
+          var(--tx-surface-2) 24px 44px
+        );
+      }
+      .tx-layer-demo > span {
+        position: absolute;
+        inset: 18% 15%;
+        border: 8px solid var(--tx-muted);
+        border-radius: 50%;
+      }
+      .tx-layer-demo button,
+      .tx-layer-demo main,
+      .tx-layer-demo article {
+        position: relative;
+        color: var(--tx-ink);
+        background: var(--tx-surface);
+        padding: 12px 16px;
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        font: 500 14px/1.4 var(--tx-font-display);
+      }
+      .tx-layer-demo button {
+        cursor: pointer;
+      }
+      .tx-layer-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-layer-demo dialog {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .tx-layer-demo dialog[open] {
+        display: grid;
+        place-items: center;
+      }
+      .tx-layer-demo dialog::backdrop {
+        background: transparent;
+      }
+      .tx-layer-demo article {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Dim</small>
+          <div class="tx-layer-demo">
+            <span aria-hidden="true"></span>
+            <div
+              class="tx-backdrop"
+              aria-hidden="true"
+              data-variant="dim"
+              style="--backdrop-intensity: 0.44"
+            ></div>
+            <button type="button" aria-haspopup="dialog">Preview dim</button>
+            <dialog aria-label="Preview dim">
+              <div
+                class="tx-backdrop"
+                aria-hidden="true"
+                data-variant="dim"
+                style="--backdrop-intensity: 0.44"
+              ></div>
+              <article>Dim layer<button type="button">Close</button></article>
+            </dialog>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Blur</small>
+          <div class="tx-layer-demo">
+            <span aria-hidden="true"></span>
+            <div
+              class="tx-backdrop"
+              aria-hidden="true"
+              data-variant="blur"
+              style="--backdrop-intensity: 0.44"
+            ></div>
+            <button type="button" aria-haspopup="dialog">Preview blur</button>
+            <dialog aria-label="Preview blur">
+              <div
+                class="tx-backdrop"
+                aria-hidden="true"
+                data-variant="blur"
+                style="--backdrop-intensity: 0.44"
+              ></div>
+              <article>Blur layer<button type="button">Close</button></article>
+            </dialog>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script data-part>
+      document.querySelectorAll(".tx-backdrop").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+      });
+    </script>
+    <script>
+      document.querySelectorAll(".tx-layer-demo").forEach((root) => {
+        const modal = root.querySelector("dialog");
+        root.querySelector("button").onclick = () => modal.showModal();
+        modal.querySelector("button").onclick = () => modal.close();
+      });
+    </script>
+  </body>
+</html>
