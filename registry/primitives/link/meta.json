@@ -1,0 +1,78 @@
+{
+  "slug": "link",
+  "title": "Link",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "link",
+    "link label"
+  ],
+  "summary": "Identify page links and signal a change of browsing context.",
+  "whyItWorks": [
+    "Underlines distinguish inline links from surrounding copy.",
+    "Pair the external icon with visible notice of a new tab.",
+    "Mark the current navigation destination with aria-current."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "link label",
+      "destination",
+      "variant"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "link react 360 light trivionix / component contract": true,
+      "link react 360 light obsidian / component contract": true,
+      "link react 360 light aurora / component contract": true,
+      "link react 360 dark trivionix / component contract": true,
+      "link react 360 dark obsidian / component contract": true,
+      "link react 360 dark aurora / component contract": true,
+      "link react 768 light trivionix / component contract": true,
+      "link react 768 light obsidian / component contract": true,
+      "link react 768 light aurora / component contract": true,
+      "link react 768 dark trivionix / component contract": true,
+      "link react 768 dark obsidian / component contract": true,
+      "link react 768 dark aurora / component contract": true,
+      "link react 1440 light trivionix / component contract": true,
+      "link react 1440 light obsidian / component contract": true,
+      "link react 1440 light aurora / component contract": true,
+      "link react 1440 dark trivionix / component contract": true,
+      "link react 1440 dark obsidian / component contract": true,
+      "link react 1440 dark aurora / component contract": true,
+      "link html 360 light trivionix / component contract": true,
+      "link html 360 light obsidian / component contract": true,
+      "link html 360 light aurora / component contract": true,
+      "link html 360 dark trivionix / component contract": true,
+      "link html 360 dark obsidian / component contract": true,
+      "link html 360 dark aurora / component contract": true,
+      "link html 768 light trivionix / component contract": true,
+      "link html 768 light obsidian / component contract": true,
+      "link html 768 light aurora / component contract": true,
+      "link html 768 dark trivionix / component contract": true,
+      "link html 768 dark obsidian / component contract": true,
+      "link html 768 dark aurora / component contract": true,
+      "link html 1440 light trivionix / component contract": true,
+      "link html 1440 light obsidian / component contract": true,
+      "link html 1440 light aurora / component contract": true,
+      "link html 1440 dark trivionix / component contract": true,
+      "link html 1440 dark obsidian / component contract": true,
+      "link html 1440 dark aurora / component contract": true
+    }
+  }
+}

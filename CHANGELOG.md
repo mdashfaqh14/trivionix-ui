@@ -87,3 +87,4 @@
 - Add stepper in React and standalone HTML. Follow a sequence and revisit a completed stage.
 - Add bottom-navigation in React and standalone HTML. Switch between top-level views on a compact bottom bar.
 - Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
+- Add link in React and standalone HTML. Identify page links and signal a change of browsing context.
