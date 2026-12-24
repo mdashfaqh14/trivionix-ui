@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Navigation Menu</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-navigation-menu {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-navigation-menu:focus-visible,
+      .tx-navigation-menu :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-navigation-menu button {
+        cursor: pointer;
+      }
+      .tx-navigation-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tx-navigation-menu > ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .tx-navigation-menu button {
+        padding: 10px 12px;
+        border-radius: var(--tx-radius);
+        background: var(--tx-surface);
+      }
+      .tx-navigation-menu button:disabled {
+        color: var(--tx-muted);
+        cursor: default;
+      }
+      .tx-navigation-menu button:after {
+        content: "";
+        display: inline-block;
+        margin: 0 2px 3px 12px;
+        width: 7px;
+        height: 7px;
+        border-right: 1px solid;
+        border-bottom: 1px solid;
+        transform: rotate(45deg);
+        transition: transform var(--tx-dur-fast) var(--tx-ease);
+      }
+      .tx-navigation-menu [aria-expanded="true"] {
+        background: var(--tx-ink);
+        color: var(--tx-surface);
+      }
+      .tx-navigation-menu [aria-expanded="true"]:after {
+        transform: rotate(225deg);
+      }
+      .tx-navigation-menu li > div:not([hidden]) {
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        box-shadow: 0 6px 18px var(--tx-glow);
+        padding: 14px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+        gap: 16px;
+        overflow-wrap: anywhere;
+      }
+      .tx-navigation-menu strong {
+        font-size: 14px;
+        color: var(--tx-muted);
+      }
+      .tx-navigation-menu a {
+        display: block;
+        margin: 5px 0;
+        padding-block: 5px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        color: inherit;
+      }
+      .tx-navigation-menu a:hover {
+        text-decoration-thickness: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-navigation-menu,
+        .tx-navigation-menu * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-navigation-menu,
+      .tx-navigation-menu[data-motion="off"],
+      [data-motion="off"] .tx-navigation-menu *,
+      .tx-navigation-menu[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+      @media (max-width: 680px) {
+        .tx-states > section[data-example="0"]:has(.tx-navigation-menu) {
+          min-height: 260px;
+          align-content: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Trip planner</small>
+          <nav class="tx-navigation-menu" aria-label="Trail guide">
+            <ul>
+              <li>
+                <button type="button" aria-expanded="false">Explore</button>
+                <div hidden>
+                  <section>
+                    <strong>On foot</strong>
+                    <ul>
+                      <li><a href="#ridge">Ridge walks</a></li>
+                      <li><a href="#creek">Creek paths</a></li>
+                    </ul>
+                  </section>
+                  <section>
+                    <strong>By water</strong>
+                    <ul>
+                      <li><a href="#kayak">Kayak routes</a></li>
+                      <li><a href="#ferry">Ferry stops</a></li>
+                    </ul>
+                  </section>
+                </div>
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">Prepare</button>
+                <div hidden>
+                  <section>
+                    <strong>Before departure</strong>
+                    <ul>
+                      <li><a href="#pack">Packing list</a></li>
+                      <li><a href="#maps">Maps</a></li>
+                    </ul>
+                  </section>
+                </div>
+              </li>
+            </ul>
+          </nav>
+        </section>
+        <section data-example="1">
+          <small>Disabled section</small>
+          <nav class="tx-navigation-menu" aria-label="Library">
+            <ul>
+              <li>
+                <button type="button" aria-expanded="false">Read</button>
+                <div hidden>
+                  <section>
+                    <strong>Field manuals</strong>
+                    <ul>
+                      <li><a href="#plants">Botany</a></li>
+                    </ul>
+                  </section>
+                </div>
+              </li>
+              <li>
+                <button type="button" aria-expanded="false" disabled>
+                  Borrow
+                </button>
+                <div hidden></div>
+              </li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <!-- tx:include floating -->
+    <script>
+      document
+        .querySelectorAll(".tx-navigation-menu")
+        .forEach((root, index) => {
+          if (root.hasAttribute("data-tx-ready")) return;
+          root.dataset.txReady = "";
+          const { floatPanel } = window.txParts.floating;
+          root
+            .querySelectorAll("button")
+            .forEach((b, i) =>
+              b.setAttribute(
+                "aria-controls",
+                (b.nextElementSibling.id = "tx-navigation-" + index + "-" + i),
+              ),
+            );
+          const triggers = Array.from(
+            root.querySelectorAll(":scope>ul>li>button:not(:disabled)"),
+          );
+          let active = null,
+            dispose;
+          function close() {
+            if (!active) return;
+            dispose?.();
+            active.nextElementSibling.hidden = true;
+            active.setAttribute("aria-expanded", "false");
+            active = null;
+          }
+          function open(button) {
+            if (active === button) return;
+            close();
+            active = button;
+            const panel = button.nextElementSibling;
+            button.setAttribute("aria-expanded", "true");
+            panel.hidden = false;
+            dispose = floatPanel(button, panel, { width: 440 });
+          }
+          function click(event) {
+            const target = event.target;
+            if (target.closest("a")) {
+              close();
+              return;
+            }
+            const button = target.closest("button");
+            if (!button || !triggers.includes(button)) return;
+            if (active === button) close();
+            else open(button);
+          }
+          function key(event) {
+            const target = event.target;
+            if (event.key === "Escape" && active) {
+              event.preventDefault();
+              const trigger = active;
+              close();
+              trigger.focus();
+              return;
+            }
+            const i = triggers.indexOf(target);
+            if (i < 0) return;
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              open(target);
+              target.nextElementSibling?.querySelector("a")?.focus();
+              return;
+            }
+            const next = {
+              Home: 0,
+              End: triggers.length - 1,
+              ArrowLeft: (i + triggers.length - 1) % triggers.length,
+              ArrowRight: (i + 1) % triggers.length,
+            }[event.key];
+            if (next !== undefined) {
+              event.preventDefault();
+              close();
+              triggers[next].focus();
+            }
+          }
+          function outside(event) {
+            if (!root.contains(event.target)) close();
+          }
+          root.addEventListener("click", click);
+          root.addEventListener("keydown", key);
+          document.addEventListener("pointerdown", outside);
+          document.addEventListener("focusin", outside);
+        });
+    </script>
+  </body>
+</html>

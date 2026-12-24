@@ -1,0 +1,82 @@
+{
+  "slug": "navigation-menu",
+  "title": "Navigation Menu",
+  "type": "primitive",
+  "category": "primitives",
+  "tags": [
+    "navigation",
+    "navigation",
+    "menu",
+    "section titles"
+  ],
+  "summary": "Browse link groups in a wide disclosure panel.",
+  "whyItWorks": [
+    "Use ordinary links and buttons in a labeled navigation landmark.",
+    "Keep one panel open and flip it into the available space.",
+    "Enter with Arrow Down or Tab and return with Escape."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "section titles",
+      "link groups",
+      "destinations"
+    ],
+    "leaveAlone": [
+      "Keyboard behavior and accessible names",
+      "Token contrast and reduced motion rules"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "floating"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "navigation-menu react 360 light trivionix / component contract": true,
+      "navigation-menu react 360 light obsidian / component contract": true,
+      "navigation-menu react 360 light aurora / component contract": true,
+      "navigation-menu react 360 dark trivionix / component contract": true,
+      "navigation-menu react 360 dark obsidian / component contract": true,
+      "navigation-menu react 360 dark aurora / component contract": true,
+      "navigation-menu react 768 light trivionix / component contract": true,
+      "navigation-menu react 768 light obsidian / component contract": true,
+      "navigation-menu react 768 light aurora / component contract": true,
+      "navigation-menu react 768 dark trivionix / component contract": true,
+      "navigation-menu react 768 dark obsidian / component contract": true,
+      "navigation-menu react 768 dark aurora / component contract": true,
+      "navigation-menu react 1440 light trivionix / component contract": true,
+      "navigation-menu react 1440 light obsidian / component contract": true,
+      "navigation-menu react 1440 light aurora / component contract": true,
+      "navigation-menu react 1440 dark trivionix / component contract": true,
+      "navigation-menu react 1440 dark obsidian / component contract": true,
+      "navigation-menu react 1440 dark aurora / component contract": true,
+      "navigation-menu html 360 light trivionix / component contract": true,
+      "navigation-menu html 360 light obsidian / component contract": true,
+      "navigation-menu html 360 light aurora / component contract": true,
+      "navigation-menu html 360 dark trivionix / component contract": true,
+      "navigation-menu html 360 dark obsidian / component contract": true,
+      "navigation-menu html 360 dark aurora / component contract": true,
+      "navigation-menu html 768 light trivionix / component contract": true,
+      "navigation-menu html 768 light obsidian / component contract": true,
+      "navigation-menu html 768 light aurora / component contract": true,
+      "navigation-menu html 768 dark trivionix / component contract": true,
+      "navigation-menu html 768 dark obsidian / component contract": true,
+      "navigation-menu html 768 dark aurora / component contract": true,
+      "navigation-menu html 1440 light trivionix / component contract": true,
+      "navigation-menu html 1440 light obsidian / component contract": true,
+      "navigation-menu html 1440 light aurora / component contract": true,
+      "navigation-menu html 1440 dark trivionix / component contract": true,
+      "navigation-menu html 1440 dark obsidian / component contract": true,
+      "navigation-menu html 1440 dark aurora / component contract": true
+    }
+  }
+}
