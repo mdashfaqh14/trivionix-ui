@@ -8,6 +8,12 @@ runComponentSuite("stepper", {
       "aria-current",
       "step",
     );
+    await expect(
+      primary.locator('[data-state="completed"] svg[aria-hidden=true]'),
+    ).toHaveCount(1);
+    await expect(
+      root.locator('[data-state="error"] svg[aria-hidden=true]'),
+    ).toHaveCount(2);
     await primary.getByText("Review").click();
     await expect(primary.locator('[data-state="completed"]')).toHaveCount(2);
     const other = root.locator('[data-example="3"]');

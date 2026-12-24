@@ -89,3 +89,4 @@
 - Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
 - Add link in React and standalone HTML. Identify page links and signal a change of browsing context.
 - Add accordion in React and standalone HTML. Expand one section or keep several answers open together.
+- Draw decorative SVG completion and warning marks beside Stepper status text.
