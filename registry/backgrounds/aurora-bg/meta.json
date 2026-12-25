@@ -1,0 +1,82 @@
+{
+  "slug": "aurora-bg",
+  "title": "Aurora Bg",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "aurora",
+    "bg",
+    "decorative",
+    "css"
+  ],
+  "summary": "Drift three soft ribbons through a two-colour night sky.",
+  "whyItWorks": [
+    "Shape each glow with an elliptical gradient.",
+    "Give each ribbon a distinct motion phase.",
+    "Keep all three layers visible when motion stops."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "aurora-bg react 360 light trivionix / component contract": true,
+      "aurora-bg react 360 light obsidian / component contract": true,
+      "aurora-bg react 360 light aurora / component contract": true,
+      "aurora-bg react 360 dark trivionix / component contract": true,
+      "aurora-bg react 360 dark obsidian / component contract": true,
+      "aurora-bg react 360 dark aurora / component contract": true,
+      "aurora-bg react 768 light trivionix / component contract": true,
+      "aurora-bg react 768 light obsidian / component contract": true,
+      "aurora-bg react 768 light aurora / component contract": true,
+      "aurora-bg react 768 dark trivionix / component contract": true,
+      "aurora-bg react 768 dark obsidian / component contract": true,
+      "aurora-bg react 768 dark aurora / component contract": true,
+      "aurora-bg react 1440 light trivionix / component contract": true,
+      "aurora-bg react 1440 light obsidian / component contract": true,
+      "aurora-bg react 1440 light aurora / component contract": true,
+      "aurora-bg react 1440 dark trivionix / component contract": true,
+      "aurora-bg react 1440 dark obsidian / component contract": true,
+      "aurora-bg react 1440 dark aurora / component contract": true,
+      "aurora-bg html 360 light trivionix / component contract": true,
+      "aurora-bg html 360 light obsidian / component contract": true,
+      "aurora-bg html 360 light aurora / component contract": true,
+      "aurora-bg html 360 dark trivionix / component contract": true,
+      "aurora-bg html 360 dark obsidian / component contract": true,
+      "aurora-bg html 360 dark aurora / component contract": true,
+      "aurora-bg html 768 light trivionix / component contract": true,
+      "aurora-bg html 768 light obsidian / component contract": true,
+      "aurora-bg html 768 light aurora / component contract": true,
+      "aurora-bg html 768 dark trivionix / component contract": true,
+      "aurora-bg html 768 dark obsidian / component contract": true,
+      "aurora-bg html 768 dark aurora / component contract": true,
+      "aurora-bg html 1440 light trivionix / component contract": true,
+      "aurora-bg html 1440 light obsidian / component contract": true,
+      "aurora-bg html 1440 light aurora / component contract": true,
+      "aurora-bg html 1440 dark trivionix / component contract": true,
+      "aurora-bg html 1440 dark obsidian / component contract": true,
+      "aurora-bg html 1440 dark aurora / component contract": true
+    }
+  }
+}
