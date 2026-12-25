@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mesh Gradient</title>
+    <!-- tx:tokens -->
+    <style>
+      body {
+        margin: 0;
+      }
+      .tx-mesh-gradient {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--art-strength);
+        container-type: inline-size;
+        isolation: isolate;
+      }
+      .tx-mesh-gradient * {
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      .tx-mesh-gradient > i {
+        position: absolute;
+        display: block;
+      }
+      .tx-mesh-gradient {
+        background: linear-gradient(
+          125deg,
+          var(--tx-canvas) 34%,
+          color-mix(in srgb, var(--art-secondary) 30%, var(--tx-canvas)) 100%
+        );
+      }
+      .tx-mesh-gradient > i {
+        --mix: var(--art-secondary);
+        top: -48%;
+        left: 40%;
+        width: 74%;
+        height: 148%;
+        background: radial-gradient(
+          ellipse at center,
+          var(--mix) 10%,
+          transparent 69%
+        );
+        animation: tx-mesh-gradient-mix calc(var(--art-cycle) * 1.5) ease-in-out
+          infinite;
+      }
+      .tx-mesh-gradient > i:nth-child(2) {
+        --mix: var(--art-primary);
+        top: 5%;
+        left: 56%;
+        width: 70%;
+        height: 142%;
+        animation-delay: calc(var(--art-cycle) * -0.3);
+      }
+      .tx-mesh-gradient > i:nth-child(3) {
+        --mix: color-mix(in srgb, var(--art-secondary) 75%, var(--art-ink));
+        top: 43%;
+        left: 32%;
+        width: 62%;
+        height: 104%;
+        animation-delay: calc(var(--art-cycle) * -0.6);
+      }
+      .tx-mesh-gradient > i:nth-child(4) {
+        --mix: color-mix(in srgb, var(--art-primary) 44%, var(--tx-canvas));
+        top: 8%;
+        left: 44%;
+        width: 56%;
+        height: 74%;
+        animation-delay: calc(var(--art-cycle) * -0.9);
+      }
+      .tx-mesh-gradient > i:nth-child(5) {
+        --mix: color-mix(in srgb, var(--art-secondary) 20%, var(--tx-canvas));
+        top: -26%;
+        left: 80%;
+        width: 30%;
+        height: 96%;
+        animation-delay: calc(var(--art-cycle) * -1.2);
+      }
+      @keyframes tx-mesh-gradient-mix {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        33% {
+          transform: translate(-14%, -8%) rotate(22deg);
+        }
+        66% {
+          transform: translate(6%, 13%) rotate(-14deg);
+        }
+      }
+      @container (max-width:620px) {
+        .tx-mesh-gradient > i:first-child {
+          top: -32%;
+          left: -10%;
+          width: 122%;
+          height: 75%;
+        }
+        .tx-mesh-gradient > i:nth-child(2) {
+          top: -12%;
+          left: 38%;
+          width: 102%;
+          height: 74%;
+        }
+        .tx-mesh-gradient > i:nth-child(3) {
+          top: 5%;
+          left: -48%;
+          width: 124%;
+          height: 75%;
+        }
+        .tx-mesh-gradient > i:nth-child(4) {
+          top: -26%;
+          left: 4%;
+          width: 68%;
+          height: 64%;
+        }
+        .tx-mesh-gradient > i:nth-child(5) {
+          left: 32%;
+          top: 15%;
+          width: 84%;
+          height: 40%;
+        }
+      }
+      .tx-mesh-gradient:not([data-running]) * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      [data-motion="off"] .tx-mesh-gradient *,
+      .tx-mesh-gradient[data-motion="off"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-mesh-gradient * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .tx-mesh-gradient-demo {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+      }
+      .tx-mesh-gradient-demo > article {
+        position: relative;
+        width: clamp(244px, 44cqi, 580px);
+        box-sizing: border-box;
+        min-height: clamp(410px, 40cqi, 580px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 34px 0 34px clamp(20px, 6cqi, 84px);
+        isolation: isolate;
+      }
+      .tx-mesh-gradient-demo > article:before {
+        content: "";
+        position: absolute;
+        inset: 0 -16cqi 0 0;
+        background: linear-gradient(
+          to right,
+          var(--tx-canvas) calc(100% - 16cqi),
+          transparent
+        );
+        z-index: -1;
+      }
+      .tx-mesh-gradient-demo h2 {
+        font: 700 clamp(34px, 5.15cqi, 82px)/0.99 var(--tx-font-display);
+        letter-spacing: -0.05em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .tx-mesh-gradient-demo p {
+        margin: 20px 0 26px;
+        font: 450 clamp(15px, 1.45cqi, 20px)/1.5 var(--tx-font-display);
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+      .tx-mesh-gradient-demo button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+        border: 0;
+        cursor: pointer;
+        font: 600 14px/1.3 var(--tx-font-display);
+        padding: 13px 18px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-mesh-gradient-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      .tx-mesh-gradient-demo button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-mesh-gradient-demo button:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      .tx-mesh-gradient-demo [aria-pressed="true"]:after {
+        transform: rotate(225deg);
+      }
+      @container (max-width:620px) {
+        .tx-mesh-gradient-demo > article {
+          width: 100%;
+          min-height: 478px;
+          justify-content: end;
+          padding: 226px 24px 26px;
+        }
+        .tx-mesh-gradient-demo > article:before {
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            var(--tx-canvas) calc(100% - 220px),
+            transparent calc(100% - 146px)
+          );
+        }
+        .tx-mesh-gradient-demo p {
+          margin: 14px 0 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section data-effect-scene class="tx-mesh-gradient-demo">
+        <div
+          data-effect
+          class="tx-mesh-gradient"
+          aria-hidden="true"
+          style="
+            --art-primary: var(--tx-accent);
+            --art-secondary: var(--tx-accent-2);
+            --art-ink: var(--tx-ink);
+            --art-strength: 0.96;
+            --art-cycle: 16000ms;
+          "
+        >
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <article>
+          <h2>Mix a new palette</h2>
+          <p>
+            Discover the colours between two inks as their edges meet and drift
+            apart.
+          </p>
+          <button type="button" aria-pressed="false">Mute the palette</button>
+        </article>
+      </section>
+    </main>
+    <!-- tx:include effect-visibility -->
+    <script>
+      document.querySelectorAll(".tx-mesh-gradient").forEach((layer, index) => {
+        if (layer.hasAttribute("data-tx-ready")) return;
+        layer.dataset.txReady = "";
+
+        window.txParts["effect-visibility"].observeEffect(layer, false);
+        const trigger = layer.parentElement.querySelector("button");
+        trigger.onclick = () => {
+          const alternate = trigger.getAttribute("aria-pressed") !== "true";
+          trigger.setAttribute("aria-pressed", String(alternate));
+          layer.style.setProperty("--art-strength", alternate ? ".58" : ".96");
+          layer.style.setProperty(
+            "--art-cycle",
+            alternate ? "32000ms" : "16000ms",
+          );
+          layer.style.setProperty(
+            "--art-primary",
+            alternate ? "var(--tx-accent-2)" : "var(--tx-accent)",
+          );
+          layer.style.setProperty(
+            "--art-secondary",
+            alternate ? "var(--tx-accent)" : "var(--tx-accent-2)",
+          );
+        };
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "slug": "mesh-gradient",
+  "title": "Mesh Gradient",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "mesh",
+    "gradient",
+    "decorative",
+    "css"
+  ],
+  "summary": "Weave five elliptical gradients into a slow colour loop.",
+  "whyItWorks": [
+    "Use distinct gradient centres and sizes.",
+    "Mix the two accents with canvas and ink to create intermediate shades.",
+    "Offset five paths so the colour field stays balanced."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "mesh-gradient react 360 light trivionix / component contract": true,
+      "mesh-gradient react 360 light obsidian / component contract": true,
+      "mesh-gradient react 360 light aurora / component contract": true,
+      "mesh-gradient react 360 dark trivionix / component contract": true,
+      "mesh-gradient react 360 dark obsidian / component contract": true,
+      "mesh-gradient react 360 dark aurora / component contract": true,
+      "mesh-gradient react 768 light trivionix / component contract": true,
+      "mesh-gradient react 768 light obsidian / component contract": true,
+      "mesh-gradient react 768 light aurora / component contract": true,
+      "mesh-gradient react 768 dark trivionix / component contract": true,
+      "mesh-gradient react 768 dark obsidian / component contract": true,
+      "mesh-gradient react 768 dark aurora / component contract": true,
+      "mesh-gradient react 1440 light trivionix / component contract": true,
+      "mesh-gradient react 1440 light obsidian / component contract": true,
+      "mesh-gradient react 1440 light aurora / component contract": true,
+      "mesh-gradient react 1440 dark trivionix / component contract": true,
+      "mesh-gradient react 1440 dark obsidian / component contract": true,
+      "mesh-gradient react 1440 dark aurora / component contract": true,
+      "mesh-gradient html 360 light trivionix / component contract": true,
+      "mesh-gradient html 360 light obsidian / component contract": true,
+      "mesh-gradient html 360 light aurora / component contract": true,
+      "mesh-gradient html 360 dark trivionix / component contract": true,
+      "mesh-gradient html 360 dark obsidian / component contract": true,
+      "mesh-gradient html 360 dark aurora / component contract": true,
+      "mesh-gradient html 768 light trivionix / component contract": true,
+      "mesh-gradient html 768 light obsidian / component contract": true,
+      "mesh-gradient html 768 light aurora / component contract": true,
+      "mesh-gradient html 768 dark trivionix / component contract": true,
+      "mesh-gradient html 768 dark obsidian / component contract": true,
+      "mesh-gradient html 768 dark aurora / component contract": true,
+      "mesh-gradient html 1440 light trivionix / component contract": true,
+      "mesh-gradient html 1440 light obsidian / component contract": true,
+      "mesh-gradient html 1440 light aurora / component contract": true,
+      "mesh-gradient html 1440 dark trivionix / component contract": true,
+      "mesh-gradient html 1440 dark obsidian / component contract": true,
+      "mesh-gradient html 1440 dark aurora / component contract": true
+    }
+  }
+}
