@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Boxes,
+  Wallpaper,
   ChevronDown,
   Layers,
   LayoutGrid,
@@ -22,6 +23,7 @@ import { resolveTheme } from "./theme";
 const categories = {
   all: LayoutGrid,
   primitives: Layers,
+  backgrounds: Wallpaper,
   blocks: Boxes,
   buttons: MousePointer2,
   cards: Layers,
