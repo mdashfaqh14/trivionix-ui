@@ -1,3 +1,4 @@
+import { checkEffects, checkIdle } from "./effects";
 import { monitorMotion, assertReducedMotion } from "./motion";
 import {
   chromium,
@@ -10,6 +11,7 @@ import AxeBuilder from "@axe-core/playwright";
 let noted = false;
 type Action = (root: Locator, page: Page) => Promise<void>;
 type ComponentSpec = {
+  effect?: boolean;
   overlay?: boolean;
   openOverlay?: Action;
   ready?: Action;
@@ -106,6 +108,7 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
                 slug +
                 "?" +
                 new URLSearchParams({ mode, theme, count: "2" });
+              if (spec.effect) await monitorMotion(page);
               await page.goto(url);
               const instances = page.locator("[data-instance]");
               await expect(instances).toHaveCount(2);
@@ -125,6 +128,7 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
                   ["critical", "serious"].includes(v.impact ?? ""),
                 ),
               ).toEqual([]);
+              if (spec.effect) await checkEffects(roots);
               const executable =
                 test.info().project.use.launchOptions?.executablePath;
               if (executable && executable !== chromium.executablePath()) {
@@ -158,16 +162,19 @@ export function runComponentSuite(slug: string, spec: ComponentSpec) {
                 await spec.interact(root, page);
                 await noOverflow(page);
               }
+              if (spec.effect) await checkIdle(page);
               await page.reload();
               await spec.keyboard(roots[0], page);
               if (spec.overlay && (width === 360 || width === 1440)) {
                 await page.reload();
                 await assertOverlay(roots[0], page, spec.openOverlay);
               }
+              if (spec.effect) await checkIdle(page, true);
+              else await monitorMotion(page);
               await page.emulateMedia({ reducedMotion: "reduce" });
-              await monitorMotion(page);
               await page.reload();
               await assertReducedMotion(page);
+              if (spec.effect) await checkEffects(roots, true);
               expect(errors).toEqual([]);
             });
           });

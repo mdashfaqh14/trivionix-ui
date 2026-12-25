@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Noise Texture</title>
+    <!-- tx:tokens -->
+    <style>
+      body {
+        margin: 0;
+      }
+      .tx-noise-texture {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--art-strength);
+        container-type: inline-size;
+        isolation: isolate;
+      }
+      .tx-noise-texture * {
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      .tx-noise-texture > i {
+        position: absolute;
+        display: block;
+      }
+      .tx-noise-texture {
+        background: linear-gradient(
+          172deg,
+          color-mix(in srgb, var(--art-secondary) 78%, var(--tx-canvas)),
+          color-mix(in srgb, var(--art-primary) 44%, var(--tx-canvas)) 60%,
+          var(--tx-canvas)
+        );
+      }
+      .tx-noise-texture > i:first-child {
+        width: clamp(106px, 18cqi, 242px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        left: 74%;
+        top: 40%;
+        translate: -50% -50%;
+        background: var(--art-primary);
+        animation: tx-noise-texture-sun var(--art-cycle) ease-in-out infinite
+          alternate;
+      }
+      .tx-noise-texture > i:nth-child(2) {
+        inset: 0;
+        background: color-mix(
+          in srgb,
+          var(--art-secondary) 80%,
+          var(--art-ink)
+        );
+        clip-path: polygon(
+          0 82%,
+          46% 58%,
+          66% 52%,
+          74% 56%,
+          86% 47%,
+          94% 49%,
+          100% 40%,
+          100% 100%,
+          0 100%
+        );
+      }
+      .tx-noise-texture > i:nth-child(3) {
+        inset: 0;
+        background: color-mix(
+          in srgb,
+          var(--art-ink) 72%,
+          var(--art-secondary)
+        );
+        clip-path: polygon(
+          0 75%,
+          55% 62%,
+          74% 69%,
+          81% 65%,
+          100% 56%,
+          100% 100%,
+          0 100%
+        );
+      }
+      .tx-noise-texture > svg {
+        position: absolute;
+        inset: 0;
+        mix-blend-mode: overlay;
+        opacity: 0.85;
+      }
+      @keyframes tx-noise-texture-sun {
+        to {
+          transform: translate(9%, -15%);
+        }
+      }
+      @container (max-width:620px) {
+        .tx-noise-texture > i:first-child {
+          left: 62%;
+          top: 19%;
+        }
+        .tx-noise-texture > i:nth-child(2),
+        .tx-noise-texture > i:nth-child(3) {
+          bottom: 54%;
+        }
+      }
+      .tx-noise-texture:not([data-running]) * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      [data-motion="off"] .tx-noise-texture *,
+      .tx-noise-texture[data-motion="off"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-noise-texture * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .tx-noise-texture-demo {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+      }
+      .tx-noise-texture-demo > article {
+        position: relative;
+        width: clamp(244px, 44cqi, 580px);
+        box-sizing: border-box;
+        min-height: clamp(410px, 40cqi, 580px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 34px 0 34px clamp(20px, 6cqi, 84px);
+        isolation: isolate;
+      }
+      .tx-noise-texture-demo > article:before {
+        content: "";
+        position: absolute;
+        inset: 0 -16cqi 0 0;
+        background: linear-gradient(
+          to right,
+          var(--tx-canvas) calc(100% - 16cqi),
+          transparent
+        );
+        z-index: -1;
+      }
+      .tx-noise-texture-demo h2 {
+        font: 700 clamp(34px, 5.15cqi, 82px)/0.99 var(--tx-font-display);
+        letter-spacing: -0.05em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .tx-noise-texture-demo p {
+        margin: 20px 0 26px;
+        font: 450 clamp(15px, 1.45cqi, 20px)/1.5 var(--tx-font-display);
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+      .tx-noise-texture-demo button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+        border: 0;
+        cursor: pointer;
+        font: 600 14px/1.3 var(--tx-font-display);
+        padding: 13px 18px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-noise-texture-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      .tx-noise-texture-demo button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-noise-texture-demo button:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      .tx-noise-texture-demo [aria-pressed="true"]:after {
+        transform: rotate(225deg);
+      }
+      @container (max-width:620px) {
+        .tx-noise-texture-demo > article {
+          width: 100%;
+          min-height: 478px;
+          justify-content: end;
+          padding: 226px 24px 26px;
+        }
+        .tx-noise-texture-demo > article:before {
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            var(--tx-canvas) calc(100% - 220px),
+            transparent calc(100% - 146px)
+          );
+        }
+        .tx-noise-texture-demo p {
+          margin: 14px 0 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section data-effect-scene class="tx-noise-texture-demo">
+        <div
+          data-effect
+          class="tx-noise-texture"
+          aria-hidden="true"
+          style="
+            --art-primary: var(--tx-accent);
+            --art-secondary: var(--tx-accent-2);
+            --art-ink: var(--tx-ink);
+            --art-strength: 0.96;
+            --art-cycle: 16000ms;
+          "
+        >
+          <i></i><i></i><i></i
+          ><svg aria-hidden="true" width="100%" height="100%">
+            <defs>
+              <filter
+                x="0%"
+                y="0%"
+                width="100%"
+                height="100%"
+                color-interpolation-filters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".78"
+                  numOctaves="3"
+                  seed="17"
+                  stitchTiles="stitch"
+                />
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope="0" intercept="1" />
+                </feComponentTransfer>
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" />
+          </svg>
+        </div>
+        <article>
+          <h2>A quieter print</h2>
+          <p>
+            Explore a set of hand-pulled landscape studies in two inks on rough
+            paper.
+          </p>
+          <button type="button" aria-pressed="false">Try a softer proof</button>
+        </article>
+      </section>
+    </main>
+    <!-- tx:include effect-visibility -->
+    <script>
+      document.querySelectorAll(".tx-noise-texture").forEach((layer, index) => {
+        if (layer.hasAttribute("data-tx-ready")) return;
+        layer.dataset.txReady = "";
+        const grain = "tx-noise-texture-" + index;
+        layer.querySelector("filter").id = grain;
+        layer
+          .querySelector("rect")
+          .setAttribute("filter", "url(#" + grain + ")");
+        window.txParts["effect-visibility"].observeEffect(layer, false);
+        const trigger = layer.parentElement.querySelector("button");
+        trigger.onclick = () => {
+          const alternate = trigger.getAttribute("aria-pressed") !== "true";
+          trigger.setAttribute("aria-pressed", String(alternate));
+          layer.style.setProperty("--art-strength", alternate ? ".58" : ".96");
+          layer.style.setProperty(
+            "--art-cycle",
+            alternate ? "32000ms" : "16000ms",
+          );
+          layer.style.setProperty(
+            "--art-primary",
+            alternate ? "var(--tx-accent-2)" : "var(--tx-accent)",
+          );
+          layer.style.setProperty(
+            "--art-secondary",
+            alternate ? "var(--tx-accent)" : "var(--tx-accent-2)",
+          );
+        };
+      });
+    </script>
+  </body>
+</html>

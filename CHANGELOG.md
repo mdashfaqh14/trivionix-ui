@@ -97,3 +97,14 @@
 - Add carousel in React and standalone HTML. Browse a snap-aligned row of slides with tabbed navigation.
 - Add masonry in React and standalone HTML. Arrange uneven tiles without rearranging the source list.
 - Add backdrop in React and standalone HTML. Separate a foreground overlay from its surroundings with a dim or frosted layer.
+- Check painted text contrast, idle effects and visible reduced-motion artwork in the shared harness.
+- Add grid-pattern in React and standalone HTML. Light up a drafting grid with moving survey marks.
+- Add dot-pattern in React and standalone HTML. Set two scales of dots in orbit around an open centre.
+- Add hex-pattern in React and standalone HTML. Tile a honeycomb around a luminous pair of faceted cells.
+- Add striped-pattern in React and standalone HTML. Fold parallel bands across two opposing slopes.
+- Add cross-pattern in React and standalone HTML. Set registration crosses around a pulsing locator.
+- Add noise-texture in React and standalone HTML. Overlay a grainy sky and a cut-paper horizon with SVG turbulence.
+- Add aurora-bg in React and standalone HTML. Drift three soft ribbons through a two-colour night sky.
+- Add mesh-gradient in React and standalone HTML. Weave five elliptical gradients into a slow colour loop.
+- Add conic-ring-bg in React and standalone HTML. Sweep three broken conic rings around a fixed centre.
+- Add spotlight-follow in React and standalone HTML. Follow the pointer with a soft-edged beam over a pinboard.

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conic Ring Bg</title>
+    <!-- tx:tokens -->
+    <style>
+      body {
+        margin: 0;
+      }
+      .tx-conic-ring-bg {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--art-strength);
+        container-type: inline-size;
+        isolation: isolate;
+      }
+      .tx-conic-ring-bg * {
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      .tx-conic-ring-bg > i {
+        position: absolute;
+        display: block;
+      }
+      .tx-conic-ring-bg {
+        background: radial-gradient(
+          ellipse at 76% 47%,
+          color-mix(in srgb, var(--art-secondary) 22%, var(--tx-canvas)),
+          transparent 50%
+        );
+      }
+      .tx-conic-ring-bg > i {
+        left: 75%;
+        top: 50%;
+        translate: -50% -50%;
+        width: clamp(230px, 40cqi, 510px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 42deg,
+          transparent 10%,
+          var(--art-secondary) 60%,
+          var(--art-primary) 96%,
+          transparent 96%
+        );
+        mask-image: radial-gradient(
+          closest-side,
+          transparent 85%,
+          currentColor 85.6%
+        );
+        animation: tx-conic-ring-bg-turn var(--art-cycle) linear infinite;
+      }
+      .tx-conic-ring-bg > i:nth-child(2) {
+        scale: 0.79;
+        background: conic-gradient(
+          from 124deg,
+          transparent 12%,
+          var(--art-primary) 80%,
+          var(--art-ink) 99%,
+          transparent 99%
+        );
+        animation-duration: calc(var(--art-cycle) * 1.7);
+        animation-direction: reverse;
+      }
+      .tx-conic-ring-bg > i:nth-child(3) {
+        scale: 0.6;
+        background: conic-gradient(
+          from -95deg,
+          var(--art-secondary) 0 20%,
+          transparent 20% 32%,
+          var(--art-primary) 32% 66%,
+          transparent 66%
+        );
+        animation-duration: calc(var(--art-cycle) * 2.1);
+      }
+      .tx-conic-ring-bg > i:last-child {
+        width: 12px;
+        background: var(--art-ink);
+        mask-image: none;
+        animation: none;
+      }
+      @keyframes tx-conic-ring-bg-turn {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @container (max-width:620px) {
+        .tx-conic-ring-bg > i {
+          top: 19%;
+          left: 58%;
+        }
+        .tx-conic-ring-bg > i:not(:last-child) {
+          width: 216px;
+        }
+      }
+      .tx-conic-ring-bg:not([data-running]) * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      [data-motion="off"] .tx-conic-ring-bg *,
+      .tx-conic-ring-bg[data-motion="off"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-conic-ring-bg * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .tx-conic-ring-bg-demo {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+      }
+      .tx-conic-ring-bg-demo > article {
+        position: relative;
+        width: clamp(244px, 44cqi, 580px);
+        box-sizing: border-box;
+        min-height: clamp(410px, 40cqi, 580px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 34px 0 34px clamp(20px, 6cqi, 84px);
+        isolation: isolate;
+      }
+      .tx-conic-ring-bg-demo > article:before {
+        content: "";
+        position: absolute;
+        inset: 0 -16cqi 0 0;
+        background: linear-gradient(
+          to right,
+          var(--tx-canvas) calc(100% - 16cqi),
+          transparent
+        );
+        z-index: -1;
+      }
+      .tx-conic-ring-bg-demo h2 {
+        font: 700 clamp(34px, 5.15cqi, 82px)/0.99 var(--tx-font-display);
+        letter-spacing: -0.05em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .tx-conic-ring-bg-demo p {
+        margin: 20px 0 26px;
+        font: 450 clamp(15px, 1.45cqi, 20px)/1.5 var(--tx-font-display);
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+      .tx-conic-ring-bg-demo button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+        border: 0;
+        cursor: pointer;
+        font: 600 14px/1.3 var(--tx-font-display);
+        padding: 13px 18px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-conic-ring-bg-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      .tx-conic-ring-bg-demo button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-conic-ring-bg-demo button:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      .tx-conic-ring-bg-demo [aria-pressed="true"]:after {
+        transform: rotate(225deg);
+      }
+      @container (max-width:620px) {
+        .tx-conic-ring-bg-demo > article {
+          width: 100%;
+          min-height: 478px;
+          justify-content: end;
+          padding: 226px 24px 26px;
+        }
+        .tx-conic-ring-bg-demo > article:before {
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            var(--tx-canvas) calc(100% - 220px),
+            transparent calc(100% - 146px)
+          );
+        }
+        .tx-conic-ring-bg-demo p {
+          margin: 14px 0 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section data-effect-scene class="tx-conic-ring-bg-demo">
+        <div
+          data-effect
+          class="tx-conic-ring-bg"
+          aria-hidden="true"
+          style="
+            --art-primary: var(--tx-accent);
+            --art-secondary: var(--tx-accent-2);
+            --art-ink: var(--tx-ink);
+            --art-strength: 0.96;
+            --art-cycle: 16000ms;
+          "
+        >
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <article>
+          <h2>Time in circles</h2>
+          <p>
+            Watch the second, minute and hour hands trace three paths around one
+            dial.
+          </p>
+          <button type="button" aria-pressed="false">Soften the dial</button>
+        </article>
+      </section>
+    </main>
+    <!-- tx:include effect-visibility -->
+    <script>
+      document.querySelectorAll(".tx-conic-ring-bg").forEach((layer, index) => {
+        if (layer.hasAttribute("data-tx-ready")) return;
+        layer.dataset.txReady = "";
+
+        window.txParts["effect-visibility"].observeEffect(layer, false);
+        const trigger = layer.parentElement.querySelector("button");
+        trigger.onclick = () => {
+          const alternate = trigger.getAttribute("aria-pressed") !== "true";
+          trigger.setAttribute("aria-pressed", String(alternate));
+          layer.style.setProperty("--art-strength", alternate ? ".58" : ".96");
+          layer.style.setProperty(
+            "--art-cycle",
+            alternate ? "32000ms" : "16000ms",
+          );
+          layer.style.setProperty(
+            "--art-primary",
+            alternate ? "var(--tx-accent-2)" : "var(--tx-accent)",
+          );
+          layer.style.setProperty(
+            "--art-secondary",
+            alternate ? "var(--tx-accent)" : "var(--tx-accent-2)",
+          );
+        };
+      });
+    </script>
+  </body>
+</html>

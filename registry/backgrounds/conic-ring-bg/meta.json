@@ -1,0 +1,83 @@
+{
+  "slug": "conic-ring-bg",
+  "title": "Conic Ring Bg",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "conic",
+    "ring",
+    "bg",
+    "decorative",
+    "css"
+  ],
+  "summary": "Sweep three broken conic rings around a fixed centre.",
+  "whyItWorks": [
+    "Use radial masks to cut crisp bands.",
+    "Give each arc its own pace and direction.",
+    "Preserve a legible arrangement of arcs in the still frame."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "conic-ring-bg react 360 light trivionix / component contract": true,
+      "conic-ring-bg react 360 light obsidian / component contract": true,
+      "conic-ring-bg react 360 light aurora / component contract": true,
+      "conic-ring-bg react 360 dark trivionix / component contract": true,
+      "conic-ring-bg react 360 dark obsidian / component contract": true,
+      "conic-ring-bg react 360 dark aurora / component contract": true,
+      "conic-ring-bg react 768 light trivionix / component contract": true,
+      "conic-ring-bg react 768 light obsidian / component contract": true,
+      "conic-ring-bg react 768 light aurora / component contract": true,
+      "conic-ring-bg react 768 dark trivionix / component contract": true,
+      "conic-ring-bg react 768 dark obsidian / component contract": true,
+      "conic-ring-bg react 768 dark aurora / component contract": true,
+      "conic-ring-bg react 1440 light trivionix / component contract": true,
+      "conic-ring-bg react 1440 light obsidian / component contract": true,
+      "conic-ring-bg react 1440 light aurora / component contract": true,
+      "conic-ring-bg react 1440 dark trivionix / component contract": true,
+      "conic-ring-bg react 1440 dark obsidian / component contract": true,
+      "conic-ring-bg react 1440 dark aurora / component contract": true,
+      "conic-ring-bg html 360 light trivionix / component contract": true,
+      "conic-ring-bg html 360 light obsidian / component contract": true,
+      "conic-ring-bg html 360 light aurora / component contract": true,
+      "conic-ring-bg html 360 dark trivionix / component contract": true,
+      "conic-ring-bg html 360 dark obsidian / component contract": true,
+      "conic-ring-bg html 360 dark aurora / component contract": true,
+      "conic-ring-bg html 768 light trivionix / component contract": true,
+      "conic-ring-bg html 768 light obsidian / component contract": true,
+      "conic-ring-bg html 768 light aurora / component contract": true,
+      "conic-ring-bg html 768 dark trivionix / component contract": true,
+      "conic-ring-bg html 768 dark obsidian / component contract": true,
+      "conic-ring-bg html 768 dark aurora / component contract": true,
+      "conic-ring-bg html 1440 light trivionix / component contract": true,
+      "conic-ring-bg html 1440 light obsidian / component contract": true,
+      "conic-ring-bg html 1440 light aurora / component contract": true,
+      "conic-ring-bg html 1440 dark trivionix / component contract": true,
+      "conic-ring-bg html 1440 dark obsidian / component contract": true,
+      "conic-ring-bg html 1440 dark aurora / component contract": true
+    }
+  }
+}

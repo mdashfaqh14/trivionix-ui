@@ -1,0 +1,82 @@
+{
+  "slug": "noise-texture",
+  "title": "Noise Texture",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "noise",
+    "texture",
+    "decorative",
+    "svg"
+  ],
+  "summary": "Overlay a grainy sky and a cut-paper horizon with SVG turbulence.",
+  "whyItWorks": [
+    "Desaturate the generated fibres before blending.",
+    "Keep the noise seed fixed for a stable print.",
+    "Let a small sun drift independently of the grain."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "noise-texture react 360 light trivionix / component contract": true,
+      "noise-texture react 360 light obsidian / component contract": true,
+      "noise-texture react 360 light aurora / component contract": true,
+      "noise-texture react 360 dark trivionix / component contract": true,
+      "noise-texture react 360 dark obsidian / component contract": true,
+      "noise-texture react 360 dark aurora / component contract": true,
+      "noise-texture react 768 light trivionix / component contract": true,
+      "noise-texture react 768 light obsidian / component contract": true,
+      "noise-texture react 768 light aurora / component contract": true,
+      "noise-texture react 768 dark trivionix / component contract": true,
+      "noise-texture react 768 dark obsidian / component contract": true,
+      "noise-texture react 768 dark aurora / component contract": true,
+      "noise-texture react 1440 light trivionix / component contract": true,
+      "noise-texture react 1440 light obsidian / component contract": true,
+      "noise-texture react 1440 light aurora / component contract": true,
+      "noise-texture react 1440 dark trivionix / component contract": true,
+      "noise-texture react 1440 dark obsidian / component contract": true,
+      "noise-texture react 1440 dark aurora / component contract": true,
+      "noise-texture html 360 light trivionix / component contract": true,
+      "noise-texture html 360 light obsidian / component contract": true,
+      "noise-texture html 360 light aurora / component contract": true,
+      "noise-texture html 360 dark trivionix / component contract": true,
+      "noise-texture html 360 dark obsidian / component contract": true,
+      "noise-texture html 360 dark aurora / component contract": true,
+      "noise-texture html 768 light trivionix / component contract": true,
+      "noise-texture html 768 light obsidian / component contract": true,
+      "noise-texture html 768 light aurora / component contract": true,
+      "noise-texture html 768 dark trivionix / component contract": true,
+      "noise-texture html 768 dark obsidian / component contract": true,
+      "noise-texture html 768 dark aurora / component contract": true,
+      "noise-texture html 1440 light trivionix / component contract": true,
+      "noise-texture html 1440 light obsidian / component contract": true,
+      "noise-texture html 1440 light aurora / component contract": true,
+      "noise-texture html 1440 dark trivionix / component contract": true,
+      "noise-texture html 1440 dark obsidian / component contract": true,
+      "noise-texture html 1440 dark aurora / component contract": true
+    }
+  }
+}

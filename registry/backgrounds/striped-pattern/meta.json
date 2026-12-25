@@ -1,0 +1,82 @@
+{
+  "slug": "striped-pattern",
+  "title": "Striped Pattern",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "striped",
+    "pattern",
+    "decorative",
+    "css"
+  ],
+  "summary": "Fold parallel bands across two opposing slopes.",
+  "whyItWorks": [
+    "Cut adjoining stripe fields along a diagonal seam.",
+    "Fade the stripes before they meet the copy.",
+    "Send a glint along the ridge."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "striped-pattern react 360 light trivionix / component contract": true,
+      "striped-pattern react 360 light obsidian / component contract": true,
+      "striped-pattern react 360 light aurora / component contract": true,
+      "striped-pattern react 360 dark trivionix / component contract": true,
+      "striped-pattern react 360 dark obsidian / component contract": true,
+      "striped-pattern react 360 dark aurora / component contract": true,
+      "striped-pattern react 768 light trivionix / component contract": true,
+      "striped-pattern react 768 light obsidian / component contract": true,
+      "striped-pattern react 768 light aurora / component contract": true,
+      "striped-pattern react 768 dark trivionix / component contract": true,
+      "striped-pattern react 768 dark obsidian / component contract": true,
+      "striped-pattern react 768 dark aurora / component contract": true,
+      "striped-pattern react 1440 light trivionix / component contract": true,
+      "striped-pattern react 1440 light obsidian / component contract": true,
+      "striped-pattern react 1440 light aurora / component contract": true,
+      "striped-pattern react 1440 dark trivionix / component contract": true,
+      "striped-pattern react 1440 dark obsidian / component contract": true,
+      "striped-pattern react 1440 dark aurora / component contract": true,
+      "striped-pattern html 360 light trivionix / component contract": true,
+      "striped-pattern html 360 light obsidian / component contract": true,
+      "striped-pattern html 360 light aurora / component contract": true,
+      "striped-pattern html 360 dark trivionix / component contract": true,
+      "striped-pattern html 360 dark obsidian / component contract": true,
+      "striped-pattern html 360 dark aurora / component contract": true,
+      "striped-pattern html 768 light trivionix / component contract": true,
+      "striped-pattern html 768 light obsidian / component contract": true,
+      "striped-pattern html 768 light aurora / component contract": true,
+      "striped-pattern html 768 dark trivionix / component contract": true,
+      "striped-pattern html 768 dark obsidian / component contract": true,
+      "striped-pattern html 768 dark aurora / component contract": true,
+      "striped-pattern html 1440 light trivionix / component contract": true,
+      "striped-pattern html 1440 light obsidian / component contract": true,
+      "striped-pattern html 1440 light aurora / component contract": true,
+      "striped-pattern html 1440 dark trivionix / component contract": true,
+      "striped-pattern html 1440 dark obsidian / component contract": true,
+      "striped-pattern html 1440 dark aurora / component contract": true
+    }
+  }
+}

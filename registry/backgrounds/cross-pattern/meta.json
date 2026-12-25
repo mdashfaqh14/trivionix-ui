@@ -1,0 +1,82 @@
+{
+  "slug": "cross-pattern",
+  "title": "Cross Pattern",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "cross",
+    "pattern",
+    "decorative",
+    "css"
+  ],
+  "summary": "Set registration crosses around a pulsing locator.",
+  "whyItWorks": [
+    "Repeat small cross strokes on a measured pitch.",
+    "Use an elliptical mask to thin the field.",
+    "Keep a stationary centre inside a breathing locator."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "cross-pattern react 360 light trivionix / component contract": true,
+      "cross-pattern react 360 light obsidian / component contract": true,
+      "cross-pattern react 360 light aurora / component contract": true,
+      "cross-pattern react 360 dark trivionix / component contract": true,
+      "cross-pattern react 360 dark obsidian / component contract": true,
+      "cross-pattern react 360 dark aurora / component contract": true,
+      "cross-pattern react 768 light trivionix / component contract": true,
+      "cross-pattern react 768 light obsidian / component contract": true,
+      "cross-pattern react 768 light aurora / component contract": true,
+      "cross-pattern react 768 dark trivionix / component contract": true,
+      "cross-pattern react 768 dark obsidian / component contract": true,
+      "cross-pattern react 768 dark aurora / component contract": true,
+      "cross-pattern react 1440 light trivionix / component contract": true,
+      "cross-pattern react 1440 light obsidian / component contract": true,
+      "cross-pattern react 1440 light aurora / component contract": true,
+      "cross-pattern react 1440 dark trivionix / component contract": true,
+      "cross-pattern react 1440 dark obsidian / component contract": true,
+      "cross-pattern react 1440 dark aurora / component contract": true,
+      "cross-pattern html 360 light trivionix / component contract": true,
+      "cross-pattern html 360 light obsidian / component contract": true,
+      "cross-pattern html 360 light aurora / component contract": true,
+      "cross-pattern html 360 dark trivionix / component contract": true,
+      "cross-pattern html 360 dark obsidian / component contract": true,
+      "cross-pattern html 360 dark aurora / component contract": true,
+      "cross-pattern html 768 light trivionix / component contract": true,
+      "cross-pattern html 768 light obsidian / component contract": true,
+      "cross-pattern html 768 light aurora / component contract": true,
+      "cross-pattern html 768 dark trivionix / component contract": true,
+      "cross-pattern html 768 dark obsidian / component contract": true,
+      "cross-pattern html 768 dark aurora / component contract": true,
+      "cross-pattern html 1440 light trivionix / component contract": true,
+      "cross-pattern html 1440 light obsidian / component contract": true,
+      "cross-pattern html 1440 light aurora / component contract": true,
+      "cross-pattern html 1440 dark trivionix / component contract": true,
+      "cross-pattern html 1440 dark obsidian / component contract": true,
+      "cross-pattern html 1440 dark aurora / component contract": true
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "grid-pattern",
+  "title": "Grid Pattern",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "grid",
+    "pattern",
+    "decorative",
+    "css"
+  ],
+  "summary": "Light up a drafting grid with moving survey marks.",
+  "whyItWorks": [
+    "Fade a fine lattice into the canvas.",
+    "Anchor the drawing with a second, coarser scale.",
+    "Pulse survey points without moving the foreground."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "grid-pattern react 360 light trivionix / component contract": true,
+      "grid-pattern react 360 light obsidian / component contract": true,
+      "grid-pattern react 360 light aurora / component contract": true,
+      "grid-pattern react 360 dark trivionix / component contract": true,
+      "grid-pattern react 360 dark obsidian / component contract": true,
+      "grid-pattern react 360 dark aurora / component contract": true,
+      "grid-pattern react 768 light trivionix / component contract": true,
+      "grid-pattern react 768 light obsidian / component contract": true,
+      "grid-pattern react 768 light aurora / component contract": true,
+      "grid-pattern react 768 dark trivionix / component contract": true,
+      "grid-pattern react 768 dark obsidian / component contract": true,
+      "grid-pattern react 768 dark aurora / component contract": true,
+      "grid-pattern react 1440 light trivionix / component contract": true,
+      "grid-pattern react 1440 light obsidian / component contract": true,
+      "grid-pattern react 1440 light aurora / component contract": true,
+      "grid-pattern react 1440 dark trivionix / component contract": true,
+      "grid-pattern react 1440 dark obsidian / component contract": true,
+      "grid-pattern react 1440 dark aurora / component contract": true,
+      "grid-pattern html 360 light trivionix / component contract": true,
+      "grid-pattern html 360 light obsidian / component contract": true,
+      "grid-pattern html 360 light aurora / component contract": true,
+      "grid-pattern html 360 dark trivionix / component contract": true,
+      "grid-pattern html 360 dark obsidian / component contract": true,
+      "grid-pattern html 360 dark aurora / component contract": true,
+      "grid-pattern html 768 light trivionix / component contract": true,
+      "grid-pattern html 768 light obsidian / component contract": true,
+      "grid-pattern html 768 light aurora / component contract": true,
+      "grid-pattern html 768 dark trivionix / component contract": true,
+      "grid-pattern html 768 dark obsidian / component contract": true,
+      "grid-pattern html 768 dark aurora / component contract": true,
+      "grid-pattern html 1440 light trivionix / component contract": true,
+      "grid-pattern html 1440 light obsidian / component contract": true,
+      "grid-pattern html 1440 light aurora / component contract": true,
+      "grid-pattern html 1440 dark trivionix / component contract": true,
+      "grid-pattern html 1440 dark obsidian / component contract": true,
+      "grid-pattern html 1440 dark aurora / component contract": true
+    }
+  }
+}

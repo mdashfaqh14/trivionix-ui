@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spotlight Follow</title>
+    <!-- tx:tokens -->
+    <style>
+      body {
+        margin: 0;
+      }
+      .tx-spotlight-follow {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--art-strength);
+        container-type: inline-size;
+        isolation: isolate;
+      }
+      .tx-spotlight-follow * {
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      .tx-spotlight-follow > i {
+        position: absolute;
+        display: block;
+      }
+      .tx-spotlight-follow {
+        background: radial-gradient(
+          ellipse at 80% 45%,
+          color-mix(in srgb, var(--art-secondary) 28%, var(--tx-canvas)),
+          var(--tx-canvas) 60%
+        );
+      }
+      .tx-spotlight-follow > i:first-child {
+        inset: 0;
+        background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--art-ink) 33%, transparent) 1px,
+            transparent 1.6px
+          )
+          center/17px 17px;
+        mask-image: linear-gradient(135deg, transparent 22%, currentColor 68%);
+      }
+      .tx-spotlight-follow > i:last-child {
+        top: 0;
+        left: 0;
+        width: clamp(280px, 42cqi, 680px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--art-primary) 0 1%,
+          color-mix(in srgb, var(--art-primary) 70%, var(--tx-canvas)) 8%,
+          color-mix(in srgb, var(--art-secondary) 76%, transparent) 38%,
+          transparent 69%
+        );
+        transform: translate(
+          calc(var(--spot-x, 75cqi) - 50%),
+          calc(var(--spot-y, clamp(205px, 20cqi, 290px)) - 50%)
+        );
+        transition: transform calc(var(--art-cycle) * 0.014) var(--tx-ease);
+        will-change: transform;
+      }
+      .tx-spotlight-follow > i:last-child:after {
+        position: absolute;
+        content: "";
+        inset: 0;
+        border-radius: inherit;
+        background: repeating-linear-gradient(
+          36deg,
+          var(--art-ink) 0 1px,
+          transparent 1px 7px
+        );
+        mask-image: radial-gradient(
+          circle,
+          transparent 15%,
+          currentColor 16% 32%,
+          transparent 50%
+        );
+        opacity: 0.55;
+      }
+      @container (max-width:620px) {
+        .tx-spotlight-follow > i:last-child {
+          transform: translate(
+            calc(var(--spot-x, 58cqi) - 50%),
+            calc(var(--spot-y, 90px) - 50%)
+          );
+        }
+      }
+      .tx-spotlight-follow:not([data-running]) * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      [data-motion="off"] .tx-spotlight-follow *,
+      .tx-spotlight-follow[data-motion="off"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-spotlight-follow * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .tx-spotlight-follow-demo {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+      }
+      .tx-spotlight-follow-demo > article {
+        position: relative;
+        width: clamp(244px, 44cqi, 580px);
+        box-sizing: border-box;
+        min-height: clamp(410px, 40cqi, 580px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 34px 0 34px clamp(20px, 6cqi, 84px);
+        isolation: isolate;
+      }
+      .tx-spotlight-follow-demo > article:before {
+        content: "";
+        position: absolute;
+        inset: 0 -16cqi 0 0;
+        background: linear-gradient(
+          to right,
+          var(--tx-canvas) calc(100% - 16cqi),
+          transparent
+        );
+        z-index: -1;
+      }
+      .tx-spotlight-follow-demo h2 {
+        font: 700 clamp(34px, 5.15cqi, 82px)/0.99 var(--tx-font-display);
+        letter-spacing: -0.05em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .tx-spotlight-follow-demo p {
+        margin: 20px 0 26px;
+        font: 450 clamp(15px, 1.45cqi, 20px)/1.5 var(--tx-font-display);
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+      .tx-spotlight-follow-demo button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+        border: 0;
+        cursor: pointer;
+        font: 600 14px/1.3 var(--tx-font-display);
+        padding: 13px 18px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-spotlight-follow-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      .tx-spotlight-follow-demo button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-spotlight-follow-demo button:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      .tx-spotlight-follow-demo [aria-pressed="true"]:after {
+        transform: rotate(225deg);
+      }
+      @container (max-width:620px) {
+        .tx-spotlight-follow-demo > article {
+          width: 100%;
+          min-height: 478px;
+          justify-content: end;
+          padding: 226px 24px 26px;
+        }
+        .tx-spotlight-follow-demo > article:before {
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            var(--tx-canvas) calc(100% - 220px),
+            transparent calc(100% - 146px)
+          );
+        }
+        .tx-spotlight-follow-demo p {
+          margin: 14px 0 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section data-effect-scene class="tx-spotlight-follow-demo">
+        <div
+          data-effect
+          class="tx-spotlight-follow"
+          aria-hidden="true"
+          style="
+            --art-primary: var(--tx-accent);
+            --art-secondary: var(--tx-accent-2);
+            --art-ink: var(--tx-ink);
+            --art-strength: 0.96;
+            --art-cycle: 16000ms;
+          "
+        >
+          <i></i><i></i>
+        </div>
+        <article>
+          <h2>Follow the signal</h2>
+          <p>
+            Move the light across the board to reveal a second layer of fine
+            marks.
+          </p>
+          <button type="button" aria-pressed="false">Soften the light</button>
+        </article>
+      </section>
+    </main>
+    <!-- tx:include effect-visibility -->
+    <script>
+      document
+        .querySelectorAll(".tx-spotlight-follow")
+        .forEach((layer, index) => {
+          if (layer.hasAttribute("data-tx-ready")) return;
+          layer.dataset.txReady = "";
+
+          window.txParts["effect-visibility"].observeEffect(layer, true);
+          const trigger = layer.parentElement.querySelector("button");
+          trigger.onclick = () => {
+            const alternate = trigger.getAttribute("aria-pressed") !== "true";
+            trigger.setAttribute("aria-pressed", String(alternate));
+            layer.style.setProperty(
+              "--art-strength",
+              alternate ? ".58" : ".96",
+            );
+            layer.style.setProperty(
+              "--art-cycle",
+              alternate ? "32000ms" : "16000ms",
+            );
+            layer.style.setProperty(
+              "--art-primary",
+              alternate ? "var(--tx-accent-2)" : "var(--tx-accent)",
+            );
+            layer.style.setProperty(
+              "--art-secondary",
+              alternate ? "var(--tx-accent)" : "var(--tx-accent-2)",
+            );
+          };
+        });
+    </script>
+  </body>
+</html>
