@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Masonry</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-masonry {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-masonry:focus-visible,
+      .tx-masonry :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-masonry button {
+        cursor: pointer;
+      }
+      .tx-masonry {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        column-count: var(--lanes);
+        column-gap: var(--space);
+      }
+      .tx-masonry > li {
+        min-width: 0;
+        break-inside: avoid;
+        margin-bottom: var(--space);
+        overflow-wrap: anywhere;
+      }
+      .tx-masonry > li > a {
+        display: block;
+        color: inherit;
+        background: var(--tx-surface-2);
+        border-radius: var(--tx-radius);
+        text-decoration: none;
+      }
+      .tx-masonry > li > a:hover {
+        text-decoration: underline;
+      }
+      .tx-masonry svg {
+        width: 100%;
+        display: block;
+      }
+      .tx-masonry > li > a span {
+        font-size: 13px;
+        display: block;
+        padding: 8px;
+        background: var(--tx-surface);
+        border-radius: 0 0 var(--tx-radius) var(--tx-radius);
+      }
+      @supports (display: grid-lanes) {
+        .tx-masonry {
+          display: grid-lanes;
+          grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+          gap: var(--space);
+        }
+        .tx-masonry > li {
+          margin-bottom: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-masonry,
+        .tx-masonry * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-masonry,
+      .tx-masonry[data-motion="off"],
+      [data-motion="off"] .tx-masonry *,
+      .tx-masonry[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>2 columns</small>
+          <ul class="tx-masonry" style="--lanes: 2; --space: 10px">
+            <li>
+              <a href="#cliff"
+                ><svg viewBox="0 0 110 74" aria-hidden="true">
+                  <circle cx="32" cy="37" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 74V49L20 18 90 55 110 37V74Z"
+                  /></svg
+                ><span>Cliff</span></a
+              >
+            </li>
+            <li>
+              <a href="#bay"
+                ><svg viewBox="0 0 110 115" aria-hidden="true">
+                  <circle cx="39" cy="57" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 115V76L28 28 90 86 110 57V115Z"
+                  /></svg
+                ><span>Bay</span></a
+              >
+            </li>
+            <li>
+              <a href="#falls"
+                ><svg viewBox="0 0 110 56" aria-hidden="true">
+                  <circle cx="46" cy="28" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 56V37L36 14 90 42 110 28V56Z"
+                  /></svg
+                ><span>Falls</span></a
+              >
+            </li>
+            <li>
+              <a href="#lake"
+                ><svg viewBox="0 0 110 102" aria-hidden="true">
+                  <circle cx="53" cy="51" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 102V68L44 25 90 76 110 51V102Z"
+                  /></svg
+                ><span>Lake</span></a
+              >
+            </li>
+            <li>
+              <a href="#dunes"
+                ><svg viewBox="0 0 110 83" aria-hidden="true">
+                  <circle cx="60" cy="41" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 83V55L52 20 90 62 110 41V83Z"
+                  /></svg
+                ><span>Dunes</span></a
+              >
+            </li>
+            <li>
+              <a href="#rocks"
+                ><svg viewBox="0 0 110 53" aria-hidden="true">
+                  <circle cx="67" cy="26" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 53V35L60 13 90 39 110 26V53Z"
+                  /></svg
+                ><span>Rocks</span></a
+              >
+            </li>
+          </ul>
+        </section>
+        <section data-example="1">
+          <small>3 columns</small>
+          <ul class="tx-masonry" style="--lanes: 3; --space: 10px">
+            <li>
+              <a href="#pine"
+                ><svg viewBox="0 0 110 74" aria-hidden="true">
+                  <circle cx="32" cy="37" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 74V49L20 18 90 55 110 37V74Z"
+                  /></svg
+                ><span>Pine</span></a
+              >
+            </li>
+            <li>
+              <a href="#oak"
+                ><svg viewBox="0 0 110 115" aria-hidden="true">
+                  <circle cx="39" cy="57" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 115V76L28 28 90 86 110 57V115Z"
+                  /></svg
+                ><span>Oak</span></a
+              >
+            </li>
+            <li>
+              <a href="#elm"
+                ><svg viewBox="0 0 110 56" aria-hidden="true">
+                  <circle cx="46" cy="28" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 56V37L36 14 90 42 110 28V56Z"
+                  /></svg
+                ><span>Elm</span></a
+              >
+            </li>
+            <li>
+              <a href="#ash"
+                ><svg viewBox="0 0 110 102" aria-hidden="true">
+                  <circle cx="53" cy="51" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 102V68L44 25 90 76 110 51V102Z"
+                  /></svg
+                ><span>Ash</span></a
+              >
+            </li>
+            <li>
+              <a href="#alder"
+                ><svg viewBox="0 0 110 83" aria-hidden="true">
+                  <circle cx="60" cy="41" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 83V55L52 20 90 62 110 41V83Z"
+                  /></svg
+                ><span>Alder</span></a
+              >
+            </li>
+            <li>
+              <a href="#fir"
+                ><svg viewBox="0 0 110 53" aria-hidden="true">
+                  <circle cx="67" cy="26" r="18" fill="var(--tx-accent)" />
+                  <path
+                    fill="var(--tx-muted)"
+                    d="M0 53V35L60 13 90 39 110 26V53Z"
+                  /></svg
+                ><span>Fir</span></a
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-masonry").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+      });
+    </script>
+  </body>
+</html>

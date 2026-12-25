@@ -318,11 +318,13 @@
             if (i === current) b.setAttribute("aria-current", "step");
             else b.removeAttribute("aria-current");
             small.textContent = error || state;
-            b.querySelector("i").textContent = error
-              ? "!"
-              : state === "completed"
-                ? "✓"
-                : i + 1;
+            const marker = b.querySelector("i");
+            if (error || state === "completed") {
+              const path = error
+                ? "M12 3 22 21H2ZM12 10v4m0 3v.1"
+                : "M5 12l5 5L20 6";
+              marker.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+            } else marker.textContent = i + 1;
           });
         }
         buttons.forEach((b, i) => (b.onclick = () => show(i)));

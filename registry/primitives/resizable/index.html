@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resizable</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-resizable {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-resizable:focus-visible,
+      .tx-resizable :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-resizable button {
+        cursor: pointer;
+      }
+      .tx-resizable {
+        width: 100%;
+        height: 184px;
+        display: grid;
+        grid-template-columns: minmax(
+            0,
+            calc((100% - 20px) * var(--split, 45) / 100)
+          ) 20px minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+      }
+      .tx-resizable[data-axis="vertical"] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(
+            0,
+            calc((100% - 20px) * var(--split, 45) / 100)
+          ) 20px minmax(0, 1fr);
+      }
+      .tx-resizable > div {
+        min-width: 0;
+        overflow: auto;
+        background: var(--tx-surface);
+        border-radius: var(--tx-radius);
+        padding: 6px;
+        overflow-wrap: anywhere;
+      }
+      .tx-resizable > div:last-child {
+        background: var(--tx-surface-2);
+      }
+      .tx-resizable > [role="separator"] {
+        display: grid;
+        place-items: center;
+        background: none;
+        cursor: col-resize;
+        touch-action: none;
+        user-select: none;
+        padding: 0;
+      }
+      .tx-resizable > [role="separator"]:before {
+        content: "";
+        width: 3px;
+        height: 24px;
+        background: var(--tx-muted);
+        border-radius: 4px;
+      }
+      .tx-resizable[data-axis="vertical"] > [role="separator"] {
+        cursor: row-resize;
+      }
+      .tx-resizable[data-axis="vertical"] > [role="separator"]:before {
+        width: 24px;
+        height: 3px;
+      }
+      .tx-resizable > [role="separator"]:hover:before {
+        background: var(--tx-accent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-resizable,
+        .tx-resizable * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-resizable,
+      .tx-resizable[data-motion="off"],
+      [data-motion="off"] .tx-resizable *,
+      .tx-resizable[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Horizontal · saved</small>
+          <div
+            class="tx-resizable"
+            data-axis="horizontal"
+            data-key="tx-demo-files"
+          >
+            <div>Files</div>
+            <div
+              role="separator"
+              tabindex="0"
+              aria-label="Files size"
+              aria-valuemin="15"
+              aria-valuemax="85"
+              aria-valuenow="45"
+            ></div>
+            <div>Document</div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Vertical</small>
+          <div class="tx-resizable" data-axis="vertical" data-key="">
+            <div>Notes</div>
+            <div
+              role="separator"
+              tabindex="0"
+              aria-label="Notes size"
+              aria-valuemin="15"
+              aria-valuemax="85"
+              aria-valuenow="45"
+            ></div>
+            <div>Transcript</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-resizable").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const grip = root.children[1],
+          vertical = root.dataset.axis === "vertical",
+          storageKey = root.dataset.key,
+          initial = Number(grip.getAttribute("aria-valuenow")),
+          low = Number(grip.getAttribute("aria-valuemin")),
+          high = Number(grip.getAttribute("aria-valuemax"));
+        grip.setAttribute(
+          "aria-orientation",
+          vertical ? "horizontal" : "vertical",
+        );
+        grip.setAttribute(
+          "aria-controls",
+          (root.firstElementChild.id = "tx-resizable-" + index),
+        );
+        let value = initial,
+          restore = initial > low ? initial : (low + high) / 2;
+        const clamp = (v) => Math.min(high, Math.max(low, Math.round(v)));
+        function update(v, notify = true) {
+          value = clamp(v);
+          if (value > low) restore = value;
+          root.style.setProperty("--split", String(value));
+          grip.setAttribute("aria-valuenow", String(value));
+          grip.setAttribute("aria-valuetext", value + "%");
+          if (!notify) return;
+          if (storageKey) {
+            try {
+              localStorage.setItem(storageKey, String(value));
+            } catch {
+              /* Storage may be blocked in embedded pages. */
+            }
+          }
+          root.dispatchEvent(new CustomEvent("resizepanel", { detail: value }));
+        }
+        if (storageKey) {
+          try {
+            const saved = localStorage.getItem(storageKey);
+            if (saved !== null && Number.isFinite(Number(saved)))
+              value = Number(saved);
+          } catch {
+            /* Use the initial value. */
+          }
+        }
+        update(value, false);
+        const toggle = () => update(value === low ? restore : low);
+        const key = (e) => {
+          const step = e.shiftKey ? 10 : 1;
+          if (e.key === "Enter") toggle();
+          else if (e.key === "Home") update(low);
+          else if (e.key === "End") update(high);
+          else if (e.key === (vertical ? "ArrowDown" : "ArrowRight"))
+            update(value + step);
+          else if (e.key === (vertical ? "ArrowUp" : "ArrowLeft"))
+            update(value - step);
+          else return;
+          e.preventDefault();
+        };
+        function start(e) {
+          if (e.button === 0) grip.setPointerCapture(e.pointerId);
+        }
+        function move(e) {
+          if (!grip.hasPointerCapture(e.pointerId)) return;
+          const rect = root.getBoundingClientRect(),
+            size = vertical ? rect.height : rect.width,
+            offset = vertical ? e.clientY - rect.top : e.clientX - rect.left;
+          if (size > 20) update((100 * (offset - 10)) / (size - 20));
+        }
+        grip.addEventListener("keydown", key);
+        grip.addEventListener("dblclick", toggle);
+        grip.addEventListener("pointerdown", start);
+        grip.addEventListener("pointermove", move);
+      });
+    </script>
+  </body>
+</html>

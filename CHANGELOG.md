@@ -89,3 +89,11 @@
 - Add speed-dial in React and standalone HTML. Reveal short actions from a single floating button.
 - Add link in React and standalone HTML. Identify page links and signal a change of browsing context.
 - Add accordion in React and standalone HTML. Expand one section or keep several answers open together.
+- Draw decorative SVG completion and warning marks beside Stepper status text.
+- Add card in React and standalone HTML. Frame related content with an optional full-card link.
+- Add resizable in React and standalone HTML. Divide two panels with a draggable, keyboard-operated separator.
+- Add scroll-area in React and standalone HTML. Scroll a named region with a thin, themed scrollbar and edge fades.
+- Add aspect-ratio in React and standalone HTML. Reserve a predictable frame for flexible media.
+- Add carousel in React and standalone HTML. Browse a snap-aligned row of slides with tabbed navigation.
+- Add masonry in React and standalone HTML. Arrange uneven tiles without rearranging the source list.
+- Add backdrop in React and standalone HTML. Separate a foreground overlay from its surroundings with a dim or frosted layer.

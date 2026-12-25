@@ -48,87 +48,89 @@ Line format: `slug` — what it does · **P0/P1/P2** priority · **S/M/L** size 
 ## 1. Primitives — accessible, themed, lightly animated (70) — P0
 *(coverage of shadcn + MUI + Park; the boring backbone every template needs)*
 
+✔ marks an implemented registry slug. The animated `command-palette` is listed in §7.
+
 Each gets subtle motion only (180–280ms). Build on native elements or a small headless layer; no Radix lock-in unless already in the repo.
 
 **Inputs (20)**
-- `button` — 5 variants (accent, outline, ghost, soft, link) × 3 sizes, loading state · S
-- `button-group` — joined buttons, split variant · S
-- `icon-button` — square, tooltip required · S
-- `input` — with prefix/suffix slots, clear button · S
-- `input-group` — addons, kbd hint · S
-- `textarea-autosize` — grows with content, char counter · S
-- `select-native` — styled native select · S
-- `select` — custom listbox, typeahead · M
-- `combobox` — searchable, async, multi · M
-- `checkbox` — checkmark draw-in, indeterminate · S
-- `radio-group` — card and plain variants · S
-- `switch` — spring thumb · S
-- `slider` — single and range, tick marks, tabular value · M
-- `toggle` / `toggle-group` — sliding active pill · S
-- `input-otp` — auto-advance, paste-split · S
-- `rating` — stars or custom glyph, half values · S
-- `date-picker` — calendar popover, range · L
-- `calendar` — month grid, keyboard nav · M
-- `transfer-list` — two lists with move buttons · M
-- `file-input` — drop zone, previews, progress · M
+- `button` ✔ — 5 variants (accent, outline, ghost, soft, link) × 3 sizes, loading state · S
+- `button-group` ✔ — joined buttons, split variant · S
+- `icon-button` ✔ — square, tooltip required · S
+- `input` ✔ — with prefix/suffix slots, clear button · S
+- `input-group` ✔ — addons, kbd hint · S
+- `textarea-autosize` ✔ — grows with content, char counter · S
+- `select-native` ✔ — styled native select · S
+- `select` ✔ — custom listbox, typeahead · M
+- `combobox` ✔ — searchable, async, multi · M
+- `checkbox` ✔ — checkmark draw-in, indeterminate · S
+- `radio-group` ✔ — card and plain variants · S
+- `switch` ✔ — spring thumb · S
+- `slider` ✔ — single and range, tick marks, tabular value · M
+- `toggle` / `toggle-group` ✔ — sliding active pill · S
+- `input-otp` ✔ — auto-advance, paste-split · S
+- `rating` ✔ — stars or custom glyph, half values · S
+- `date-picker` ✔ — calendar popover, range · L
+- `calendar` ✔ — month grid, keyboard nav · M
+- `transfer-list` ✔ — two lists with move buttons · M
+- `file-input` ✔ — drop zone, previews, progress · M
 
 **Data display (15)**
-- `avatar` (+ group stack) · S
-- `badge` / `chip` (removable) · S
-- `kbd` · S
-- `tooltip` · S
-- `hover-card` · S
-- `table` — sticky header, zebra, density toggle · M
-- `data-table` — sort, filter, paginate, column toggle, row select · L
-- `list` / `item` — with leading/trailing slots · S
-- `separator` · S
-- `typography` set (prose styles) · S
-- `code-block` — copy, line highlight, filename tab · M
-- `timeline` — vertical, alternating · S
-- `tree-view` — file tree, keyboard · M
-- `empty` — empty state with action · S
-- `stat` — value, delta, sparkline slot · S
+- `avatar` ✔ (+ group stack) · S
+- `badge` ✔ / `chip` (removable) · S
+- `kbd` ✔ · S
+- `tooltip` ✔ · S
+- `hover-card` ✔ · S
+- `table` ✔ — sticky header, zebra, density toggle · M
+- `data-table` ✔ — sort, filter, paginate, column toggle, row select · L
+- `list` ✔ / `item` — with leading/trailing slots · S
+- `separator` ✔ · S
+- `typography` ✔ set (prose styles) · S
+- `code-block` ✔ — copy, line highlight, filename tab · M
+- `timeline` ✔ — vertical, alternating · S
+- `tree-view` ✔ — file tree, keyboard · M
+- `empty` ✔ — empty state with action · S
+- `stat` ✔ — value, delta, sparkline slot · S
 
 **Feedback (12)**
-- `alert` · S
-- `alert-dialog` · S
-- `toast` / `snackbar` — stacked, swipe to dismiss, undo · M
-- `progress` (linear, circular, steps) · S
-- `skeleton` · S
-- `spinner` (3 styles) · S
-- `banner-sticky` · S
-- `backdrop` · S
-- `inline-validation` · S
-- `status-dot` · S
-- `meter` · S
-- `loading-overlay` · S
+- `alert` ✔ · S
+- `alert-dialog` ✔ · S
+- `toast` ✔ / `snackbar` — stacked, swipe to dismiss, undo · M
+- `progress` ✔ (linear, circular, steps) · S
+- `skeleton` ✔ · S
+- `spinner` ✔ (3 styles) · S
+- `banner-sticky` ✔ · S
+- `backdrop` ✔ · S
+- `inline-validation` ✔ · S
+- `status-dot` ✔ · S
+- `meter` ✔ · S
+- `loading-overlay` ✔ · S
 
 **Navigation (13)**
-- `tabs` (underline, pill, segmented) · M
-- `breadcrumb` (collapsing) · S
-- `pagination` · S
-- `navigation-menu` (mega dropdown) · M
-- `menubar` · M
-- `dropdown-menu` · M
-- `context-menu` · M
+- `tabs` ✔ (underline, pill, segmented) · M
+- `breadcrumb` ✔ (collapsing) · S
+- `pagination` ✔ · S
+- `navigation-menu` ✔ (mega dropdown) · M
+- `menubar` ✔ · M
+- `dropdown-menu` ✔ · M
+- `context-menu` ✔ · M
 - `command` (palette core) · M
-- `sidebar` — collapsible rail, inset, mobile sheet · L
-- `stepper` (horizontal/vertical) · S
-- `bottom-navigation` · S
-- `speed-dial` · S
-- `link` styles · S
+- `sidebar` ✔ — collapsible rail, inset, mobile sheet · L
+- `stepper` ✔ (horizontal/vertical) · S
+- `bottom-navigation` ✔ · S
+- `speed-dial` ✔ · S
+- `link` ✔ styles · S
 
 **Overlays & layout (10)**
-- `dialog` · S
-- `drawer` / `sheet` (4 sides, snap points) · M
-- `popover` · S
-- `accordion` / `collapsible` · S
-- `card` · S
-- `resizable` panels · M
-- `scroll-area` · S
-- `aspect-ratio` · S
-- `carousel` (scroll-snap, arrows, dots) · M
-- `masonry` · S
+- `dialog` ✔ · S
+- `drawer` ✔ / `sheet` (4 sides, snap points) · M
+- `popover` ✔ · S
+- `accordion` ✔ / `collapsible` · S
+- `card` ✔ · S
+- `resizable` ✔ panels · M
+- `scroll-area` ✔ · S
+- `aspect-ratio` ✔ · S
+- `carousel` ✔ (scroll-snap, arrows, dots) · M
+- `masonry` ✔ · S
 
 ---
 

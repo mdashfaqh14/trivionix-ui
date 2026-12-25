@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Card</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-card {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-card:focus-visible,
+      .tx-card :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-card button {
+        cursor: pointer;
+      }
+      .tx-card {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+        overflow-wrap: anywhere;
+      }
+      .tx-card > header,
+      .tx-card > footer,
+      .tx-card > [data-body] {
+        padding: 14px 16px;
+      }
+      .tx-card > header {
+        font-size: 18px;
+        font-weight: 650;
+      }
+      .tx-card > footer {
+        font-size: 13px;
+        color: var(--tx-muted);
+        border-top: 1px solid var(--tx-line);
+      }
+      .tx-card > [data-media] {
+        background: var(--tx-surface-2);
+        overflow: hidden;
+      }
+      .tx-card > [data-media] > :is(img, svg) {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      .tx-card > a {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        z-index: 1;
+      }
+      .tx-card:has(> a):hover {
+        border-color: var(--tx-ink);
+      }
+      .tx-card:has(> a) > footer {
+        color: var(--tx-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-card > :not(a) :is(a, button, input, select, textarea, [tabindex]) {
+        position: relative;
+        z-index: 2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-card,
+        .tx-card * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-card,
+      .tx-card[data-motion="off"],
+      [data-motion="off"] .tx-card *,
+      .tx-card[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Static</small>
+          <article class="tx-card">
+            <header>Route study</header>
+            <div data-media>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 86"
+                width="100%"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle
+                  cx="225"
+                  cy="30"
+                  r="13"
+                  fill="var(--tx-accent)"
+                  stroke="none"
+                />
+                <path d="M-5 80 Q60 16 123 60 T305 42" />
+                <path d="M-5 76 Q60 19 123 56 T305 46" />
+                <path d="M-5 72 Q60 22 123 52 T305 50" />
+                <path d="M-5 68 Q60 25 123 48 T305 54" />
+                <path d="M-5 64 Q60 28 123 44 T305 58" />
+                <path d="M-5 60 Q60 31 123 40 T305 62" />
+                <path d="M-5 56 Q60 34 123 36 T305 66" />
+                <path d="M-5 52 Q60 37 123 32 T305 70" />
+              </svg>
+            </div>
+            <div data-body>Compare the ridge and valley trails.</div>
+            <footer>Two routes · 8 km</footer>
+          </article>
+        </section>
+        <section data-example="1">
+          <small>Interactive</small>
+          <article class="tx-card">
+            <header>Island survey</header>
+            <div data-media>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 86"
+                width="100%"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle
+                  cx="65"
+                  cy="30"
+                  r="13"
+                  fill="var(--tx-accent)"
+                  stroke="none"
+                />
+                <path d="M-5 80 Q60 16 123 60 T305 42" />
+                <path d="M-5 76 Q60 19 123 56 T305 46" />
+                <path d="M-5 72 Q60 22 123 52 T305 50" />
+                <path d="M-5 68 Q60 25 123 48 T305 54" />
+                <path d="M-5 64 Q60 28 123 44 T305 58" />
+                <path d="M-5 60 Q60 31 123 40 T305 62" />
+                <path d="M-5 56 Q60 34 123 36 T305 66" />
+                <path d="M-5 52 Q60 37 123 32 T305 70" />
+              </svg>
+            </div>
+            <div data-body>Track coastal nesting sites.</div>
+            <footer>Open field notes</footer>
+            <a href="#island" aria-label="Open field notes"></a>
+          </article>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-card").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+      });
+    </script>
+  </body>
+</html>

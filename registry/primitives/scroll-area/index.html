@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scroll Area</title>
+    <!-- tx:tokens -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 48px 16px;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      svg {
+        display: block;
+      }
+      .tx-scroll-area {
+        min-width: 0;
+        max-width: 100%;
+        font: 500 15px/1.4 var(--tx-font-display);
+        color: var(--tx-ink);
+      }
+      .tx-scroll-area:focus-visible,
+      .tx-scroll-area :focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 3px;
+      }
+      .tx-scroll-area button {
+        cursor: pointer;
+      }
+      .tx-scroll-area {
+        position: relative;
+        width: 100%;
+        background: var(--tx-surface);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-scroll-area > [role="region"] {
+        overflow: hidden auto;
+        border-radius: inherit;
+        scrollbar-width: thin;
+        scrollbar-color: var(--tx-muted) var(--tx-surface);
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+      }
+      .tx-scroll-area[data-axis="horizontal"] > [role="region"] {
+        overflow: auto hidden;
+      }
+      .tx-scroll-area[data-axis="horizontal"] > div > div {
+        width: max-content;
+        min-width: 100%;
+      }
+      .tx-scroll-area:before,
+      .tx-scroll-area:after {
+        content: "";
+        display: none;
+        position: absolute;
+        inset: 0 9px auto 0;
+        height: 28px;
+        background: linear-gradient(to bottom, var(--tx-surface), transparent);
+        pointer-events: none;
+        border-radius: inherit;
+      }
+      .tx-scroll-area:after {
+        top: auto;
+        bottom: 0;
+        transform: rotate(180deg);
+      }
+      .tx-scroll-area[data-axis="horizontal"]:before,
+      .tx-scroll-area[data-axis="horizontal"]:after {
+        height: auto;
+        width: 28px;
+        inset: 0 auto 9px 0;
+        background: linear-gradient(to right, var(--tx-surface), transparent);
+      }
+      .tx-scroll-area[data-axis="horizontal"]:after {
+        left: auto;
+        right: 0;
+      }
+      .tx-scroll-area[data-before]:before,
+      .tx-scroll-area[data-after]:after {
+        display: block;
+      }
+      .tx-scroll-area ol {
+        padding: 6px;
+        margin: 0;
+        list-style: none;
+      }
+      .tx-scroll-area li {
+        padding: 12px;
+        border-bottom: 1px solid var(--tx-line);
+        font-variant-numeric: tabular-nums;
+      }
+      .tx-scroll-area[data-axis="horizontal"] ol {
+        display: flex;
+      }
+      .tx-scroll-area[data-axis="horizontal"] li {
+        padding: 22px;
+        border: 0;
+        border-right: 1px solid var(--tx-line);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-scroll-area,
+        .tx-scroll-area * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      [data-motion="off"] .tx-scroll-area,
+      .tx-scroll-area[data-motion="off"],
+      [data-motion="off"] .tx-scroll-area *,
+      .tx-scroll-area[data-motion="off"] * {
+        transition: none !important;
+        animation: none !important;
+      }
+      .tx-states {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 14px;
+        align-items: start;
+        width: 100%;
+        max-width: 54rem;
+        margin: auto;
+        padding: 24px 12px;
+      }
+      .tx-states[data-compact] {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+      .tx-states > section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 8px;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        border: 1px solid var(--tx-line);
+        border-radius: var(--tx-radius);
+      }
+      .tx-states > section > small {
+        font: 500 12px/1.4 var(--tx-font-mono);
+        color: var(--tx-muted);
+      }
+      main {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tx-states">
+        <section data-example="0">
+          <small>Vertical</small>
+          <div class="tx-scroll-area" data-axis="vertical">
+            <div
+              role="region"
+              tabindex="0"
+              aria-label="Waypoints"
+              style="max-height: 160px"
+            >
+              <div>
+                <ol>
+                  <li>Willow bridge</li>
+                  <li>Upper pond</li>
+                  <li>Slate path</li>
+                  <li>Oak clearing</li>
+                  <li>North ridge</li>
+                  <li>Cliff steps</li>
+                  <li>Stone arch</li>
+                  <li>Lower pond</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-example="1">
+          <small>Horizontal</small>
+          <div class="tx-scroll-area" data-axis="horizontal">
+            <div
+              role="region"
+              tabindex="0"
+              aria-label="Hours"
+              style="max-height: 160px"
+            >
+              <div>
+                <ol>
+                  <li>05:40</li>
+                  <li>06:20</li>
+                  <li>07:00</li>
+                  <li>07:40</li>
+                  <li>08:20</li>
+                  <li>09:00</li>
+                  <li>09:40</li>
+                  <li>10:20</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll(".tx-scroll-area").forEach((root, index) => {
+        if (root.hasAttribute("data-tx-ready")) return;
+        root.dataset.txReady = "";
+        const viewport = root.querySelector("[role=region]"),
+          horizontal = root.dataset.axis === "horizontal";
+        function sync() {
+          const offset = horizontal
+            ? Math.abs(viewport.scrollLeft)
+            : viewport.scrollTop;
+          const limit = horizontal
+            ? viewport.scrollWidth - viewport.clientWidth
+            : viewport.scrollHeight - viewport.clientHeight;
+          root.toggleAttribute("data-before", offset > 1);
+          root.toggleAttribute("data-after", offset < limit - 1);
+        }
+        const observer = new ResizeObserver(sync);
+        observer.observe(viewport);
+        observer.observe(viewport.firstElementChild);
+        viewport.addEventListener("scroll", sync);
+        sync();
+      });
+    </script>
+  </body>
+</html>
