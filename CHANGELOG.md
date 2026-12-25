@@ -97,3 +97,4 @@
 - Add carousel in React and standalone HTML. Browse a snap-aligned row of slides with tabbed navigation.
 - Add masonry in React and standalone HTML. Arrange uneven tiles without rearranging the source list.
 - Add backdrop in React and standalone HTML. Separate a foreground overlay from its surroundings with a dim or frosted layer.
+- Check painted text contrast, idle effects and visible reduced-motion artwork in the shared harness.

@@ -106,6 +106,11 @@ No image files. No canvas, except where noted.
 11. Components are reusable: all sample content (labels, data, copy) lives in demo.tsx. A component's props must let a user render their own data; the spec must exercise at least two different prop sets.
 12. **Composition.** Declare component dependencies in `meta.json` as `"composes": ["slug"]`. Import the dependency via `../slug/component`, mark its shared HTML blocks `<style data-part>` and `<script data-part>`, and put `<!-- tx:include slug -->` after the consuming markup and before its script. Both HTML exports and the installable registry use this declaration.
 
+13. **Effects.** Declare `effect: true` in the suite. Wrap each example in `data-effect-scene` with a real headline, paragraph and button. Give its decorative `data-effect` layer `aria-hidden="true"` and `pointer-events: none`. Protect every line of copy with at least 4.5:1 contrast. The harness hides glyph paint and measures the rendered background at three points per text node.
+14. **Effect lifecycle.** Use IntersectionObserver and visibilitychange to pause CSS animations and cancel animation frames offscreen and in hidden documents. The harness checks that no rAF callbacks or animations run there. Under reduced motion render a designed static frame with the effect still visible.
+15. **Canvas.** Cap devicePixelRatio at 2, debounce resizing, and release frames, timers, observers, listeners and rendering resources on unmount.
+16. **Background props.** Accept intensity (0–1), speed and optional colour overrides. Default to the accent, accent-2 and ink tokens. Keep the foreground independently readable.
+
 ## 5. Quality gates: `pnpm check`
 `pnpm check` runs, in order:
 1. `pnpm generate` (modes, registry index, shadcn, search, HTML and site data), then `tsc --noEmit`
