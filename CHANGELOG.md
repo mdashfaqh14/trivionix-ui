@@ -103,3 +103,4 @@
 - Add hex-pattern in React and standalone HTML. Tile a honeycomb around a luminous pair of faceted cells.
 - Add striped-pattern in React and standalone HTML. Fold parallel bands across two opposing slopes.
 - Add cross-pattern in React and standalone HTML. Set registration crosses around a pulsing locator.
+- Add noise-texture in React and standalone HTML. Overlay a grainy sky and a cut-paper horizon with SVG turbulence.
