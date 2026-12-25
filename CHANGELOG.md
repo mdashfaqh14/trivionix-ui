@@ -102,3 +102,4 @@
 - Add dot-pattern in React and standalone HTML. Set two scales of dots in orbit around an open centre.
 - Add hex-pattern in React and standalone HTML. Tile a honeycomb around a luminous pair of faceted cells.
 - Add striped-pattern in React and standalone HTML. Fold parallel bands across two opposing slopes.
+- Add cross-pattern in React and standalone HTML. Set registration crosses around a pulsing locator.

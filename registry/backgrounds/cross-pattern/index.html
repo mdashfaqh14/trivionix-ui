@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cross Pattern</title>
+    <!-- tx:tokens -->
+    <style>
+      body {
+        margin: 0;
+      }
+      .tx-cross-pattern {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--art-strength);
+        container-type: inline-size;
+        isolation: isolate;
+      }
+      .tx-cross-pattern * {
+        pointer-events: none;
+        box-sizing: border-box;
+      }
+      .tx-cross-pattern > i {
+        position: absolute;
+        display: block;
+      }
+      .tx-cross-pattern {
+        --x: 74%;
+        --y: 50%;
+        background: radial-gradient(
+          circle at var(--x) var(--y),
+          color-mix(in srgb, var(--art-secondary) 23%, var(--tx-canvas)),
+          transparent 55%
+        );
+      }
+      .tx-cross-pattern > i:first-child {
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            to right,
+            transparent 15px,
+            var(--art-ink) 15px 17px,
+            transparent 17px 32px
+          ),
+          repeating-linear-gradient(
+            to bottom,
+            transparent 15px,
+            var(--art-ink) 15px 17px,
+            transparent 17px 32px
+          );
+        mask-image:
+          radial-gradient(circle, var(--art-ink) 5px, transparent 5.5px),
+          radial-gradient(
+            ellipse at var(--x) var(--y),
+            var(--art-ink) 15%,
+            transparent 72%
+          );
+        background-size: 32px 32px;
+        mask-composite: intersect;
+        mask-size:
+          32px 32px,
+          100% 100%;
+        mask-repeat: repeat, no-repeat;
+      }
+      .tx-cross-pattern > i:nth-child(n + 2) {
+        left: var(--x);
+        top: var(--y);
+        translate: -50% -50%;
+        width: clamp(110px, 20cqi, 260px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--art-primary) 7%, transparent);
+        border: 1px solid var(--art-primary);
+      }
+      .tx-cross-pattern > i:nth-child(3) {
+        background: none;
+        border: 2px dotted var(--art-secondary);
+        animation: tx-cross-pattern-ping calc(var(--art-cycle) * 0.24) infinite
+          alternate ease-in-out;
+        transform: scale(1.22);
+      }
+      .tx-cross-pattern > i:last-child {
+        border: none;
+        width: clamp(54px, 9cqi, 128px);
+        border-radius: 0;
+        background: var(--art-primary);
+        clip-path: polygon(
+          40% 0,
+          60% 0,
+          60% 40%,
+          100% 40%,
+          100% 60%,
+          60% 60%,
+          60% 100%,
+          40% 100%,
+          40% 60%,
+          0 60%,
+          0 40%,
+          40% 40%
+        );
+      }
+      @keyframes tx-cross-pattern-ping {
+        to {
+          transform: scale(1.6);
+          opacity: 0.3;
+        }
+      }
+      @container (max-width:620px) {
+        .tx-cross-pattern > i {
+          --x: 60%;
+          --y: 20%;
+        }
+      }
+      .tx-cross-pattern:not([data-running]) * {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+      [data-motion="off"] .tx-cross-pattern *,
+      .tx-cross-pattern[data-motion="off"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-cross-pattern * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .tx-cross-pattern-demo {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--tx-canvas);
+        color: var(--tx-ink);
+        font-family: var(--tx-font-display);
+      }
+      .tx-cross-pattern-demo > article {
+        position: relative;
+        width: clamp(244px, 44cqi, 580px);
+        box-sizing: border-box;
+        min-height: clamp(410px, 40cqi, 580px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 34px 0 34px clamp(20px, 6cqi, 84px);
+        isolation: isolate;
+      }
+      .tx-cross-pattern-demo > article:before {
+        content: "";
+        position: absolute;
+        inset: 0 -16cqi 0 0;
+        background: linear-gradient(
+          to right,
+          var(--tx-canvas) calc(100% - 16cqi),
+          transparent
+        );
+        z-index: -1;
+      }
+      .tx-cross-pattern-demo h2 {
+        font: 700 clamp(34px, 5.15cqi, 82px)/0.99 var(--tx-font-display);
+        letter-spacing: -0.05em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .tx-cross-pattern-demo p {
+        margin: 20px 0 26px;
+        font: 450 clamp(15px, 1.45cqi, 20px)/1.5 var(--tx-font-display);
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+      .tx-cross-pattern-demo button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        color: var(--tx-accent-ink);
+        background: var(--tx-accent);
+        border: 0;
+        cursor: pointer;
+        font: 600 14px/1.3 var(--tx-font-display);
+        padding: 13px 18px;
+        border-radius: var(--tx-radius);
+      }
+      .tx-cross-pattern-demo button:focus-visible {
+        outline: 2px solid var(--tx-ink);
+        outline-offset: 4px;
+      }
+      .tx-cross-pattern-demo button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tx-cross-pattern-demo button:after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border: solid currentColor;
+        border-width: 2px 2px 0 0;
+        transform: rotate(45deg);
+      }
+      .tx-cross-pattern-demo [aria-pressed="true"]:after {
+        transform: rotate(225deg);
+      }
+      @container (max-width:620px) {
+        .tx-cross-pattern-demo > article {
+          width: 100%;
+          min-height: 478px;
+          justify-content: end;
+          padding: 226px 24px 26px;
+        }
+        .tx-cross-pattern-demo > article:before {
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            var(--tx-canvas) calc(100% - 220px),
+            transparent calc(100% - 146px)
+          );
+        }
+        .tx-cross-pattern-demo p {
+          margin: 14px 0 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section data-effect-scene class="tx-cross-pattern-demo">
+        <div
+          data-effect
+          class="tx-cross-pattern"
+          aria-hidden="true"
+          style="
+            --art-primary: var(--tx-accent);
+            --art-secondary: var(--tx-accent-2);
+            --art-ink: var(--tx-ink);
+            --art-strength: 0.96;
+            --art-cycle: 16000ms;
+          "
+        >
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <article>
+          <h2>Find your bearing</h2>
+          <p>
+            Match compass readings to the survey marks on a hand-drawn trail
+            chart.
+          </p>
+          <button type="button" aria-pressed="false">Change the markers</button>
+        </article>
+      </section>
+    </main>
+    <!-- tx:include effect-visibility -->
+    <script>
+      document.querySelectorAll(".tx-cross-pattern").forEach((layer, index) => {
+        if (layer.hasAttribute("data-tx-ready")) return;
+        layer.dataset.txReady = "";
+
+        window.txParts["effect-visibility"].observeEffect(layer, false);
+        const trigger = layer.parentElement.querySelector("button");
+        trigger.onclick = () => {
+          const alternate = trigger.getAttribute("aria-pressed") !== "true";
+          trigger.setAttribute("aria-pressed", String(alternate));
+          layer.style.setProperty("--art-strength", alternate ? ".58" : ".96");
+          layer.style.setProperty(
+            "--art-cycle",
+            alternate ? "32000ms" : "16000ms",
+          );
+          layer.style.setProperty(
+            "--art-primary",
+            alternate ? "var(--tx-accent-2)" : "var(--tx-accent)",
+          );
+          layer.style.setProperty(
+            "--art-secondary",
+            alternate ? "var(--tx-accent)" : "var(--tx-accent-2)",
+          );
+        };
+      });
+    </script>
+  </body>
+</html>
