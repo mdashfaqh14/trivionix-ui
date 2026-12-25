@@ -1,0 +1,82 @@
+{
+  "slug": "hex-pattern",
+  "title": "Hex Pattern",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "hex",
+    "pattern",
+    "decorative",
+    "svg"
+  ],
+  "summary": "Tile a honeycomb around a luminous pair of faceted cells.",
+  "whyItWorks": [
+    "Build seamless shared edges in an SVG pattern.",
+    "Fade the outer cells into the page.",
+    "Shift light across a cut face without changing the tessellation."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "hex-pattern react 360 light trivionix / component contract": true,
+      "hex-pattern react 360 light obsidian / component contract": true,
+      "hex-pattern react 360 light aurora / component contract": true,
+      "hex-pattern react 360 dark trivionix / component contract": true,
+      "hex-pattern react 360 dark obsidian / component contract": true,
+      "hex-pattern react 360 dark aurora / component contract": true,
+      "hex-pattern react 768 light trivionix / component contract": true,
+      "hex-pattern react 768 light obsidian / component contract": true,
+      "hex-pattern react 768 light aurora / component contract": true,
+      "hex-pattern react 768 dark trivionix / component contract": true,
+      "hex-pattern react 768 dark obsidian / component contract": true,
+      "hex-pattern react 768 dark aurora / component contract": true,
+      "hex-pattern react 1440 light trivionix / component contract": true,
+      "hex-pattern react 1440 light obsidian / component contract": true,
+      "hex-pattern react 1440 light aurora / component contract": true,
+      "hex-pattern react 1440 dark trivionix / component contract": true,
+      "hex-pattern react 1440 dark obsidian / component contract": true,
+      "hex-pattern react 1440 dark aurora / component contract": true,
+      "hex-pattern html 360 light trivionix / component contract": true,
+      "hex-pattern html 360 light obsidian / component contract": true,
+      "hex-pattern html 360 light aurora / component contract": true,
+      "hex-pattern html 360 dark trivionix / component contract": true,
+      "hex-pattern html 360 dark obsidian / component contract": true,
+      "hex-pattern html 360 dark aurora / component contract": true,
+      "hex-pattern html 768 light trivionix / component contract": true,
+      "hex-pattern html 768 light obsidian / component contract": true,
+      "hex-pattern html 768 light aurora / component contract": true,
+      "hex-pattern html 768 dark trivionix / component contract": true,
+      "hex-pattern html 768 dark obsidian / component contract": true,
+      "hex-pattern html 768 dark aurora / component contract": true,
+      "hex-pattern html 1440 light trivionix / component contract": true,
+      "hex-pattern html 1440 light obsidian / component contract": true,
+      "hex-pattern html 1440 light aurora / component contract": true,
+      "hex-pattern html 1440 dark trivionix / component contract": true,
+      "hex-pattern html 1440 dark obsidian / component contract": true,
+      "hex-pattern html 1440 dark aurora / component contract": true
+    }
+  }
+}

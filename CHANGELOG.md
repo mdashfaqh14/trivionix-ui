@@ -100,3 +100,4 @@
 - Check painted text contrast, idle effects and visible reduced-motion artwork in the shared harness.
 - Add grid-pattern in React and standalone HTML. Light up a drafting grid with moving survey marks.
 - Add dot-pattern in React and standalone HTML. Set two scales of dots in orbit around an open centre.
+- Add hex-pattern in React and standalone HTML. Tile a honeycomb around a luminous pair of faceted cells.
