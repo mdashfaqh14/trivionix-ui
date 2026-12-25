@@ -107,3 +107,4 @@
 - Add aurora-bg in React and standalone HTML. Drift three soft ribbons through a two-colour night sky.
 - Add mesh-gradient in React and standalone HTML. Weave five elliptical gradients into a slow colour loop.
 - Add conic-ring-bg in React and standalone HTML. Sweep three broken conic rings around a fixed centre.
+- Add spotlight-follow in React and standalone HTML. Follow the pointer with a soft-edged beam over a pinboard.

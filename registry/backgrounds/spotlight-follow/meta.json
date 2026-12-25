@@ -1,0 +1,82 @@
+{
+  "slug": "spotlight-follow",
+  "title": "Spotlight Follow",
+  "category": "backgrounds",
+  "type": "component",
+  "tags": [
+    "spotlight",
+    "follow",
+    "decorative",
+    "css"
+  ],
+  "summary": "Follow the pointer with a soft-edged beam over a pinboard.",
+  "whyItWorks": [
+    "Listen on the host so the artwork never blocks the controls.",
+    "Ease the beam using a transform driven by pointer coordinates.",
+    "Return to a composed resting position on exit or reduced motion."
+  ],
+  "safeToEdit": {
+    "edit": [
+      "intensity",
+      "speed",
+      "accent, accent2 and ink overrides"
+    ],
+    "leaveAlone": [
+      "Visibility and reduced motion guards",
+      "Foreground contrast and keyboard focus"
+    ]
+  },
+  "files": [
+    "component.tsx",
+    "index.html",
+    "meta.json",
+    "prompt.md",
+    "demo.tsx"
+  ],
+  "composes": [
+    "effect-visibility"
+  ],
+  "qualityCheck": {
+    "score": 100,
+    "passed": 36,
+    "review": 0,
+    "checks": {
+      "spotlight-follow react 360 light trivionix / component contract": true,
+      "spotlight-follow react 360 light obsidian / component contract": true,
+      "spotlight-follow react 360 light aurora / component contract": true,
+      "spotlight-follow react 360 dark trivionix / component contract": true,
+      "spotlight-follow react 360 dark obsidian / component contract": true,
+      "spotlight-follow react 360 dark aurora / component contract": true,
+      "spotlight-follow react 768 light trivionix / component contract": true,
+      "spotlight-follow react 768 light obsidian / component contract": true,
+      "spotlight-follow react 768 light aurora / component contract": true,
+      "spotlight-follow react 768 dark trivionix / component contract": true,
+      "spotlight-follow react 768 dark obsidian / component contract": true,
+      "spotlight-follow react 768 dark aurora / component contract": true,
+      "spotlight-follow react 1440 light trivionix / component contract": true,
+      "spotlight-follow react 1440 light obsidian / component contract": true,
+      "spotlight-follow react 1440 light aurora / component contract": true,
+      "spotlight-follow react 1440 dark trivionix / component contract": true,
+      "spotlight-follow react 1440 dark obsidian / component contract": true,
+      "spotlight-follow react 1440 dark aurora / component contract": true,
+      "spotlight-follow html 360 light trivionix / component contract": true,
+      "spotlight-follow html 360 light obsidian / component contract": true,
+      "spotlight-follow html 360 light aurora / component contract": true,
+      "spotlight-follow html 360 dark trivionix / component contract": true,
+      "spotlight-follow html 360 dark obsidian / component contract": true,
+      "spotlight-follow html 360 dark aurora / component contract": true,
+      "spotlight-follow html 768 light trivionix / component contract": true,
+      "spotlight-follow html 768 light obsidian / component contract": true,
+      "spotlight-follow html 768 light aurora / component contract": true,
+      "spotlight-follow html 768 dark trivionix / component contract": true,
+      "spotlight-follow html 768 dark obsidian / component contract": true,
+      "spotlight-follow html 768 dark aurora / component contract": true,
+      "spotlight-follow html 1440 light trivionix / component contract": true,
+      "spotlight-follow html 1440 light obsidian / component contract": true,
+      "spotlight-follow html 1440 light aurora / component contract": true,
+      "spotlight-follow html 1440 dark trivionix / component contract": true,
+      "spotlight-follow html 1440 dark obsidian / component contract": true,
+      "spotlight-follow html 1440 dark aurora / component contract": true
+    }
+  }
+}
